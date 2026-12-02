@@ -37,6 +37,14 @@ La elección de k no se interpreta como una verdad única: revisar silhouette, i
 
 Las comparaciones de descuento y beneficio son observacionales. Correlaciones, pruebas de asociación o regresiones exploratorias no demuestran que un descuento cause una pérdida; pueden intervenir composición de productos, región, cantidad, momento y otras variables.
 
+## Resultados de ejecución verificados
+
+La fuente contiene 9.994 líneas en 21 columnas, 793 clientes y 5.009 pedidos distintos, entre 2014-01-03 y 2017-12-30. En la ejecución de control no se encontraron duplicados exactos ni nulos en los campos críticos. Las tablas y figuras derivadas se generaron localmente y se excluyen de Git.
+
+El P75 de Monetary es $3.785,28; 199 clientes alcanzan o superan ese valor. En conjunto representan 55,13 % de las ventas y 65,59 % del beneficio. La fecha de referencia usada fue 2017-12-31.
+
+Entre k = 2–8, el mejor silhouette observado fue 0,350 con k = 2. El cluster 1 tiene 509 clientes y el cluster 0 tiene 284; se perfilan con ventas, beneficio, recencia y frecuencia en `cluster_profiles.csv`. Los dos componentes PCA explican 87,5 % de la varianza en esta ejecución. Estos resultados describen este dataset y no constituyen segmentos permanentes.
+
 ## Pruebas y calidad
 
 `pytest` verifica que los notebooks sean JSON válido, que las celdas de código compilen y que no se guarden resultados. Se añaden pruebas de comportamiento para las métricas RFM. `ruff` revisa notebooks y pruebas. CI no descarga el dataset ni ejecuta celdas que dependan de red.
