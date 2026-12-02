@@ -5,11 +5,12 @@ El archivo `superstore_dashboard.pbix` aún no está construido. Este documento 
 ## Tablas de entrada previstas
 
 - `data/processed/superstore_clean.csv`: detalle de líneas de pedido para análisis temporal, producto, región y segmento.
-- `data/final/ventas_mensuales.csv`, `rendimiento_regional.csv` y tablas de rentabilidad: resúmenes del notebook 02.
-- `data/final/customer_rfm.csv`: una fila por cliente con recency, frequency, monetary y profit.
-- `data/final/customer_segments.csv` y `cluster_profiles.csv`: cliente asignado a cluster y perfil agregado del notebook 04.
+- `data/final/ventas_mensuales.csv`, `rendimiento_regional.csv`, `rendimiento_segmento.csv`, `rentabilidad_categoria.csv`, `rentabilidad_subcategoria.csv`, `rentabilidad_producto.csv` y `analisis_descuentos.csv`: resúmenes generados por el notebook 02.
+- `data/final/customer_rfm.csv` y `customer_value_summary.csv`: métricas por cliente y agregado de alto Monetary (notebook 03).
+- `data/final/high_value_customers.csv`: clientes en el cuartil superior de Monetary, conservando su beneficio individual.
+- `data/final/customer_segments.csv`, `cluster_profiles.csv` y `kmeans_evaluation.csv`: asignación, perfil de cluster y métricas del notebook 04.
 
-Usar rutas relativas al repositorio o configurar las rutas de los CSV en Power BI Desktop. Validar los nombres definitivos con los notebooks antes de publicar el PBIX.
+Los CSV se generaron al ejecutar los notebooks, pero se excluyen de Git; usa rutas relativas al repositorio o configura las rutas en Power BI Desktop. `customer_id` es la clave de cliente y `reference_date` documenta la fecha de cálculo RFM.
 
 ## Modelo recomendado
 
