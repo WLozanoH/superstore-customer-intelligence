@@ -1,0 +1,23 @@
+# Entornos y artefactos de Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Notebooks y configuración local
+.ipynb_checkpoints/
+.env
+.env.*
+!.env.example
+
+# Datos obtenidos o derivados; solo se versionan los archivos .gitkeep
+/data/raw/*
+!/data/raw/.gitkeep
+/data/processed/*
+!/data/processed/.gitkeep
+/data/final/*
+!/data/final/.gitkeep
+/reports/figures/*
+!/reports/figures/.gitkeep
