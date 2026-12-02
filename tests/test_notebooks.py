@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-NOTEBOOKS = ("01_data_quality.ipynb",)
+NOTEBOOKS = ("01_data_quality.ipynb", "02_exploratory_analysis.ipynb")
 
 
 def _read_notebook(name: str) -> dict:
