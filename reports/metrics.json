@@ -1,0 +1,1079 @@
+{
+  "run": {
+    "run_id": "20261203T030456Z-c3f96a9",
+    "generated_at": "2026-12-03T03:05:20+00:00",
+    "source_path": "data\\raw\\Sample - Superstore.csv",
+    "source_sha256": "58fb59c63089e564d835e4aabe19d371757de1137a5bf1888243ae386c4b7a97",
+    "source_dataset": "vivek468/superstore-dataset-final",
+    "reference_date": "2017-12-31",
+    "git_commit": "c3f96a9b928609974358339af29086d1423fca7b",
+    "package_versions": {
+      "joblib": "1.6.0",
+      "kagglehub": "1.0.3",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "seaborn": "0.13.2",
+      "statsmodels": "0.15.0"
+    }
+  },
+  "overall": {
+    "filas": 9993,
+    "clientes": 793,
+    "pedidos": 5009,
+    "ventas": 2296919.4883,
+    "beneficio": 286409.0805,
+    "margen_agregado": 0.12469269469779178,
+    "ventas_por_pedido": 458.55849237372723
+  },
+  "quality": {
+    "filas_fuente": 9994,
+    "filas_limpias": 9993,
+    "duplicados_eliminados": 1,
+    "clientes_unicos": 793,
+    "pedidos_unicos": 5009,
+    "productos_unicos": 1862,
+    "fecha_minima_pedido": "2014-01-03",
+    "fecha_maxima_pedido": "2017-12-30",
+    "codigos_postales_nulos": 0,
+    "regiones_unicas": 4
+  },
+  "regions": [
+    {
+      "region": "West",
+      "ventas": 725457.8245,
+      "beneficio": 108418.4489,
+      "pedidos": 1611,
+      "clientes": 686,
+      "margen_agregado": 0.14944831420727203
+    },
+    {
+      "region": "East",
+      "ventas": 678499.868,
+      "beneficio": 91534.8388,
+      "pedidos": 1401,
+      "clientes": 674,
+      "margen_agregado": 0.13490767370348258
+    },
+    {
+      "region": "Central",
+      "ventas": 501239.8908,
+      "beneficio": 39706.3625,
+      "pedidos": 1175,
+      "clientes": 629,
+      "margen_agregado": 0.07921628591177565
+    },
+    {
+      "region": "South",
+      "ventas": 391721.905,
+      "beneficio": 46749.4303,
+      "pedidos": 822,
+      "clientes": 512,
+      "margen_agregado": 0.11934341609004478
+    }
+  ],
+  "segments": [
+    {
+      "segment": "Consumer",
+      "ventas": 1161401.345,
+      "beneficio": 134119.2092,
+      "pedidos": 2586,
+      "clientes": 409,
+      "margen_agregado": 0.11548050101491833
+    },
+    {
+      "segment": "Corporate",
+      "ventas": 706146.3668,
+      "beneficio": 91979.134,
+      "pedidos": 1514,
+      "clientes": 236,
+      "margen_agregado": 0.13025505521867398
+    },
+    {
+      "segment": "Home Office",
+      "ventas": 429371.7765,
+      "beneficio": 60310.7373,
+      "pedidos": 909,
+      "clientes": 148,
+      "margen_agregado": 0.14046274254824012
+    }
+  ],
+  "categories": [
+    {
+      "category": "Technology",
+      "ventas": 836154.033,
+      "beneficio": 145454.9481,
+      "pedidos": 1544,
+      "clientes": 687,
+      "margen_agregado": 0.17395712076891937
+    },
+    {
+      "category": "Office Supplies",
+      "ventas": 719047.032,
+      "beneficio": 122490.8008,
+      "pedidos": 3742,
+      "clientes": 788,
+      "margen_agregado": 0.1703515839002865
+    },
+    {
+      "category": "Furniture",
+      "ventas": 741718.4233,
+      "beneficio": 18463.3316,
+      "pedidos": 1764,
+      "clientes": 707,
+      "margen_agregado": 0.024892642571630187
+    }
+  ],
+  "subcategories": [
+    {
+      "category": "Technology",
+      "sub_category": "Copiers",
+      "ventas": 149528.03,
+      "beneficio": 55617.8249,
+      "pedidos": 68,
+      "clientes": 64,
+      "margen_agregado": 0.3719558460042575
+    },
+    {
+      "category": "Technology",
+      "sub_category": "Phones",
+      "ventas": 330007.054,
+      "beneficio": 44515.7306,
+      "pedidos": 814,
+      "clientes": 511,
+      "margen_agregado": 0.1348932698874976
+    },
+    {
+      "category": "Technology",
+      "sub_category": "Accessories",
+      "ventas": 167380.318,
+      "beneficio": 41936.6357,
+      "pedidos": 718,
+      "clientes": 474,
+      "margen_agregado": 0.2505469950176579
+    },
+    {
+      "category": "Office Supplies",
+      "sub_category": "Paper",
+      "ventas": 78479.206,
+      "beneficio": 34053.5693,
+      "pedidos": 1191,
+      "clientes": 611,
+      "margen_agregado": 0.43391837195702515
+    },
+    {
+      "category": "Office Supplies",
+      "sub_category": "Binders",
+      "ventas": 203412.733,
+      "beneficio": 30221.7633,
+      "pedidos": 1316,
+      "clientes": 650,
+      "margen_agregado": 0.1485736062550224
+    },
+    {
+      "category": "Furniture",
+      "sub_category": "Chairs",
+      "ventas": 328167.731,
+      "beneficio": 26602.2251,
+      "pedidos": 576,
+      "clientes": 407,
+      "margen_agregado": 0.08106289128104432
+    },
+    {
+      "category": "Office Supplies",
+      "sub_category": "Storage",
+      "ventas": 223843.608,
+      "beneficio": 21278.8264,
+      "pedidos": 777,
+      "clientes": 514,
+      "margen_agregado": 0.09506113035847778
+    },
+    {
+      "category": "Office Supplies",
+      "sub_category": "Appliances",
+      "ventas": 107532.161,
+      "beneficio": 18138.005400000002,
+      "pedidos": 451,
+      "clientes": 356,
+      "margen_agregado": 0.1686751687246386
+    },
+    {
+      "category": "Furniture",
+      "sub_category": "Furnishings",
+      "ventas": 91705.164,
+      "beneficio": 13059.1436,
+      "pedidos": 877,
+      "clientes": 528,
+      "margen_agregado": 0.14240357936658832
+    },
+    {
+      "category": "Office Supplies",
+      "sub_category": "Envelopes",
+      "ventas": 16476.402,
+      "beneficio": 6964.1767,
+      "pedidos": 249,
+      "clientes": 206,
+      "margen_agregado": 0.42267581842200747
+    },
+    {
+      "category": "Office Supplies",
+      "sub_category": "Art",
+      "ventas": 27118.792,
+      "beneficio": 6527.787,
+      "pedidos": 731,
+      "clientes": 494,
+      "margen_agregado": 0.24071083254740847
+    },
+    {
+      "category": "Office Supplies",
+      "sub_category": "Labels",
+      "ventas": 12486.312,
+      "beneficio": 5546.254,
+      "pedidos": 346,
+      "clientes": 281,
+      "margen_agregado": 0.4441867222283089
+    },
+    {
+      "category": "Technology",
+      "sub_category": "Machines",
+      "ventas": 189238.631,
+      "beneficio": 3384.7569,
+      "pedidos": 112,
+      "clientes": 99,
+      "margen_agregado": 0.01788618360909618
+    },
+    {
+      "category": "Office Supplies",
+      "sub_category": "Fasteners",
+      "ventas": 3024.28,
+      "beneficio": 949.5182,
+      "pedidos": 215,
+      "clientes": 191,
+      "margen_agregado": 0.3139650429193064
+    },
+    {
+      "category": "Office Supplies",
+      "sub_category": "Supplies",
+      "ventas": 46673.538,
+      "beneficio": -1189.0995,
+      "pedidos": 187,
+      "clientes": 160,
+      "margen_agregado": -0.025476952272184723
+    },
+    {
+      "category": "Furniture",
+      "sub_category": "Bookcases",
+      "ventas": 114879.9963,
+      "beneficio": -3472.556,
+      "pedidos": 224,
+      "clientes": 195,
+      "margen_agregado": -0.030227682032054524
+    },
+    {
+      "category": "Furniture",
+      "sub_category": "Tables",
+      "ventas": 206965.532,
+      "beneficio": -17725.4811,
+      "pedidos": 307,
+      "clientes": 261,
+      "margen_agregado": -0.08564460433923848
+    }
+  ],
+  "products": {
+    "count": 1862,
+    "top_profit": [
+      {
+        "product_id": "TEC-CO-10004722",
+        "product_name": "Canon imageCLASS 2200 Advanced Copier",
+        "category": "Technology",
+        "sub_category": "Copiers",
+        "ventas": 61599.824,
+        "beneficio": 25199.928,
+        "unidades": 20,
+        "margen_agregado": 0.40909090909090906
+      },
+      {
+        "product_id": "OFF-BI-10003527",
+        "product_name": "Fellowes PB500 Electric Punch Plastic Comb Binding Machine with Manual Bind",
+        "category": "Office Supplies",
+        "sub_category": "Binders",
+        "ventas": 27453.384,
+        "beneficio": 7753.039,
+        "unidades": 31,
+        "margen_agregado": 0.28240740740740744
+      },
+      {
+        "product_id": "TEC-CO-10001449",
+        "product_name": "Hewlett Packard LaserJet 3310 Copier",
+        "category": "Technology",
+        "sub_category": "Copiers",
+        "ventas": 18839.686,
+        "beneficio": 6983.8836,
+        "unidades": 38,
+        "margen_agregado": 0.37070063694267513
+      },
+      {
+        "product_id": "TEC-CO-10003763",
+        "product_name": "Canon PC1060 Personal Laser Copier",
+        "category": "Technology",
+        "sub_category": "Copiers",
+        "ventas": 11619.834,
+        "beneficio": 4570.9347,
+        "unidades": 19,
+        "margen_agregado": 0.3933734939759036
+      },
+      {
+        "product_id": "TEC-AC-10002049",
+        "product_name": "Logitech G19 Programmable Gaming Keyboard",
+        "category": "Technology",
+        "sub_category": "Accessories",
+        "ventas": 13756.536,
+        "beneficio": 4425.343199999999,
+        "unidades": 60,
+        "margen_agregado": 0.3216902278306108
+      },
+      {
+        "product_id": "TEC-MA-10001127",
+        "product_name": "HP Designjet T520 Inkjet Large Format Printer - 24\" Color",
+        "category": "Technology",
+        "sub_category": "Machines",
+        "ventas": 18374.895,
+        "beneficio": 4094.9766,
+        "unidades": 12,
+        "margen_agregado": 0.22285714285714284
+      },
+      {
+        "product_id": "TEC-MA-10003979",
+        "product_name": "Ativa V4110MDD Micro-Cut Shredder",
+        "category": "Technology",
+        "sub_category": "Machines",
+        "ventas": 7699.89,
+        "beneficio": 3772.9461,
+        "unidades": 11,
+        "margen_agregado": 0.49
+      },
+      {
+        "product_id": "TEC-MA-10001047",
+        "product_name": "3D Systems Cube Printer, 2nd Generation, Magenta",
+        "category": "Technology",
+        "sub_category": "Machines",
+        "ventas": 14299.89,
+        "beneficio": 3717.9714000000004,
+        "unidades": 11,
+        "margen_agregado": 0.26
+      },
+      {
+        "product_id": "OFF-BI-10001120",
+        "product_name": "Ibico EPK-21 Electric Binding System",
+        "category": "Office Supplies",
+        "sub_category": "Binders",
+        "ventas": 15875.916000000001,
+        "beneficio": 3345.2823,
+        "unidades": 13,
+        "margen_agregado": 0.2107142857142857
+      },
+      {
+        "product_id": "TEC-MA-10000045",
+        "product_name": "Zebra ZM400 Thermal Label Printer",
+        "category": "Technology",
+        "sub_category": "Machines",
+        "ventas": 6965.700000000001,
+        "beneficio": 3343.536,
+        "unidades": 6,
+        "margen_agregado": 0.48
+      }
+    ],
+    "bottom_profit": [
+      {
+        "product_id": "FUR-TA-10004289",
+        "product_name": "BoxOffice By Design Rectangular and Half-Moon Meeting Room Tables",
+        "category": "Furniture",
+        "sub_category": "Tables",
+        "ventas": 1706.25,
+        "beneficio": -1148.4375,
+        "unidades": 15,
+        "margen_agregado": -0.6730769230769231
+      },
+      {
+        "product_id": "FUR-TA-10001950",
+        "product_name": "Balt Solid Wood Round Tables",
+        "category": "Furniture",
+        "sub_category": "Tables",
+        "ventas": 6518.754,
+        "beneficio": -1201.0581,
+        "unidades": 19,
+        "margen_agregado": -0.18424657534246575
+      },
+      {
+        "product_id": "OFF-SU-10002881",
+        "product_name": "Martin Yale Chadless Opener Electric Letter Opener",
+        "category": "Office Supplies",
+        "sub_category": "Supplies",
+        "ventas": 16656.2,
+        "beneficio": -1299.1836,
+        "unidades": 22,
+        "margen_agregado": -0.078
+      },
+      {
+        "product_id": "TEC-MA-10002412",
+        "product_name": "Cisco TelePresence System EX90 Videoconferencing Unit",
+        "category": "Technology",
+        "sub_category": "Machines",
+        "ventas": 22638.48,
+        "beneficio": -1811.0784,
+        "unidades": 6,
+        "margen_agregado": -0.08
+      },
+      {
+        "product_id": "OFF-BI-10004995",
+        "product_name": "GBC DocuBind P400 Electric Binding System",
+        "category": "Office Supplies",
+        "sub_category": "Binders",
+        "ventas": 17965.068,
+        "beneficio": -1878.1662000000006,
+        "unidades": 27,
+        "margen_agregado": -0.10454545454545458
+      },
+      {
+        "product_id": "FUR-TA-10001889",
+        "product_name": "Bush Advantage Collection Racetrack Conference Table",
+        "category": "Furniture",
+        "sub_category": "Tables",
+        "ventas": 9544.725,
+        "beneficio": -1934.3976,
+        "unidades": 33,
+        "margen_agregado": -0.20266666666666666
+      },
+      {
+        "product_id": "FUR-TA-10000198",
+        "product_name": "Chromcraft Bull-Nose Wood Oval Conference Tables & Bases",
+        "category": "Furniture",
+        "sub_category": "Tables",
+        "ventas": 9917.64,
+        "beneficio": -2876.1156,
+        "unidades": 27,
+        "margen_agregado": -0.29000000000000004
+      },
+      {
+        "product_id": "TEC-MA-10004125",
+        "product_name": "Cubify CubeX 3D Printer Triple Head Print",
+        "category": "Technology",
+        "sub_category": "Machines",
+        "ventas": 7999.98,
+        "beneficio": -3839.9904,
+        "unidades": 4,
+        "margen_agregado": -0.48000000000000004
+      },
+      {
+        "product_id": "TEC-MA-10000822",
+        "product_name": "Lexmark MX611dhe Monochrome Laser Printer",
+        "category": "Technology",
+        "sub_category": "Machines",
+        "ventas": 16829.901,
+        "beneficio": -4589.973,
+        "unidades": 18,
+        "margen_agregado": -0.2727272727272727
+      },
+      {
+        "product_id": "TEC-MA-10000418",
+        "product_name": "Cubify CubeX 3D Printer Double Head Print",
+        "category": "Technology",
+        "sub_category": "Machines",
+        "ventas": 11099.963,
+        "beneficio": -8879.9704,
+        "unidades": 9,
+        "margen_agregado": -0.8
+      }
+    ]
+  },
+  "monthly": [
+    {
+      "periodo": "2014-01",
+      "ventas": 14236.895,
+      "beneficio": 2450.1907,
+      "pedidos": 32,
+      "clientes": 32,
+      "margen_agregado": 0.1721014799926529
+    },
+    {
+      "periodo": "2014-02",
+      "ventas": 4519.892,
+      "beneficio": 862.3084,
+      "pedidos": 28,
+      "clientes": 27,
+      "margen_agregado": 0.19078075316843854
+    },
+    {
+      "periodo": "2014-03",
+      "ventas": 55691.009,
+      "beneficio": 498.7299,
+      "pedidos": 71,
+      "clientes": 69,
+      "margen_agregado": 0.008955303718774425
+    },
+    {
+      "periodo": "2014-04",
+      "ventas": 28013.973,
+      "beneficio": 3500.894,
+      "pedidos": 66,
+      "clientes": 64,
+      "margen_agregado": 0.1249695642956463
+    },
+    {
+      "periodo": "2014-05",
+      "ventas": 23648.287,
+      "beneficio": 2738.7096,
+      "pedidos": 69,
+      "clientes": 67,
+      "margen_agregado": 0.1158100626907987
+    },
+    {
+      "periodo": "2014-06",
+      "ventas": 34595.1276,
+      "beneficio": 4976.5244,
+      "pedidos": 66,
+      "clientes": 63,
+      "margen_agregado": 0.1438504421067665
+    },
+    {
+      "periodo": "2014-07",
+      "ventas": 33946.393,
+      "beneficio": -841.4826000000004,
+      "pedidos": 65,
+      "clientes": 65,
+      "margen_agregado": -0.024788571793179927
+    },
+    {
+      "periodo": "2014-08",
+      "ventas": 27909.4685,
+      "beneficio": 5318.105,
+      "pedidos": 72,
+      "clientes": 70,
+      "margen_agregado": 0.19054841549562293
+    },
+    {
+      "periodo": "2014-09",
+      "ventas": 81777.3508,
+      "beneficio": 8328.0994,
+      "pedidos": 130,
+      "clientes": 118,
+      "margen_agregado": 0.1018387037306667
+    },
+    {
+      "periodo": "2014-10",
+      "ventas": 31453.393,
+      "beneficio": 3448.2573,
+      "pedidos": 78,
+      "clientes": 75,
+      "margen_agregado": 0.10963069389683969
+    },
+    {
+      "periodo": "2014-11",
+      "ventas": 78628.7167,
+      "beneficio": 9292.1269,
+      "pedidos": 151,
+      "clientes": 139,
+      "margen_agregado": 0.11817726766994277
+    },
+    {
+      "periodo": "2014-12",
+      "ventas": 69545.6205,
+      "beneficio": 8983.5699,
+      "pedidos": 141,
+      "clientes": 134,
+      "margen_agregado": 0.12917520665445784
+    },
+    {
+      "periodo": "2015-01",
+      "ventas": 18174.0756,
+      "beneficio": -3281.007,
+      "pedidos": 29,
+      "clientes": 28,
+      "margen_agregado": -0.18053226322003416
+    },
+    {
+      "periodo": "2015-02",
+      "ventas": 11951.411,
+      "beneficio": 2813.8507999999997,
+      "pedidos": 36,
+      "clientes": 36,
+      "margen_agregado": 0.23544088643591954
+    },
+    {
+      "periodo": "2015-03",
+      "ventas": 38726.252,
+      "beneficio": 9732.0978,
+      "pedidos": 79,
+      "clientes": 77,
+      "margen_agregado": 0.25130492359549794
+    },
+    {
+      "periodo": "2015-04",
+      "ventas": 34195.2085,
+      "beneficio": 4187.4962,
+      "pedidos": 72,
+      "clientes": 69,
+      "margen_agregado": 0.12245856608828688
+    },
+    {
+      "periodo": "2015-05",
+      "ventas": 30131.6865,
+      "beneficio": 4667.869,
+      "pedidos": 74,
+      "clientes": 69,
+      "margen_agregado": 0.15491562345838158
+    },
+    {
+      "periodo": "2015-06",
+      "ventas": 24797.292,
+      "beneficio": 3335.5572,
+      "pedidos": 68,
+      "clientes": 68,
+      "margen_agregado": 0.13451296214118863
+    },
+    {
+      "periodo": "2015-07",
+      "ventas": 28765.325,
+      "beneficio": 3288.6483,
+      "pedidos": 66,
+      "clientes": 64,
+      "margen_agregado": 0.11432682578764536
+    },
+    {
+      "periodo": "2015-08",
+      "ventas": 36898.3322,
+      "beneficio": 5355.8084,
+      "pedidos": 68,
+      "clientes": 64,
+      "margen_agregado": 0.14515041956286578
+    },
+    {
+      "periodo": "2015-09",
+      "ventas": 64595.918,
+      "beneficio": 8209.162699999999,
+      "pedidos": 140,
+      "clientes": 126,
+      "margen_agregado": 0.12708485232766564
+    },
+    {
+      "periodo": "2015-10",
+      "ventas": 31404.9235,
+      "beneficio": 2817.366,
+      "pedidos": 87,
+      "clientes": 79,
+      "margen_agregado": 0.08971096522492723
+    },
+    {
+      "periodo": "2015-11",
+      "ventas": 75972.5635,
+      "beneficio": 12474.7884,
+      "pedidos": 158,
+      "clientes": 146,
+      "margen_agregado": 0.1642012303560087
+    },
+    {
+      "periodo": "2015-12",
+      "ventas": 74919.5212,
+      "beneficio": 8016.9659,
+      "pedidos": 161,
+      "clientes": 141,
+      "margen_agregado": 0.10700770335408924
+    },
+    {
+      "periodo": "2016-01",
+      "ventas": 18542.491,
+      "beneficio": 2824.8233,
+      "pedidos": 48,
+      "clientes": 46,
+      "margen_agregado": 0.15234324773300414
+    },
+    {
+      "periodo": "2016-02",
+      "ventas": 22978.815000000002,
+      "beneficio": 5004.5795,
+      "pedidos": 45,
+      "clientes": 42,
+      "margen_agregado": 0.21779101750895333
+    },
+    {
+      "periodo": "2016-03",
+      "ventas": 51715.875,
+      "beneficio": 3611.968,
+      "pedidos": 86,
+      "clientes": 80,
+      "margen_agregado": 0.06984253867888729
+    },
+    {
+      "periodo": "2016-04",
+      "ventas": 38750.039,
+      "beneficio": 2977.8149,
+      "pedidos": 89,
+      "clientes": 83,
+      "margen_agregado": 0.07684675878648793
+    },
+    {
+      "periodo": "2016-05",
+      "ventas": 56987.728,
+      "beneficio": 8662.1464,
+      "pedidos": 108,
+      "clientes": 96,
+      "margen_agregado": 0.15200020607945625
+    },
+    {
+      "periodo": "2016-06",
+      "ventas": 40344.534,
+      "beneficio": 4750.3781,
+      "pedidos": 97,
+      "clientes": 90,
+      "margen_agregado": 0.11774527126772613
+    },
+    {
+      "periodo": "2016-07",
+      "ventas": 39261.963,
+      "beneficio": 4432.8778999999995,
+      "pedidos": 96,
+      "clientes": 89,
+      "margen_agregado": 0.11290515199150891
+    },
+    {
+      "periodo": "2016-08",
+      "ventas": 31115.3743,
+      "beneficio": 2062.0693,
+      "pedidos": 90,
+      "clientes": 86,
+      "margen_agregado": 0.06627171764409726
+    },
+    {
+      "periodo": "2016-09",
+      "ventas": 73410.0249,
+      "beneficio": 9328.6576,
+      "pedidos": 192,
+      "clientes": 176,
+      "margen_agregado": 0.1270760718676721
+    },
+    {
+      "periodo": "2016-10",
+      "ventas": 59687.745,
+      "beneficio": 16243.142500000002,
+      "pedidos": 105,
+      "clientes": 95,
+      "margen_agregado": 0.27213530181111717
+    },
+    {
+      "periodo": "2016-11",
+      "ventas": 79411.9658,
+      "beneficio": 4011.4075,
+      "pedidos": 183,
+      "clientes": 165,
+      "margen_agregado": 0.05051389245422759
+    },
+    {
+      "periodo": "2016-12",
+      "ventas": 96999.043,
+      "beneficio": 17885.3093,
+      "pedidos": 176,
+      "clientes": 157,
+      "margen_agregado": 0.18438645111168778
+    },
+    {
+      "periodo": "2017-01",
+      "ventas": 43971.374,
+      "beneficio": 7140.4391,
+      "pedidos": 69,
+      "clientes": 67,
+      "margen_agregado": 0.16238835520582093
+    },
+    {
+      "periodo": "2017-02",
+      "ventas": 20301.1334,
+      "beneficio": 1613.872,
+      "pedidos": 53,
+      "clientes": 53,
+      "margen_agregado": 0.07949664524641763
+    },
+    {
+      "periodo": "2017-03",
+      "ventas": 58872.3528,
+      "beneficio": 14751.8915,
+      "pedidos": 118,
+      "clientes": 115,
+      "margen_agregado": 0.25057417953236616
+    },
+    {
+      "periodo": "2017-04",
+      "ventas": 36521.5361,
+      "beneficio": 933.2900000000004,
+      "pedidos": 116,
+      "clientes": 109,
+      "margen_agregado": 0.025554511109405403
+    },
+    {
+      "periodo": "2017-05",
+      "ventas": 44261.1102,
+      "beneficio": 6342.5828,
+      "pedidos": 118,
+      "clientes": 113,
+      "margen_agregado": 0.14329922524175637
+    },
+    {
+      "periodo": "2017-06",
+      "ventas": 52981.7257,
+      "beneficio": 8223.3357,
+      "pedidos": 133,
+      "clientes": 118,
+      "margen_agregado": 0.15521079374732408
+    },
+    {
+      "periodo": "2017-07",
+      "ventas": 45264.416,
+      "beneficio": 6952.6212000000005,
+      "pedidos": 111,
+      "clientes": 102,
+      "margen_agregado": 0.1536001524906452
+    },
+    {
+      "periodo": "2017-08",
+      "ventas": 63120.888,
+      "beneficio": 9040.9557,
+      "pedidos": 111,
+      "clientes": 104,
+      "margen_agregado": 0.14323239083708708
+    },
+    {
+      "periodo": "2017-09",
+      "ventas": 87866.652,
+      "beneficio": 10991.5556,
+      "pedidos": 226,
+      "clientes": 196,
+      "margen_agregado": 0.12509359751182964
+    },
+    {
+      "periodo": "2017-10",
+      "ventas": 77776.9232,
+      "beneficio": 9275.2755,
+      "pedidos": 147,
+      "clientes": 136,
+      "margen_agregado": 0.11925485244703019
+    },
+    {
+      "periodo": "2017-11",
+      "ventas": 118447.825,
+      "beneficio": 9690.1037,
+      "pedidos": 261,
+      "clientes": 216,
+      "margen_agregado": 0.08180904714797423
+    },
+    {
+      "periodo": "2017-12",
+      "ventas": 83829.3188,
+      "beneficio": 8483.3468,
+      "pedidos": 224,
+      "clientes": 195,
+      "margen_agregado": 0.10119784964780126
+    }
+  ],
+  "discounts": {
+    "bins": [
+      {
+        "rango_descuento": "0-5 %",
+        "lineas": 4798,
+        "ventas": 1087908.47,
+        "beneficio": 320987.6032,
+        "beneficio_medio": 66.90029245518967,
+        "descuento_medio": 0.0,
+        "margen_agregado": 0.2950501922280282
+      },
+      {
+        "rango_descuento": "5-10 %",
+        "lineas": 94,
+        "ventas": 54369.351,
+        "beneficio": 9029.177,
+        "beneficio_medio": 96.05507446808511,
+        "descuento_medio": 0.1,
+        "margen_agregado": 0.1660710829525995
+      },
+      {
+        "rango_descuento": "10-20 %",
+        "lineas": 3709,
+        "ventas": 792152.8895,
+        "beneficio": 91756.2975,
+        "beneficio_medio": 24.738823806956052,
+        "descuento_medio": 0.19929900242653006,
+        "margen_agregado": 0.11583155059614283
+      },
+      {
+        "rango_descuento": "20-30 %",
+        "lineas": 226,
+        "ventas": 102945.283,
+        "beneficio": -10357.2186,
+        "beneficio_medio": -45.828400884955755,
+        "descuento_medio": 0.3,
+        "margen_agregado": -0.10060896719279504
+      },
+      {
+        "rango_descuento": "30-40 %",
+        "lineas": 233,
+        "ventas": 130911.2428,
+        "beneficio": -25448.1881,
+        "beneficio_medio": -109.219691416309,
+        "descuento_medio": 0.3907296137339056,
+        "margen_agregado": -0.1943926858816743
+      },
+      {
+        "rango_descuento": "40-100 %",
+        "lineas": 933,
+        "ventas": 128632.252,
+        "beneficio": -99558.5905,
+        "beneficio_medio": -106.70802840300108,
+        "descuento_medio": 0.7002679528403001,
+        "margen_agregado": -0.7739784459343836
+      }
+    ],
+    "spearman": {
+      "rho": -0.5432212027467294,
+      "p_value": 0.0,
+      "p_value_display": "< 1e-300 (límite numérico)"
+    },
+    "model": [
+      {
+        "modelo": "principal_sin_ventas",
+        "formula": "profit ~ discount + C(region) + C(category) + C(order_year)",
+        "termino": "discount",
+        "coeficiente": -249.67289217732545,
+        "error_estandar_cluster": 17.781286963872176,
+        "p_valor": 8.70650019841362e-45,
+        "ic_95_inferior": -284.5235742252865,
+        "ic_95_superior": -214.8222101293644,
+        "observaciones": 9993,
+        "r2": 0.05710648355849024
+      },
+      {
+        "modelo": "sensibilidad_con_ventas",
+        "formula": "profit ~ discount + C(region) + C(category) + C(order_year) + sales",
+        "termino": "discount",
+        "coeficiente": -236.74107119818987,
+        "error_estandar_cluster": 20.862929673267505,
+        "p_valor": 7.635633730021483e-30,
+        "ic_95_inferior": -277.6316619697862,
+        "ic_95_superior": -195.85048042659355,
+        "observaciones": 9993,
+        "r2": 0.2797779003183344
+      }
+    ]
+  },
+  "customers": {
+    "count": 793,
+    "high_value": {
+      "clientes": 199,
+      "porcentaje_clientes": 0.2509457755359395,
+      "ventas": 1266169.3325999998,
+      "beneficio": 187867.2598,
+      "participacion_ventas": 0.551246719377665,
+      "participacion_beneficio": 0.6559403056356656
+    },
+    "summary": [
+      {
+        "high_monetary": false,
+        "clientes": 594,
+        "ventas_totales": 1030750.1557,
+        "ventas_medias": 1735.2696223905723,
+        "beneficio_total": 98541.8207,
+        "frecuencia_media": 5.787878787878788,
+        "proporcion_beneficio_positivo": 0.7828282828282829
+      },
+      {
+        "high_monetary": true,
+        "clientes": 199,
+        "ventas_totales": 1266169.3326,
+        "ventas_medias": 6362.659962814071,
+        "beneficio_total": 187867.2598,
+        "frecuencia_media": 7.894472361809045,
+        "proporcion_beneficio_positivo": 0.8693467336683417
+      }
+    ]
+  },
+  "clusters": {
+    "k": 2,
+    "silhouette": 0.350101102145006,
+    "stability_ari": 0.9166057114953791,
+    "pca_variance": 0.8749899403134702,
+    "profiles": [
+      {
+        "cluster": 0,
+        "customer_count": 284,
+        "recency_mean": 272.11619718309856,
+        "recency_median": 204.0,
+        "frequency_mean": 4.007042253521127,
+        "monetary_mean": 1184.4716883802816,
+        "monetary_median": 954.8846000000001,
+        "monetary_total": 336389.9595,
+        "profit_mean": 116.93105774647888,
+        "profit_total": 33208.4204,
+        "high_monetary_share": 0.02464788732394366,
+        "positive_profit_share": 0.7570422535211268,
+        "aggregate_margin": 0.09872001069639537
+      },
+      {
+        "cluster": 1,
+        "customer_count": 509,
+        "recency_mean": 78.44007858546169,
+        "recency_median": 48.0,
+        "frequency_mean": 7.605108055009823,
+        "monetary_mean": 3851.727954420432,
+        "monetary_median": 3124.8320000000003,
+        "monetary_total": 1960529.5288,
+        "profit_mean": 497.44726935166995,
+        "profit_total": 253200.6601,
+        "high_monetary_share": 0.37721021611001965,
+        "positive_profit_share": 0.831041257367387,
+        "aggregate_margin": 0.12914911832773004
+      }
+    ],
+    "evaluation": [
+      {
+        "k": 2,
+        "inertia": 1481.9742325662846,
+        "silhouette": 0.350101102145006,
+        "stability_ari": 0.9166057114953791
+      },
+      {
+        "k": 3,
+        "inertia": 1183.120827586755,
+        "silhouette": 0.2546459377849104,
+        "stability_ari": 0.7811471267000363
+      },
+      {
+        "k": 4,
+        "inertia": 987.0996490440515,
+        "silhouette": 0.25371869145789755,
+        "stability_ari": 0.6845621357704074
+      },
+      {
+        "k": 5,
+        "inertia": 853.4781952401597,
+        "silhouette": 0.2512836232501949,
+        "stability_ari": 0.7547615272384359
+      },
+      {
+        "k": 6,
+        "inertia": 769.9082118991627,
+        "silhouette": 0.24268944232346712,
+        "stability_ari": 0.5666066351643344
+      },
+      {
+        "k": 7,
+        "inertia": 703.7288899420687,
+        "silhouette": 0.23344160230413047,
+        "stability_ari": 0.46530573466756076
+      },
+      {
+        "k": 8,
+        "inertia": 637.605775251915,
+        "silhouette": 0.24008127632279416,
+        "stability_ari": 0.5024130245474276
+      }
+    ]
+  }
+}
