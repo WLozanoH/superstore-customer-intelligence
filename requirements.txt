@@ -1,13 +1,4 @@
-kagglehub>=0.3
-numpy>=1.26
-pandas>=2.2
-scipy>=1.12
-statsmodels>=0.14
-scikit-learn>=1.4
-matplotlib>=3.8
-seaborn>=0.13
-openpyxl>=3.1
-python-dotenv>=1.0
-jupyter>=1.0
-pytest>=8.0
-ruff>=0.9
+# Instala el paquete en modo editable y sus dependencias de desarrollo.
+# Para producción, usa: pip install .
+-c constraints.txt
+-e .[dev]
