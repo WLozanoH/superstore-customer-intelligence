@@ -4,38 +4,68 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "superstore-customer-intelligence"
-version = "0.1.0"
+version = "0.2.0"
 description = "Analítica comercial y segmentación de clientes para Superstore"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
+authors = [{ name = "Superstore Customer Intelligence" }]
 dependencies = [
+    "joblib>=1.4",
     "kagglehub>=0.3",
+    "matplotlib>=3.8",
     "numpy>=1.26",
     "pandas>=2.2",
-    "scipy>=1.12",
-    "statsmodels>=0.14",
     "scikit-learn>=1.4",
-    "matplotlib>=3.8",
+    "scipy>=1.12",
     "seaborn>=0.13",
-    "openpyxl>=3.1",
-    "python-dotenv>=1.0",
-    "jupyter>=1.0",
+    "statsmodels>=0.14",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0", "ruff>=0.9"]
+dev = [
+    "ipykernel>=6.29",
+    "jupyterlab>=4.0",
+    "pre-commit>=4.0",
+    "pytest>=8.0",
+    "pytest-cov>=7.0",
+    "ruff>=0.9",
+]
+
+[project.scripts]
+superstore-pipeline = "superstore.pipeline:main"
 
 [tool.setuptools]
-packages = []
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["superstore*"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py310"
+target-version = "py311"
 extend-include = ["*.ipynb"]
 
 [tool.ruff.lint]
-select = ["E4", "E7", "E9", "F"]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["superstore"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-ra"
+addopts = "-ra --strict-markers"
+filterwarnings = [
+    "error::FutureWarning",
+    "error::DeprecationWarning",
+]
+
+[tool.coverage.run]
+source = ["superstore"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 80
+skip_covered = true
