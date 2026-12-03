@@ -53,6 +53,10 @@ ignore = ["E501"]
 [tool.ruff.lint.isort]
 known-first-party = ["superstore"]
 
+[tool.ruff.lint.per-file-ignores]
+# Los notebooks antiguos usan guiones tipográficos y un orden de imports propio.
+"*.ipynb" = ["RUF001", "I001"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra --strict-markers"
