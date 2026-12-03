@@ -5,12 +5,20 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+*.egg-info/
 
 # Notebooks y configuración local
 .ipynb_checkpoints/
 .env
 .env.*
 !.env.example
+scratch/
 
 # Datos obtenidos o derivados; solo se versionan los archivos .gitkeep
 /data/raw/*
@@ -21,3 +29,4 @@ __pycache__/
 !/data/final/.gitkeep
 /reports/figures/*
 !/reports/figures/.gitkeep
+/reports/run_manifest.json
