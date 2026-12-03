@@ -1,32 +1,56 @@
-# Power BI · especificación inicial
+# Power BI · especificación del dashboard
 
-El archivo `superstore_dashboard.pbix` aún no está construido. Este documento define el contrato de datos y las páginas para prepararlo cuando existan las tablas analíticas generadas por los notebooks.
+El archivo `superstore_dashboard.pbix` aún no está construido. Este documento define el contrato de datos y las páginas para prepararlo con las tablas generadas por `python -m superstore.pipeline`.
 
-## Tablas de entrada previstas
+## Tablas de entrada
 
-- `data/processed/superstore_clean.csv`: detalle de líneas de pedido para análisis temporal, producto, región y segmento.
-- `data/final/ventas_mensuales.csv`, `rendimiento_regional.csv`, `rendimiento_segmento.csv`, `rentabilidad_categoria.csv`, `rentabilidad_subcategoria.csv`, `rentabilidad_producto.csv` y `analisis_descuentos.csv`: resúmenes generados por el notebook 02.
-- `data/final/customer_rfm.csv` y `customer_value_summary.csv`: métricas por cliente y agregado de alto Monetary (notebook 03).
-- `data/final/high_value_customers.csv`: clientes en el cuartil superior de Monetary, conservando su beneficio individual.
-- `data/final/customer_segments.csv`, `cluster_profiles.csv` y `kmeans_evaluation.csv`: asignación, perfil de cluster y métricas del notebook 04.
+| Archivo | Grano | Uso |
+|---|---|---|
+| `data/processed/superstore_clean.csv` | Línea de pedido | Detalle temporal, producto, región y segmento. |
+| `data/final/product_dim.csv` | `product_id` | Dimensión canónica de producto. |
+| `data/final/customer_dim.csv` | `customer_id` | Dimensión de cliente con reglas de región. |
+| `data/final/ventas_mensuales.csv` | Mes | Tendencia de ventas, beneficio y pedidos. |
+| `data/final/rendimiento_regional.csv` | Región | Comparación regional. |
+| `data/final/rendimiento_segmento.csv` | Segmento comercial | Comparación Consumer/Corporate/Home Office. |
+| `data/final/rentabilidad_categoria.csv` | Categoría | Rentabilidad por categoría. |
+| `data/final/rentabilidad_subcategoria.csv` | Categoría + subcategoría | Detalle de márgenes. |
+| `data/final/rentabilidad_producto.csv` | `product_id` | Rentabilidad por producto con nombre canónico. |
+| `data/final/analisis_descuentos.csv` | Rango de descuento | Líneas, ventas, beneficio y margen. |
+| `data/final/modelo_descuentos.csv` | Modelo + término | Coeficientes observacionales e intervalos. |
+| `data/final/customer_rfm.csv` | `customer_id` | RFM, beneficio y flags de valor. |
+| `data/final/customer_value_summary.csv` | Alto/bajo Monetary | Comparación agregada de clientes. |
+| `data/final/high_value_customers.csv` | `customer_id` | Cuartil superior de Monetary. |
+| `data/final/customer_segments.csv` | `customer_id` | Cluster, coordenadas PCA y RFM. |
+| `data/final/cluster_profiles.csv` | Cluster | Perfil agregado de cada cluster. |
+| `data/final/kmeans_evaluation.csv` | `k` | Inertia, silhouette y estabilidad. |
 
-Los CSV se generaron al ejecutar los notebooks, pero se excluyen de Git; usa rutas relativas al repositorio o configura las rutas en Power BI Desktop. `customer_id` es la clave de cliente y `reference_date` documenta la fecha de cálculo RFM.
+Los CSV se generan al ejecutar el pipeline y se excluyen de Git. Usa rutas relativas al repositorio o configura las rutas en Power BI Desktop.
+
+## Claves y reglas
+
+- `customer_id` es único en `customer_rfm.csv`, `customer_segments.csv` y `customer_dim.csv`.
+- `product_id` es único en `product_dim.csv` y en `rentabilidad_producto.csv`.
+- `order_id` identifica pedidos; `row_id` identifica líneas y no debe usarse como clave de negocio.
+- `region` del detalle es un atributo de pedido. Para atributos de cliente usa `primary_region`, `last_region` o `region_count` de `customer_dim.csv`, y documenta la regla elegida.
+- `reference_date` documenta la fecha de cálculo RFM. No la mezcles con `order_date`.
+- No combines agregados de distinto grano (cliente, pedido, mes) sin una relación explícita; duplicarías ventas.
 
 ## Modelo recomendado
 
-- Mantener la tabla de detalle de pedidos separada de las tablas agregadas de cliente para no duplicar ventas al combinar granos distintos.
-- `customer_id` debe ser único en RFM y en asignación de cluster.
-- Crear una tabla calendario y relacionarla con `order_date`.
-- Usar una dimensión de clientes si se combinan atributos de cliente con RFM/cluster.
+- Tabla de hechos: `superstore_clean` a grano de línea de pedido.
+- Dimensiones: `product_dim`, `customer_dim` y una tabla calendario relacionada con `order_date`.
+- Tablas agregadas de cliente: RFM y clusters, relacionadas por `customer_id`, solo para páginas de cliente.
+- Tablas agregadas comerciales: usar en visuales independientes o mediante relaciones por la dimensión correspondiente.
 
 ## Medidas
 
-- Ventas: suma de `sales`.
-- Beneficio: suma de `profit`.
-- Margen agregado: beneficio dividido entre ventas (no promedio simple de márgenes de fila).
-- Pedidos: conteo distinto de `order_id`.
-- Clientes: conteo distinto de `customer_id`.
-- Valor medio por pedido: ventas divididas entre pedidos distintos.
+- **Ventas:** suma de `sales`.
+- **Beneficio:** suma de `profit`.
+- **Margen agregado:** beneficio dividido entre ventas; nunca promedio simple de márgenes de fila.
+- **Pedidos:** conteo distinto de `order_id`.
+- **Clientes:** conteo distinto de `customer_id`.
+- **Valor medio por pedido:** ventas divididas entre pedidos distintos.
+- **Participación de alto valor:** ventas del grupo alto divididas entre ventas totales.
 
 No interpretar el volumen de ventas como rentabilidad. Las métricas de descuento son descriptivas y no prueban causalidad.
 
@@ -36,5 +60,6 @@ No interpretar el volumen de ventas como rentabilidad. Las métricas de descuent
 2. **Desempeño comercial:** categoría/subcategoría, rentabilidad de productos y distribución regional.
 3. **Clientes:** frecuencia, valor monetario, beneficio por cliente y distribución RFM.
 4. **Segmentación:** tamaño de cluster, perfiles RFM, ventas y beneficio comparados.
+5. **Descuentos:** beneficio por rango y coeficientes del modelo, con advertencia de asociación.
 
-Documentar filtros, fecha de referencia RFM, origen de datos y fecha de actualización en el propio informe.
+Documenta filtros, fecha de referencia RFM, regla de región, origen de datos y fecha de actualización en el propio informe.
