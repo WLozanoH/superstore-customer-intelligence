@@ -1,3 +1,27 @@
-# `src/`
+# `src/superstore`
 
-Por decisión de alcance, no se implementan módulos Python ni un `run_pipeline.py`. Las transformaciones y funciones analíticas se desarrollan paso a paso dentro de los notebooks de `notebooks/`, tal como se documenta en el README. Esta carpeta se conserva como referencia arquitectónica; no debe duplicarse aquí la lógica de los notebooks.
+Paquete Python con la lógica reutilizable del proyecto. Los notebooks de `notebooks/` son la capa de narrativa y presentación; no contienen la implementación de las transformaciones.
+
+## Módulos
+
+| Módulo | Responsabilidad |
+|---|---|
+| `config.py` | Rutas, parámetros, variables de entorno y descubrimiento de la raíz. |
+| `ingest.py` | Descarga con KaggleHub o reutilización de la copia local. |
+| `io.py` | Lectura, escritura atómica, hashes y manifiesto de ejecución. |
+| `etl.py` | Normalización, limpieza, validaciones y dimensiones de producto/cliente. |
+| `metrics.py` | Agregaciones comerciales, descuentos y modelos observacionales. |
+| `rfm.py` | Construcción de RFM, umbral de alto valor y resumen de cliente. |
+| `segmentation.py` | `log1p`, escalado, K-Means, PCA, estabilidad y persistencia. |
+| `plotting.py` | Figuras reutilizables. |
+| `reporting.py` | Generación de `metrics.json` y del resumen ejecutivo. |
+| `pipeline.py` | Orquestación y CLI (`python -m superstore.pipeline`). |
+
+## Uso
+
+```bash
+pip install -e ".[dev]"
+python -m superstore.pipeline
+pytest
+ruff check src tests notebooks
+```
