@@ -1,12 +1,16 @@
 # Versiones validadas localmente (Python 3.14.7, Windows).
 # Se usan como restricciones en CI y en instalaciones reproducibles.
+# NumPy 2.5 y SciPy 1.18 requieren Python 3.12; en 3.11 se fijan las ultimas
+# versiones con soporte para esa rama.
 joblib==1.6.0
 kagglehub==1.0.3
 matplotlib==3.11.2
-numpy==2.5.5
+numpy==2.5.5; python_version >= "3.12"
+numpy==2.4.6; python_version < "3.12"
 pandas==3.1.1
 scikit-learn==1.9.1
-scipy==1.18.1
+scipy==1.18.1; python_version >= "3.12"
+scipy==1.17.1; python_version < "3.12"
 seaborn==0.13.2
 statsmodels==0.15.0
 
