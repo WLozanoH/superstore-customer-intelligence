@@ -31,6 +31,7 @@ def read_clean(path: Path | str) -> pd.DataFrame:
     return pd.read_csv(
         Path(path),
         parse_dates=list(READ_DATE_COLUMNS),
+        # El código postal debe seguir siendo texto para conservar los ceros.
         dtype={"postal_code": "string"},
     )
 
@@ -40,6 +41,8 @@ def write_csv(data: pd.DataFrame, path: Path | str) -> Path:
     destination = Path(path)
     destination.parent.mkdir(parents=True, exist_ok=True)
 
+    # El temporal se crea en el mismo directorio para que ``replace`` sea atómico
+    # incluso si el destino está en otra unidad o carpeta.
     descriptor, temporary_name = tempfile.mkstemp(
         prefix=f".{destination.stem}.",
         suffix=".tmp",
@@ -52,6 +55,7 @@ def write_csv(data: pd.DataFrame, path: Path | str) -> Path:
         data.to_csv(temporary, index=False, date_format="%Y-%m-%d")
         temporary.replace(destination)
     finally:
+        # Si la escritura falla, se limpia el temporal sin tocar el archivo previo.
         temporary.unlink(missing_ok=True)
 
     return destination
@@ -85,6 +89,7 @@ def write_json(payload: Any, path: Path | str, *, indent: int = 2) -> Path:
 def sha256_file(path: Path | str, chunk_size: int = 1024 * 1024) -> str:
     """Calcula el SHA-256 de un archivo por bloques."""
     digest = hashlib.sha256()
+    # Se lee por bloques para no cargar archivos grandes completos en memoria.
     with Path(path).open("rb") as file:
         for chunk in iter(lambda: file.read(chunk_size), b""):
             digest.update(chunk)
@@ -102,6 +107,7 @@ def git_commit(project_root: Path | str) -> str | None:
             text=True,
         )
     except (OSError, subprocess.CalledProcessError):
+        # El manifiesto debe funcionar también en una copia sin historial Git.
         return None
     return result.stdout.strip() or None
 
@@ -124,6 +130,7 @@ def package_versions() -> dict[str, str]:
         try:
             versions[package] = metadata.version(package)
         except metadata.PackageNotFoundError:
+            # Se registra el estado real en vez de omitir la dependencia.
             versions[package] = "not-installed"
     return versions
 
@@ -146,12 +153,15 @@ def jsonable(value: Any) -> Any:
     if value is None:
         return None
     try:
+        # ``pd.isna`` cubre NaN, NaT y valores nullable de pandas.
         if pd.isna(value):
             return None
     except (TypeError, ValueError):
+        # Algunos objetos (listas, arrays) no admiten una comprobación escalar.
         pass
     if hasattr(value, "item"):
         try:
+            # Convierte escalares de numpy a tipos nativos de Python.
             return value.item()
         except (ValueError, AttributeError):
             pass
@@ -162,6 +172,7 @@ def _display_path(path: Path, project_root: Path) -> str:
     """Ruta relativa al proyecto cuando sea posible, para manifiestos portables."""
     resolved = path.resolve()
     root = project_root.resolve()
+    # Las rutas relativas evitan filtrar la carpeta personal en el manifiesto.
     if resolved.is_relative_to(root):
         return resolved.relative_to(root).as_posix()
     return resolved.as_posix()
@@ -183,6 +194,7 @@ def build_manifest(
         "package_versions": package_versions(),
         "source": {
             "path": _display_path(source_path, project_root),
+            # El hash permite verificar que la ejecución usó el mismo CSV.
             "sha256": sha256_file(source_path),
             "bytes": source_path.stat().st_size,
         },
