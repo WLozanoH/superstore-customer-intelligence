@@ -19,7 +19,7 @@ ingest → etl → metrics ─┬→ reporting → metrics.json / informes
 | `superstore.metrics` | Agregados, descuentos y modelos con errores agrupados. |
 | `superstore.rfm` | RFM, umbral de alto valor y resumen por cliente. |
 | `superstore.segmentation` | `log1p`, escalado, K-Means, PCA, estabilidad y persistencia. |
-| `superstore.plotting` | Figuras reutilizables. |
+| `superstore.plotting` | Figuras reutilizables con Seaborn. |
 | `superstore.reporting` | Informes generados desde métricas, sin cifras manuales. |
 | `superstore.pipeline` | Orquestación y CLI. |
 
@@ -31,7 +31,7 @@ ingest → etl → metrics ─┬→ reporting → metrics.json / informes
 - El pipeline calcula SHA-256 del CSV fuente, versiones de dependencias y commit de Git.
 - Cada ejecución escribe `reports/run_manifest.json` con hashes de las salidas y metadatos.
 - Los CSV y figuras se escriben de forma atómica para evitar archivos parciales.
-- Los CSV, figuras y modelos están excluidos de Git. Los informes agregados se pueden versionar como evidencia; los notebooks se versionan sin outputs.
+- Los CSV, figuras y modelos están excluidos de Git. Los informes agregados se pueden versionar como evidencia; los notebooks se versionan con outputs para que los resultados y gráficos sean revisables sin re-ejecutarlos.
 
 Comandos:
 
