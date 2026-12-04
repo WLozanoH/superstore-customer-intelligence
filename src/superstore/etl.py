@@ -1,4 +1,8 @@
-"""ETL, validaciones y dimensiones del dataset Superstore."""
+"""ETL, validaciones y dimensiones del dataset Superstore.
+
+Flujo: normalizar nombres -> convertir tipos -> validar reglas de negocio ->
+deduplicar por clave de negocio -> construir dimensiones.
+"""
 
 from __future__ import annotations
 
@@ -6,6 +10,7 @@ from collections.abc import Iterable
 
 import pandas as pd
 
+# Columnas mínimas que deben existir para que el ETL pueda operar.
 REQUIRED_COLUMNS = {
     "row_id",
     "order_id",
@@ -30,6 +35,7 @@ REQUIRED_COLUMNS = {
     "profit",
 }
 
+# Un nulo aquí rompe métricas, claves o validaciones; se comprueba antes de seguir.
 CRITICAL_COLUMNS = (
     "row_id",
     "order_id",
@@ -43,6 +49,7 @@ CRITICAL_COLUMNS = (
     "profit",
 )
 
+# Atributos descriptivos que tampoco se imputan: se exige que vengan completos.
 DIMENSION_COLUMNS = (
     "ship_mode",
     "customer_name",
@@ -63,6 +70,8 @@ NUMERIC_COLUMNS = ("row_id", "sales", "quantity", "discount", "profit")
 def normalize_columns(data: pd.DataFrame) -> pd.DataFrame:
     """Devuelve una copia con nombres de columna en ``snake_case``."""
     normalized = data.copy()
+    # Se reemplaza cualquier secuencia no alfanumérica por ``_`` para unificar
+    # nombres como "Sub-Category" y "Sub Category".
     normalized.columns = (
         normalized.columns.str.strip()
         .str.lower()
@@ -70,6 +79,8 @@ def normalize_columns(data: pd.DataFrame) -> pd.DataFrame:
         .str.strip("_")
     )
 
+    # Dos columnas distintas podrían colapsar al mismo nombre; es preferible
+    # fallar aquí antes de que pandas sobrescriba datos en silencio.
     duplicated = normalized.columns[normalized.columns.duplicated()].tolist()
     if duplicated:
         raise ValueError(
@@ -80,6 +91,7 @@ def normalize_columns(data: pd.DataFrame) -> pd.DataFrame:
 
 def _strip_text(data: pd.DataFrame) -> pd.DataFrame:
     result = data.copy()
+    # Solo se recortan columnas de texto; fechas y números se convierten aparte.
     text_columns = result.select_dtypes(include=["object", "string"]).columns
     for column in text_columns:
         result[column] = result[column].astype("string").str.strip()
@@ -93,9 +105,12 @@ def normalize_postal_code(series: pd.Series) -> pd.Series:
     elimina ceros a la izquierda y rompe análisis geográficos.
     """
     values = series.astype("string").str.strip()
+    # Se conservan como máximo cinco dígitos y se rellena con ceros a la izquierda.
     digits = values.str.extract(r"(\d{1,5})", expand=False)
     normalized = digits.str.zfill(5)
 
+    # Un valor distinto de cinco dígitos indica un problema de origen; no se
+    # corrige a ciegas porque podría alterar la geografía del cliente.
     present = normalized.dropna()
     invalid = present.loc[~present.str.fullmatch(r"\d{5}")]
     if not invalid.empty:
@@ -108,6 +123,7 @@ def normalize_postal_code(series: pd.Series) -> pd.Series:
 def _validate_no_nulls(data: pd.DataFrame, columns: Iterable[str]) -> None:
     nulls = data[list(columns)].isna().sum()
     if nulls.gt(0).any():
+        # Se muestra el conteo por columna para facilitar el diagnóstico.
         raise ValueError(
             "Hay nulos o conversiones inválidas en campos obligatorios:\n"
             f"{nulls[nulls.gt(0)].to_string()}"
@@ -118,6 +134,8 @@ def _validate_consistency(data: pd.DataFrame, key: str, attributes: Iterable[str
     for attribute in attributes:
         conflicts = data.groupby(key, observed=True)[attribute].nunique(dropna=False)
         if conflicts.gt(1).any():
+            # Si una clave tiene más de un valor para el mismo atributo, la relación
+            # 1:1 se rompe y las dimensiones dejarían de ser deterministas.
             examples = conflicts[conflicts.gt(1)].index[:5].tolist()
             raise ValueError(f"{key} no es consistente con {attribute}. Ejemplos: {examples}")
 
@@ -129,6 +147,7 @@ def clean_superstore(raw: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, object]
     excepto ``row_id``. Como ``row_id`` es un sustituto único, incluirlo haría
     que ``drop_duplicates`` nunca eliminara duplicados reales.
     """
+    # Se guarda el tamaño original antes de filtrar para el reporte de calidad.
     source_rows = len(raw)
     data = normalize_columns(raw)
     data = _strip_text(data)
@@ -138,11 +157,15 @@ def clean_superstore(raw: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, object]
         raise ValueError(f"Faltan columnas obligatorias: {sorted(missing)}")
 
     for column in DATE_COLUMNS:
+        # ``errors="coerce"`` convierte formatos inválidos en NaT; la validación
+        # posterior los detecta como nulos.
         data[column] = pd.to_datetime(data[column], format="%m/%d/%Y", errors="coerce")
 
     for column in NUMERIC_COLUMNS:
+        # Igual que las fechas: lo no numérico se vuelve NaN y se valida después.
         data[column] = pd.to_numeric(data[column], errors="coerce")
 
+    # El código postal se trata como identificador, no como medida numérica.
     data["postal_code"] = normalize_postal_code(data["postal_code"])
 
     _validate_no_nulls(data, CRITICAL_COLUMNS)
@@ -168,10 +191,13 @@ def clean_superstore(raw: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, object]
     if (data["ship_date"] < data["order_date"]).any():
         raise ValueError("Hay envíos anteriores a la fecha del pedido.")
 
+    # Reglas de negocio: un pedido pertenece a un cliente/fecha y un producto a
+    # una categoría/subcategoría. Si no se cumple, las dimensiones serían ambiguas.
     _validate_consistency(data, "order_id", ("customer_id", "order_date"))
     _validate_consistency(data, "product_id", ("category", "sub_category"))
     _validate_consistency(data, "customer_id", ("customer_name", "segment"))
 
+    # ``row_id`` es un sustituto único; si entra en la clave, nunca habría duplicados.
     business_key = [column for column in data.columns if column != "row_id"]
     duplicated_rows = int(data.duplicated(subset=business_key, keep="first").sum())
     data = data.drop_duplicates(subset=business_key, keep="first").copy()
@@ -179,8 +205,10 @@ def clean_superstore(raw: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, object]
     if data["row_id"].duplicated().any():
         raise ValueError("row_id no es único después de eliminar duplicados de negocio.")
 
+    # Orden estable para que los CSV y las métricas sean reproducibles.
     data = data.sort_values(["order_date", "order_id", "row_id"]).reset_index(drop=True)
 
+    # Este reporte alimenta ``resumen_calidad.csv`` y la narrativa del notebook 01.
     report: dict[str, object] = {
         "filas_fuente": source_rows,
         "filas_limpias": len(data),
@@ -198,6 +226,7 @@ def clean_superstore(raw: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, object]
 
 def build_quality_summary(report: dict[str, object]) -> pd.DataFrame:
     """Convierte el reporte del ETL en una tabla exportable."""
+    # Se renombra solo lo necesario para que el CSV final sea legible.
     labels = {
         "filas_fuente": "filas_fuente",
         "filas_limpias": "filas_limpias",
@@ -225,10 +254,12 @@ def _mode(values: pd.Series) -> object:
         return pd.NA
     counts = clean.value_counts()
     top = counts[counts == counts.max()].index.tolist()
+    # El desempate alfabético evita que el resultado dependa del orden de las filas.
     return sorted(str(value) for value in top)[0]
 
 
 def _canonical_name(values: pd.Series) -> object:
+    # Se elige el nombre más frecuente para que la dimensión sea estable.
     return _mode(values)
 
 
@@ -244,6 +275,7 @@ def build_product_dimension(data: pd.DataFrame) -> pd.DataFrame:
             product_name=("product_name", _canonical_name),
             category=("category", "first"),
             sub_category=("sub_category", "first"),
+            # ``nunique`` documenta cuántas variantes de nombre traía la fuente.
             name_variants=("product_name", "nunique"),
         )
         .sort_values("product_id")
@@ -260,14 +292,17 @@ def build_customer_dimension(data: pd.DataFrame) -> pd.DataFrame:
     ``primary_region`` (moda), ``last_region`` (último pedido) y
     ``region_count`` para que el consumidor elija la regla adecuada.
     """
+    # El orden por fecha permite que ``last_region`` sea realmente la última compra.
     ordered = data.sort_values(["order_date", "row_id"])
     dimension = (
         ordered.groupby("customer_id", as_index=False, observed=True)
         .agg(
             customer_name=("customer_name", "first"),
             segment=("segment", "first"),
+            # La moda representa la región más habitual del cliente.
             primary_region=("region", _mode),
             last_region=("region", lambda values: values.iloc[-1]),
+            # ``region_count`` > 1 indica que el cliente compró en varias regiones.
             region_count=("region", "nunique"),
             primary_city=("city", _mode),
             primary_state=("state", _mode),
@@ -285,5 +320,6 @@ def build_customer_dimension(data: pd.DataFrame) -> pd.DataFrame:
 
 def assert_unique_key(data: pd.DataFrame, key: str, name: str) -> None:
     """Falla si una clave no es única."""
+    # Una dimensión con claves duplicadas rompería los ``merge`` posteriores.
     if data[key].duplicated().any():
         raise ValueError(f"La clave {key} no es única en {name}.")

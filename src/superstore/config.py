@@ -1,8 +1,8 @@
 """Configuración central del proyecto.
 
 Las rutas y parámetros analíticos se definen aquí para evitar duplicarlos en
-cada notebook. Cualquier valor puede sobrescribirse con variables de entorno
-documentadas en ``.env.example``.
+cada notebook. La precedencia es: overrides explícitos > variables de entorno >
+valores por defecto. Las variables de entorno se documentan en ``.env.example``.
 """
 
 from __future__ import annotations
@@ -19,9 +19,12 @@ DEFAULT_SOURCE_FILENAME = "Sample - Superstore.csv"
 def discover_project_root(start: Path | None = None) -> Path:
     """Devuelve la raíz del proyecto buscando ``pyproject.toml`` hacia arriba."""
     current = Path(start or Path.cwd()).resolve()
+    # Si recibe un archivo, la búsqueda empieza en su carpeta contenedora.
     if current.is_file():
         current = current.parent
 
+    # Se recorre la cadena de padres para no depender de una profundidad fija:
+    # así el proyecto funciona igual si se mueve de carpeta o se usa un worktree.
     for candidate in (current, *current.parents):
         if (candidate / PROJECT_MARKER).is_file():
             return candidate
@@ -43,18 +46,24 @@ class Settings:
 
     source_dataset: str = DEFAULT_SOURCE_DATASET
     source_filename: str = DEFAULT_SOURCE_FILENAME
+    # ``cp1252`` es la codificación real del CSV publicado en Kaggle.
     encoding: str = "cp1252"
 
+    # Si es ``None``, RFM toma el día siguiente a la última compra del dataset.
     reference_date: str | None = None
+    # Cuantil de Monetary que separa al grupo de clientes de alto valor.
     high_value_quantile: float = 0.75
     k_min: int = 2
     k_max: int = 8
+    # Semilla y reinicios fijan la reproducibilidad de K-Means.
     random_state: int = 42
     n_init: int = 20
     stability_iterations: int = 10
-    figure_dpi: int = 160
+    # 300 ppp mantiene las figuras legibles al exportarlas o imprimirlas.
+    figure_dpi: int = 300
 
     rfm_variables: tuple[str, ...] = ("recency", "frequency", "monetary")
+    # Los bins deben ser crecientes y las etiquetas cubrir cada intervalo.
     discount_bins: tuple[float, ...] = (0.0, 0.05, 0.10, 0.20, 0.30, 0.40, 1.0)
     discount_labels: tuple[str, ...] = (
         "0-5 %",
@@ -67,6 +76,7 @@ class Settings:
 
     def ensure_dirs(self) -> None:
         """Crea los directorios de trabajo si no existen."""
+        # ``exist_ok=True`` hace la operación idempotente al reejecutar el pipeline.
         for directory in (
             self.data_dir,
             self.raw_dir,
@@ -78,6 +88,8 @@ class Settings:
         ):
             directory.mkdir(parents=True, exist_ok=True)
 
+    # Las rutas derivadas se calculan en un solo lugar para que notebooks,
+    # pipeline e informes no repitan nombres de archivo.
     @property
     def raw_path(self) -> Path:
         return self.raw_dir / self.source_filename
@@ -189,10 +201,13 @@ class Settings:
             reports_dir=root / "reports",
             models_dir=data_dir / "final" / "models",
         )
+        # ``replace`` conserva la inmutabilidad y solo cambia los valores indicados.
         return replace(base, **overrides)
 
     def with_data_dir(self, data_dir: Path | str) -> Settings:
         """Mueve todos los directorios de datos bajo una nueva raíz."""
+        # Se recalculan las rutas dependientes para no mezclar directorios viejos
+        # y nuevos cuando se usa ``SUPERSTORE_DATA_DIR``.
         new_data = Path(data_dir).resolve()
         return replace(
             self,
@@ -212,10 +227,13 @@ def load_settings(
     root = discover_project_root(Path(project_root) if project_root else None)
     settings = Settings.from_root(root)
 
+    # ``SUPERSTORE_DATA_DIR`` redefine la raíz de datos y todas sus subcarpetas.
     data_dir = os.getenv("SUPERSTORE_DATA_DIR")
     if data_dir:
         settings = settings.with_data_dir(data_dir)
 
+    # ``setdefault`` respeta los overrides explícitos del llamador: las variables
+    # de entorno solo completan los valores que no se pasaron como argumento.
     if (value := os.getenv("SUPERSTORE_SOURCE_DATASET")) is not None:
         overrides.setdefault("source_dataset", value)
     if (value := os.getenv("SUPERSTORE_SOURCE_FILENAME")) is not None:
