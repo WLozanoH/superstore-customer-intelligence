@@ -39,7 +39,7 @@ Ejecuta los notebooks en orden. Cada uno consume lo que produce el anterior:
 
 | Notebook | Entrada principal | Salidas principales | Propósito |
 |---|---|---|---|
-| `01_data_quality.ipynb` | `data/raw/Sample - Superstore.csv` | `data/processed/superstore_clean.csv`, `data/final/resumen_calidad.csv` | Ingesta, inspección, limpieza y validaciones. |
+| `01_data_quality.ipynb` | `data/raw/Sample - Superstore.csv` | `data/processed/superstore_clean.csv`, `data/final/product_dim.csv`, `data/final/customer_dim.csv`, `data/final/resumen_calidad.csv` | Ingesta, inspección, limpieza, validaciones y dimensiones. |
 | `02_exploratory_analysis.ipynb` | `data/processed/superstore_clean.csv`, `data/final/product_dim.csv` | Tablas agregadas en `data/final/` y figuras en `reports/figures/` | Desempeño comercial, rentabilidad y descuentos. |
 | `03_customer_analytics.ipynb` | `data/processed/superstore_clean.csv` | `customer_rfm.csv`, `customer_value_summary.csv`, `high_value_customers.csv` y figuras | RFM y valor de cliente. |
 | `04_customer_segmentation.ipynb` | `data/final/customer_rfm.csv` | `kmeans_evaluation.csv`, `customer_segments.csv`, `cluster_profiles.csv`, `segmentation.joblib` y figuras | K-Means, PCA y perfiles de segmento. |
@@ -77,8 +77,11 @@ genera el CSV limpio que consumen los notebooks 02–04.
 5. **Deduplicación:** primero elimina filas exactamente iguales y después aplica la
    clave de negocio (todas las columnas salvo `row_id`). `row_id` es un sustituto único;
    incluirlo impediría detectar el duplicado real de la fuente.
-6. **Exportación:** guarda el CSV limpio y un resumen de calidad con filas de origen,
-   filas limpias, duplicados, clientes, pedidos y fechas.
+6. **Dimensiones:** `product_dim` fija un nombre canónico por `product_id` y conserva
+   `name_variants`; `customer_dim` expone `primary_region`, `last_region` y
+   `region_count` para documentar que la región es un atributo de pedido.
+7. **Exportación:** guarda el CSV limpio, las dos dimensiones y un resumen de calidad
+   con filas de origen, filas limpias, duplicados, clientes, pedidos y fechas.
 
 **Qué revisar en la salida:** que `filas_limpias` sea menor o igual que `filas_fuente`,
 que `duplicados_negocio_eliminados` sea coherente, que no haya nulos en campos críticos
