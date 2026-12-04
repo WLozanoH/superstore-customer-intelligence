@@ -94,7 +94,7 @@ Los notebooks de `notebooks/` importan el paquete y muestran los resultados. Se 
 3. `03_customer_analytics.ipynb`: RFM y valor de cliente.
 4. `04_customer_segmentation.ipynb`: K-Means, PCA, estabilidad y perfiles.
 
-Los notebooks se versionan sin outputs ni execution counts.
+Los notebooks se versionan con outputs y execution counts para que los resultados, tablas y gráficos puedan revisarse sin re-ejecutarlos.
 
 ## Decisiones de datos
 

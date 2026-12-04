@@ -9,10 +9,8 @@ repos:
       - id: check-added-large-files
         args: ["--maxkb=2048"]
 
-  - repo: https://github.com/kynan/nbstripout
-    rev: 0.8.1
-    hooks:
-      - id: nbstripout
+  # Los notebooks se versionan con outputs para que los resultados y gráficos
+  # puedan revisarse sin re-ejecutarlos; por eso no se usa nbstripout.
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.17.6
