@@ -44,7 +44,7 @@ data/processed, data/final, reports/figures
 | `metrics.py` | Agregaciones comerciales, descuentos y regresión. |
 | `rfm.py` | RFM, umbral de alto valor y resumen de cliente. |
 | `segmentation.py` | `log1p`, escalado, K-Means, PCA y persistencia. |
-| `plotting.py` | Figuras reutilizables. |
+| `plotting.py` | Figuras reutilizables con Seaborn. |
 | `reporting.py` | `metrics.json`, resumen ejecutivo y tabla de métricas. |
 | `pipeline.py` | Orquestación y CLI. |
 
@@ -94,7 +94,7 @@ Los notebooks de `notebooks/` importan el paquete y muestran los resultados. Se 
 3. `03_customer_analytics.ipynb`: RFM y valor de cliente.
 4. `04_customer_segmentation.ipynb`: K-Means, PCA, estabilidad y perfiles.
 
-Los notebooks se versionan sin outputs ni execution counts.
+Los notebooks se versionan con outputs y execution counts para que los resultados, tablas y gráficos puedan revisarse sin re-ejecutarlos. Consulta la [`guía de los notebooks`](notebooks/guia.md) para entender el flujo, las tablas y la lectura de cada figura.
 
 ## Decisiones de datos
 
@@ -139,6 +139,7 @@ El análisis es observacional y cubre únicamente el período del dataset. La re
 
 ## Informes y documentación
 
+- [Guía de los notebooks](notebooks/guia.md)
 - [Documentación técnica](reports/technical_documentation.md)
 - [Resumen ejecutivo generado](reports/executive_summary.md)
 - [Métricas de la ejecución](reports/metrics.json)
