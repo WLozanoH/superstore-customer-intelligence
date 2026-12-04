@@ -139,6 +139,7 @@ El análisis es observacional y cubre únicamente el período del dataset. La re
 
 ## Informes y documentación
 
+- [Changelog](CHANGELOG.md)
 - [Guía de los notebooks](notebooks/guia.md)
 - [Documentación técnica](reports/technical_documentation.md)
 - [Resumen ejecutivo generado](reports/executive_summary.md)
