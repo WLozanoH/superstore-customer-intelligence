@@ -1,0 +1,12 @@
+relationship FactVentas_DimFecha
+	fromColumn: FactVentas.'Fecha de pedido'
+	toColumn: DimFecha.Date
+
+relationship FactVentas_DimCliente
+	fromColumn: FactVentas.customer_id
+	toColumn: DimCliente.customer_id
+
+relationship FactVentas_DimProducto
+	fromColumn: FactVentas.product_id
+	toColumn: DimProducto.product_id
+

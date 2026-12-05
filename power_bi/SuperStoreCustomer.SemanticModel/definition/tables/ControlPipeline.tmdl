@@ -1,0 +1,71 @@
+/// Totales de la última ejecución de Python para reconciliación. Tabla desconectada.
+table ControlPipeline
+	lineageTag: 3b97e6f3-6cff-4e72-8b22-054f49be5d82
+
+	column indicador
+		dataType: string
+		lineageTag: 2c8cee45-096e-47c0-b49b-65afd4805094
+		summarizeBy: none
+		sourceColumn: indicador
+
+	/// Ventas totales de la última ejecución de Python.
+	column ventas
+		dataType: double
+		formatString: US$ #,##0.00
+		lineageTag: 658c3402-3cbc-46ea-b0a0-80b6578031c1
+		summarizeBy: none
+		sourceColumn: ventas
+
+	/// Beneficio total de la última ejecución de Python.
+	column beneficio
+		dataType: double
+		formatString: US$ #,##0.00
+		lineageTag: 3b343b78-b0a7-4842-9de5-a2f48ab2df36
+		summarizeBy: none
+		sourceColumn: beneficio
+
+	/// Pedidos distintos de la última ejecución de Python.
+	column pedidos
+		dataType: int64
+		formatString: #,##0
+		lineageTag: fd1edc08-8ed3-4455-9418-eb6816557f55
+		summarizeBy: none
+		sourceColumn: pedidos
+
+	/// Clientes distintos de la última ejecución de Python.
+	column clientes
+		dataType: int64
+		formatString: #,##0
+		lineageTag: e963b1d2-4f33-4be8-befb-b8154b6fc175
+		summarizeBy: none
+		sourceColumn: clientes
+
+	/// Líneas de pedido de la última ejecución de Python.
+	column lineas
+		dataType: int64
+		formatString: #,##0
+		lineageTag: d7b74ca9-0795-4db1-b133-f3f933a30851
+		summarizeBy: none
+		sourceColumn: lineas
+
+	partition ControlPipeline = m
+		mode: import
+		source =
+				let
+				    Origen = Json.Document(File.Contents(RutaDatos & "\..\reports\metrics.json")),
+				    Overall = Origen[overall],
+				    Tabla = #table(
+				        {"indicador", "ventas", "beneficio", "pedidos", "clientes", "lineas"},
+				        {{"Última ejecución", Overall[ventas], Overall[beneficio], Overall[pedidos], Overall[clientes], Overall[filas]}}
+				    ),
+				    Tipos = Table.TransformColumnTypes(Tabla, {
+				        {"indicador", type text},
+				        {"ventas", type number},
+				        {"beneficio", type number},
+				        {"pedidos", Int64.Type},
+				        {"clientes", Int64.Type},
+				        {"lineas", Int64.Type}
+				    })
+				in
+				    Tipos
+

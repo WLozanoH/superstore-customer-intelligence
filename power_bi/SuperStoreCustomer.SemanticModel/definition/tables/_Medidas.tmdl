@@ -1,0 +1,531 @@
+table _Medidas
+	lineageTag: f064106f-2c95-48df-8663-282a10bb287c
+
+	/// Suma de ventas netas a grano de línea.
+	measure Ventas = SUM ( FactVentas[sales] )
+		formatString: US$ #,##0
+		displayFolder: 01 Base
+		lineageTag: c54f5182-d9d3-433e-a8c8-23f0e2f85781
+
+	/// Suma de beneficio. Puede ser negativo.
+	measure Beneficio = SUM ( FactVentas[profit] )
+		formatString: US$ #,##0
+		displayFolder: 01 Base
+		lineageTag: d5582a48-2bf0-4e56-b76e-4447e93fe2da
+
+	/// Beneficio agregado dividido entre ventas agregadas. Nunca promedio de márgenes por fila.
+	measure 'Margen %' = DIVIDE ( [Beneficio], [Ventas] )
+		formatString: 0.0%
+		displayFolder: 01 Base
+		lineageTag: 4b6b8726-e378-4d03-82f0-168664f55736
+
+	/// Pedidos distintos. Las líneas de un pedido cuentan una vez.
+	measure Pedidos = DISTINCTCOUNT ( FactVentas[order_id] )
+		formatString: #,##0
+		displayFolder: 01 Base
+		lineageTag: 30fa7baa-67ee-4e69-afa0-2f7a4bfefc6f
+
+	/// Clientes distintos con compras en el contexto.
+	measure Clientes = DISTINCTCOUNT ( FactVentas[customer_id] )
+		formatString: #,##0
+		displayFolder: 01 Base
+		lineageTag: 23b26806-7ad6-4b94-abc7-99f05c675e28
+
+	/// Unidades vendidas.
+	measure Unidades = SUM ( FactVentas[quantity] )
+		formatString: #,##0
+		displayFolder: 01 Base
+		lineageTag: a60142aa-c571-443b-9b9c-5408d3c28128
+
+	/// Líneas de pedido en el contexto.
+	measure Líneas = COUNTROWS ( FactVentas )
+		formatString: #,##0
+		displayFolder: 01 Base
+		lineageTag: 972e694c-bd8a-4666-8173-41d342586fb7
+
+	/// Ventas divididas entre pedidos distintos.
+	measure 'Ticket medio' = DIVIDE ( [Ventas], [Pedidos] )
+		formatString: US$ #,##0.00
+		displayFolder: 01 Base
+		lineageTag: 7573a3e7-7a51-4b92-a302-9cc9f88c3055
+
+	/// Ventas divididas entre clientes distintos.
+	measure 'Ventas por cliente' = DIVIDE ( [Ventas], [Clientes] )
+		formatString: US$ #,##0
+		displayFolder: 01 Base
+		lineageTag: f2bf9418-c399-4db4-9b19-7f11e3689d55
+
+	/// Beneficio dividido entre pedidos distintos.
+	measure 'Beneficio por pedido' = DIVIDE ( [Beneficio], [Pedidos] )
+		formatString: US$ #,##0.00
+		displayFolder: 01 Base
+		lineageTag: 66a90a70-cdc7-42db-b0ad-aa2880358b6b
+
+	/// Ventas divididas entre unidades.
+	measure 'Precio medio unitario' = DIVIDE ( [Ventas], [Unidades] )
+		formatString: US$ #,##0.00
+		displayFolder: 01 Base
+		lineageTag: 974e4d0b-4197-4617-b22b-3d0cc808da3c
+
+	/// Descuento medio ponderado por ventas. No es el promedio simple por línea.
+	measure 'Descuento medio ponderado' = DIVIDE ( SUMX ( FactVentas, FactVentas[sales] * FactVentas[discount] ), [Ventas] )
+		formatString: 0.0%
+		displayFolder: 01 Base
+		lineageTag: 872138e0-9154-414b-a4ff-0c789ad5e37d
+
+	/// Líneas medias por pedido.
+	measure 'Líneas por pedido' = DIVIDE ( [Líneas], [Pedidos] )
+		formatString: 0.00
+		displayFolder: 01 Base
+		lineageTag: e8bcb0ce-010c-477a-a7e2-f25e80a6f996
+
+	/// Ventas del mismo período del año anterior.
+	measure 'Ventas PY' = CALCULATE ( [Ventas], SAMEPERIODLASTYEAR ( DimFecha[Date] ) )
+		formatString: US$ #,##0
+		displayFolder: 02 Tiempo
+		lineageTag: 9c5ceda9-f8bb-4d27-809b-48afd6a1e4d5
+
+	/// Beneficio del mismo período del año anterior.
+	measure 'Beneficio PY' = CALCULATE ( [Beneficio], SAMEPERIODLASTYEAR ( DimFecha[Date] ) )
+		formatString: US$ #,##0
+		displayFolder: 02 Tiempo
+		lineageTag: 223ddad0-b94d-4eed-afa4-b59f761db5cf
+
+	/// Variación absoluta de ventas contra el año anterior.
+	measure 'Var Ventas YoY' = [Ventas] - [Ventas PY]
+		formatString: US$ #,##0
+		displayFolder: 02 Tiempo
+		lineageTag: 3b353e69-c384-4e2b-bcc5-621eb09af44e
+
+	/// Variación porcentual de ventas contra el año anterior.
+	measure 'Var Ventas YoY %' = DIVIDE ( [Var Ventas YoY], [Ventas PY] )
+		formatString: 0.0%
+		displayFolder: 02 Tiempo
+		lineageTag: e834b215-df03-4fe3-b5d1-5e111bb3b82e
+
+	/// Margen agregado del año anterior.
+	measure 'Margen % PY' = DIVIDE ( [Beneficio PY], [Ventas PY] )
+		formatString: 0.0%
+		displayFolder: 02 Tiempo
+		lineageTag: c05eb343-704b-4f77-ad2f-fea2e396f12f
+
+	/// Variación de margen en puntos porcentuales. Se muestra como porcentaje; el título debe indicar pp.
+	measure 'Var Margen pp' = [Margen %] - [Margen % PY]
+		formatString: 0.0%
+		displayFolder: 02 Tiempo
+		lineageTag: fab29f76-1309-4eb8-bde0-21b132a09813
+
+	/// Ventas acumuladas del año a la fecha.
+	measure 'Ventas YTD' = TOTALYTD ( [Ventas], DimFecha[Date] )
+		formatString: US$ #,##0
+		displayFolder: 02 Tiempo
+		lineageTag: d9861931-d0c0-4518-9275-a61539c5aa8a
+
+	/// Beneficio acumulado del año a la fecha.
+	measure 'Beneficio YTD' = TOTALYTD ( [Beneficio], DimFecha[Date] )
+		formatString: US$ #,##0
+		displayFolder: 02 Tiempo
+		lineageTag: b1b1c119-6ee0-4359-8cbc-b42903aebea9
+
+	/// Ventas móviles de 3 meses.
+	measure 'Ventas 3M' = CALCULATE ( [Ventas], DATESINPERIOD ( DimFecha[Date], MAX ( DimFecha[Date] ), -3, MONTH ) )
+		formatString: US$ #,##0
+		displayFolder: 02 Tiempo
+		lineageTag: 54f1eb36-6e13-47de-99bd-2e9c6af2a0ca
+
+	/// Ventas móviles de 12 meses.
+	measure 'Ventas 12M' = CALCULATE ( [Ventas], DATESINPERIOD ( DimFecha[Date], MAX ( DimFecha[Date] ), -12, MONTH ) )
+		formatString: US$ #,##0
+		displayFolder: 02 Tiempo
+		lineageTag: a5ca3f06-95a2-4734-9fe4-b354306efa93
+
+	/// Margen agregado acumulado del año.
+	measure 'Margen YTD' = DIVIDE ( [Beneficio YTD], [Ventas YTD] )
+		formatString: 0.0%
+		displayFolder: 02 Tiempo
+		lineageTag: b74aaf6c-c0a6-48b8-8172-36dd9f504f7c
+
+	/// Participación de la selección actual sobre el total visible, respetando slicers.
+	measure '% Ventas del total' = DIVIDE ( [Ventas], CALCULATE ( [Ventas], ALLSELECTED () ) )
+		formatString: 0.0%
+		displayFolder: 03 Contribución
+		lineageTag: e5f95f54-ddac-4a88-9031-b21db094a7ae
+
+	/// Ranking de producto por beneficio. Usa product_id porque hay nombres repetidos.
+	measure 'Ranking Producto' = RANKX ( ALLSELECTED ( DimProducto[product_id] ), [Beneficio], , DESC, DENSE )
+		formatString: #,##0
+		displayFolder: 03 Contribución
+		lineageTag: 7758baa0-3ab2-46fc-a0d3-a2bbc62c3fdc
+
+	/// Ventas acumuladas descendentes para el Pareto de productos.
+	measure 'Ventas acumuladas' =
+			VAR Actual = [Ventas]
+			RETURN
+			    SUMX ( FILTER ( ALLSELECTED ( DimProducto[product_id] ), [Ventas] >= Actual ), [Ventas] )
+		formatString: US$ #,##0
+		displayFolder: 03 Contribución
+		lineageTag: 7b28a77d-5160-4b9b-b0a1-c4b8dd6575f9
+
+	/// Porcentaje acumulado de ventas para el Pareto de productos.
+	measure '% Acumulado' = DIVIDE ( [Ventas acumuladas], CALCULATE ( [Ventas], ALLSELECTED ( DimProducto[product_id] ) ) )
+		formatString: 0.0%
+		displayFolder: 03 Contribución
+		lineageTag: 2f3d3309-914d-4791-919b-266956832da3
+
+	/// Ranking de cliente por ventas para el Pareto de clientes.
+	measure 'Ranking Cliente' = RANKX ( ALLSELECTED ( DimCliente[customer_id] ), [Ventas], , DESC, DENSE )
+		formatString: #,##0
+		displayFolder: 03 Contribución
+		lineageTag: 7b4e7834-83c8-4ff9-9ded-042bd5d408ac
+
+	/// Clientes en el cuartil superior de Monetary.
+	measure 'Clientes alto valor' = CALCULATE ( [Clientes], KEEPFILTERS ( DimCliente[high_monetary] = TRUE () ) )
+		formatString: #,##0
+		displayFolder: 04 Clientes
+		lineageTag: 98b32ba0-2e4f-427a-9c8c-53258384c13e
+
+	/// Participación de los clientes de alto valor sobre el total visible.
+	measure '% Clientes alto valor' = DIVIDE ( [Clientes alto valor], CALCULATE ( [Clientes], ALLSELECTED () ) )
+		formatString: 0.0%
+		displayFolder: 04 Clientes
+		lineageTag: 6104eb03-9954-421c-b205-0d955acbb13e
+
+	/// Ventas atribuidas a clientes de alto valor.
+	measure 'Ventas alto valor' = CALCULATE ( [Ventas], KEEPFILTERS ( DimCliente[high_monetary] = TRUE () ) )
+		formatString: US$ #,##0
+		displayFolder: 04 Clientes
+		lineageTag: 2eb2d2d5-c5f8-40cf-bb5a-06b368c1c963
+
+	/// Participación de los clientes de alto valor en las ventas del total visible.
+	measure '% Ventas alto valor' = DIVIDE ( [Ventas alto valor], CALCULATE ( [Ventas], ALLSELECTED () ) )
+		formatString: 0.0%
+		displayFolder: 04 Clientes
+		lineageTag: 459fafed-d8dc-434f-8ef5-b45f889ee33a
+
+	/// Beneficio atribuido a clientes de alto valor.
+	measure 'Beneficio alto valor' = CALCULATE ( [Beneficio], KEEPFILTERS ( DimCliente[high_monetary] = TRUE () ) )
+		formatString: US$ #,##0
+		displayFolder: 04 Clientes
+		lineageTag: 6dcf935f-cf94-4466-812f-8f5903cb5db3
+
+	/// Participación de los clientes de alto valor en el beneficio del total visible.
+	measure '% Beneficio alto valor' = DIVIDE ( [Beneficio alto valor], CALCULATE ( [Beneficio], ALLSELECTED () ) )
+		formatString: 0.0%
+		displayFolder: 04 Clientes
+		lineageTag: 8bd132f5-3d10-4a1b-ab61-6a8aac7fa555
+
+	/// Clientes cuyo beneficio acumulado en el contexto es negativo.
+	measure 'Clientes con beneficio negativo' = CALCULATE ( [Clientes], FILTER ( VALUES ( DimCliente[customer_id] ), [Beneficio] < 0 ) )
+		formatString: #,##0
+		displayFolder: 04 Clientes
+		lineageTag: 1144dea6-4f4e-419a-8faa-27c047da69f3
+
+	/// Participación de clientes con beneficio negativo.
+	measure '% Clientes con beneficio negativo' = DIVIDE ( [Clientes con beneficio negativo], [Clientes] )
+		formatString: 0.0%
+		displayFolder: 04 Clientes
+		lineageTag: db93081e-402e-41b4-8fb9-cc2f7f1f414f
+
+	/// Clientes con beneficio acumulado positivo.
+	measure 'Clientes rentables' = CALCULATE ( [Clientes], FILTER ( VALUES ( DimCliente[customer_id] ), [Beneficio] > 0 ) )
+		formatString: #,##0
+		displayFolder: 04 Clientes
+		lineageTag: d977765b-9084-4381-abe3-ff055157df2f
+
+	/// Participación de clientes rentables.
+	measure '% Clientes rentables' = DIVIDE ( [Clientes rentables], [Clientes] )
+		formatString: 0.0%
+		displayFolder: 04 Clientes
+		lineageTag: f5c08f27-244b-41ee-b749-2922f2f43f59
+
+	/// Recencia media en días. Snapshot RFM al 2017-12-31.
+	measure 'Recencia media' = AVERAGE ( DimCliente[Recencia] )
+		formatString: 0.0
+		displayFolder: 04 Clientes
+		lineageTag: 4ae83942-62b9-4375-8b85-5d64d5d074f4
+
+	/// Pedidos medios por cliente en el período.
+	measure 'Frecuencia media' = AVERAGEX ( VALUES ( FactVentas[customer_id] ), [Pedidos] )
+		formatString: 0.00
+		displayFolder: 04 Clientes
+		lineageTag: 32dd9649-3226-416c-a2dd-55ec8e8d51e0
+
+	/// Ventas medias por cliente en el período.
+	measure 'Monetary medio' = AVERAGEX ( VALUES ( FactVentas[customer_id] ), [Ventas] )
+		formatString: US$ #,##0
+		displayFolder: 04 Clientes
+		lineageTag: 3f0049d1-8a16-435e-ad33-3394405a1dd3
+
+	/// Beneficio medio por cliente en el período.
+	measure 'Beneficio medio por cliente' = AVERAGEX ( VALUES ( FactVentas[customer_id] ), [Beneficio] )
+		formatString: US$ #,##0
+		displayFolder: 04 Clientes
+		lineageTag: 1ce80e30-29cd-4efa-b2ce-9278e2b1a1b9
+
+	/// Porcentaje de clientes de alto valor en el contexto (por ejemplo, un cluster).
+	measure '% Alto valor' = DIVIDE ( [Clientes alto valor], [Clientes] )
+		formatString: 0.0%
+		displayFolder: 04 Clientes
+		lineageTag: 80716dc9-06f4-4011-a675-e9eb5622691a
+
+	/// Porcentaje de clientes con beneficio positivo en el contexto.
+	measure '% Beneficio positivo' = DIVIDE ( CALCULATE ( [Clientes], FILTER ( VALUES ( DimCliente[customer_id] ), [Beneficio] > 0 ) ), [Clientes] )
+		formatString: 0.0%
+		displayFolder: 04 Clientes
+		lineageTag: e91c7479-4153-4165-9ba8-383046cb79d0
+
+	/// Clientes con compras en los 90 días previos al final del contexto.
+	measure 'Clientes activos 90d' = CALCULATE ( [Clientes], DATESINPERIOD ( DimFecha[Date], MAX ( DimFecha[Date] ), -90, DAY ) )
+		formatString: #,##0
+		displayFolder: 04 Clientes
+		lineageTag: 21fe79a1-3e6d-4b52-9cfe-134c99daaeb5
+
+	/// Participación del cluster sobre el total visible de clientes.
+	measure '% Clientes del cluster' = DIVIDE ( [Clientes], CALCULATE ( [Clientes], ALLSELECTED () ) )
+		formatString: 0.0%
+		displayFolder: 05 Segmentación
+		lineageTag: 8ea70c5b-42e6-46c4-b1cc-b48398d8b3be
+
+	/// Monetary medio del cluster dividido entre el promedio del total visible. 1 = media.
+	measure 'Índice Monetary vs media' = DIVIDE ( [Monetary medio], CALCULATE ( [Monetary medio], ALLSELECTED () ) )
+		formatString: 0.00
+		displayFolder: 05 Segmentación
+		lineageTag: f1be6ca4-6d61-4909-bca4-c34dd306b87f
+
+	/// k con mayor silhouette en la evaluación.
+	measure 'k óptimo' =
+			VAR MaxSilhouette = MAX ( EvaluacionKMeans[silhouette] )
+			RETURN
+			    CALCULATE ( MAX ( EvaluacionKMeans[k] ), EvaluacionKMeans[silhouette] = MaxSilhouette )
+		formatString: 0
+		displayFolder: 05 Segmentación
+		lineageTag: 8d121972-a845-46f5-a34d-0646794a2e7e
+
+	/// Silhouette del k seleccionado.
+	measure 'Silhouette k óptimo' =
+			VAR MaxSilhouette = MAX ( EvaluacionKMeans[silhouette] )
+			RETURN
+			    CALCULATE ( MAX ( EvaluacionKMeans[silhouette] ), EvaluacionKMeans[silhouette] = MaxSilhouette )
+		formatString: 0.000
+		displayFolder: 05 Segmentación
+		lineageTag: d76acc9b-9f4a-44a6-b108-7c53a98452c3
+
+	/// Estabilidad ARI del k seleccionado.
+	measure 'Estabilidad ARI k óptimo' =
+			VAR K = [k óptimo]
+			RETURN
+			    CALCULATE ( MAX ( EvaluacionKMeans[stability_ari] ), EvaluacionKMeans[k] = K )
+		formatString: 0.000
+		displayFolder: 05 Segmentación
+		lineageTag: 734b5fb1-4d5d-4613-ac98-9257c63e2ebc
+
+	/// Varianza explicada por dos componentes PCA en la última ejecución.
+	measure 'Varianza PCA' = MAX ( ParametrosModelo[pca_variance] )
+		formatString: 0.0%
+		displayFolder: 05 Segmentación
+		lineageTag: 5abbddc8-a7c2-4940-9113-0b281c573797
+
+	/// Umbral P75 de Monetary de la última ejecución.
+	measure 'Alto valor P75' = MAX ( ParametrosModelo[alto_valor_p75] )
+		formatString: US$ #,##0.00
+		displayFolder: 05 Segmentación
+		lineageTag: a464fea7-632d-441e-88b1-f7238c4e7e5e
+
+	/// Fecha de referencia del cálculo RFM.
+	measure 'Referencia RFM' = MAX ( ParametrosModelo[referencia_rfm] )
+		formatString: dd/MM/yyyy
+		displayFolder: 05 Segmentación
+		lineageTag: c3788cca-c8a4-4a28-ad04-786d1b05cff2
+
+	/// Ventas de líneas con descuento mayor que cero.
+	measure 'Ventas con descuento' = CALCULATE ( [Ventas], FactVentas[discount] > 0 )
+		formatString: US$ #,##0
+		displayFolder: 06 Descuentos
+		lineageTag: 0b090a3a-7c99-4478-bd03-bc7f6b4798cd
+
+	/// Participación de ventas con descuento.
+	measure '% Ventas con descuento' = DIVIDE ( [Ventas con descuento], [Ventas] )
+		formatString: 0.0%
+		displayFolder: 06 Descuentos
+		lineageTag: c59b9e2f-827a-458a-b0ab-fa34f22aab7b
+
+	/// Margen agregado de las líneas con descuento.
+	measure 'Margen con descuento' = CALCULATE ( [Margen %], FactVentas[discount] > 0 )
+		formatString: 0.0%
+		displayFolder: 06 Descuentos
+		lineageTag: 66d3d410-3ef6-4b19-be7d-e733a37e3cca
+
+	/// Margen agregado de las líneas sin descuento.
+	measure 'Margen sin descuento' = CALCULATE ( [Margen %], FactVentas[discount] = 0 )
+		formatString: 0.0%
+		displayFolder: 06 Descuentos
+		lineageTag: 3a7668d9-3abc-4a74-882d-bf065e7499b6
+
+	/// Diferencia de margen en puntos porcentuales entre líneas con y sin descuento.
+	measure 'Brecha de margen pp' = [Margen con descuento] - [Margen sin descuento]
+		formatString: 0.0%
+		displayFolder: 06 Descuentos
+		lineageTag: e138594d-fac8-4ca4-b0fe-afea45417928
+
+	/// Coeficiente observacional del modelo principal. No es un efecto causal.
+	measure 'Coeficiente descuento' = CALCULATE ( MAX ( ModeloDescuentos[coeficiente] ), ModeloDescuentos[modelo] = "principal_sin_ventas", ModeloDescuentos[termino] = "discount" )
+		formatString: US$ #,##0.00
+		displayFolder: 06 Descuentos
+		lineageTag: df6c3b61-9de8-4cc2-900c-d94c362b9b5d
+
+	/// Límite inferior del intervalo de confianza al 95%.
+	measure 'IC 95% inferior' = CALCULATE ( MAX ( ModeloDescuentos[ic_95_inferior] ), ModeloDescuentos[modelo] = "principal_sin_ventas", ModeloDescuentos[termino] = "discount" )
+		formatString: US$ #,##0.00
+		displayFolder: 06 Descuentos
+		lineageTag: eddfc510-9997-404e-af66-7437d89adf6f
+
+	/// Límite superior del intervalo de confianza al 95%.
+	measure 'IC 95% superior' = CALCULATE ( MAX ( ModeloDescuentos[ic_95_superior] ), ModeloDescuentos[modelo] = "principal_sin_ventas", ModeloDescuentos[termino] = "discount" )
+		formatString: US$ #,##0.00
+		displayFolder: 06 Descuentos
+		lineageTag: f961fe66-3511-4221-8af2-59e6d6976bac
+
+	/// p-valor del coeficiente de descuento.
+	measure 'p valor' = CALCULATE ( MAX ( ModeloDescuentos[p_valor] ), ModeloDescuentos[modelo] = "principal_sin_ventas", ModeloDescuentos[termino] = "discount" )
+		formatString: 0.00E+00
+		displayFolder: 06 Descuentos
+		lineageTag: 243f21b8-25ee-428d-9eb1-7954022c601f
+
+	/// Lectura ejecutiva por punto porcentual. El coeficiente original es por unidad de descuento (100 pp).
+	measure 'Lectura descuento' = "-$" & FORMAT ( -[Coeficiente descuento] / 100, "#,0.00" ) & " por punto porcentual de descuento (IC 95%: -$" & FORMAT ( -[IC 95% superior] / 100, "#,0.00" ) & " a -$" & FORMAT ( -[IC 95% inferior] / 100, "#,0.00" ) & ")"
+		displayFolder: 06 Descuentos
+		lineageTag: c1618cd3-7cd2-423d-be71-0c802f9d5f84
+
+	/// p-valor legible sin mostrar underflow como cero.
+	measure 'p valor texto' =
+			VAR P = [p valor]
+			RETURN
+			    IF ( ISBLANK ( P ), "s/d", IF ( P < 0.001, "p < 0.001", "p = " & FORMAT ( P, "0.000" ) ) )
+		displayFolder: 06 Descuentos
+		lineageTag: e3415a77-cfa6-4745-babc-7f5be463fe14
+
+	/// Diferencia entre Power BI y la última ejecución de Python.
+	measure 'Diferencia ventas' = [Ventas] - MAX ( ControlPipeline[ventas] )
+		formatString: US$ #,##0.00
+		displayFolder: 07 Evidencia
+		lineageTag: 1e03813e-b9e7-409e-98e3-4f853618810c
+
+	/// Diferencia de beneficio contra Python.
+	measure 'Diferencia beneficio' = [Beneficio] - MAX ( ControlPipeline[beneficio] )
+		formatString: US$ #,##0.00
+		displayFolder: 07 Evidencia
+		lineageTag: 520cb133-c145-492e-b8ee-82015f3ae274
+
+	/// Diferencia de pedidos contra Python.
+	measure 'Diferencia pedidos' = [Pedidos] - MAX ( ControlPipeline[pedidos] )
+		formatString: #,##0
+		displayFolder: 07 Evidencia
+		lineageTag: 360a486e-1546-426a-b01d-1801ea099bf5
+
+	/// Diferencia de clientes contra Python.
+	measure 'Diferencia clientes' = [Clientes] - MAX ( ControlPipeline[clientes] )
+		formatString: #,##0
+		displayFolder: 07 Evidencia
+		lineageTag: 4f17b676-4cb4-4f68-aa3f-5a0059d8a423
+
+	/// Diferencia de líneas contra Python.
+	measure 'Diferencia lineas' = [Líneas] - MAX ( ControlPipeline[lineas] )
+		formatString: #,##0
+		displayFolder: 07 Evidencia
+		lineageTag: cdeae0f4-eada-43eb-91db-0dd9689ec8da
+
+	/// Semáforo de reconciliación contra metrics.json.
+	measure 'Estado control' =
+			IF (
+			    ABS ( [Diferencia ventas] ) < 0.01
+			        && ABS ( [Diferencia beneficio] ) < 0.01
+			        && [Diferencia pedidos] = 0
+			        && [Diferencia clientes] = 0
+			        && [Diferencia lineas] = 0,
+			    "OK",
+			    "Revisar"
+			)
+		displayFolder: 07 Evidencia
+		lineageTag: acf5f6ba-3650-4647-8eda-bbe1856cef1c
+
+	/// Color semántico para formato condicional de margen.
+	measure 'Color margen' =
+			SWITCH (
+			    TRUE (),
+			    ISBLANK ( [Margen %] ), "#E6E1DA",
+			    [Margen %] < 0, "#D1495B",
+			    [Margen %] < 0.10, "#E0A458",
+			    "#2A9D8F"
+			)
+		displayFolder: 08 UX
+		lineageTag: d85c22be-8eac-4ad4-8d15-7d737bda8b78
+
+	/// Texto de variación anual con flecha y signo.
+	measure 'KPI YoY' =
+			VAR V = [Var Ventas YoY %]
+			RETURN
+			    IF (
+			        ISBLANK ( V ),
+			        "Sin comparativo",
+			        IF ( V >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( V ), "0.0%" ) & " vs año anterior"
+			    )
+		displayFolder: 08 UX
+		lineageTag: dfc98cfe-1b9b-4db1-b04e-26f3270bc73a
+
+	/// Rango de fechas del hecho.
+	measure Período = FORMAT ( MIN ( FactVentas[Fecha de pedido] ), "dd/MM/yyyy" ) & " – " & FORMAT ( MAX ( FactVentas[Fecha de pedido] ), "dd/MM/yyyy" )
+		displayFolder: 08 UX
+		lineageTag: a7cf8eaf-c964-4a37-b3af-a6b2759a56de
+
+	/// Narrativa dinámica de concentración de valor.
+	measure 'Lectura alto valor' = "El " & FORMAT ( [% Clientes alto valor], "0.0%" ) & " de los clientes concentra el " & FORMAT ( [% Ventas alto valor], "0.0%" ) & " de las ventas."
+		displayFolder: 08 UX
+		lineageTag: 1186aea3-012a-4f81-b586-f041da0a9351
+
+	/// Coeficiente expresado por punto porcentual de descuento. Dividido entre 100.
+	measure 'Coeficiente por pp' = [Coeficiente descuento] / 100
+		formatString: US$ #,##0.00
+		displayFolder: 06 Descuentos
+		lineageTag: 28dea30b-d4bf-414f-8435-33d28a2da54b
+
+	/// Variación de margen en puntos porcentuales, lista para tarjeta.
+	measure 'Var Margen pp texto' =
+			VAR V = [Var Margen pp] * 100
+			RETURN
+			    IF ( ISBLANK ( V ), "Sin comparativo", FORMAT ( V, "+0.0;-0.0" ) & " pp vs año anterior" )
+		displayFolder: 08 UX
+		lineageTag: a759326f-64a6-4b7e-a1a0-264f4f8a4e2d
+
+	/// Productos con pérdida material (más de US$ 0.01). Excluye dos productos con ruido de coma flotante (~ -1e-15).
+	measure 'Productos con beneficio negativo' = COUNTROWS ( FILTER ( VALUES ( DimProducto[product_id] ), [Beneficio] < -0.01 ) )
+		formatString: #,##0
+		displayFolder: 03 Contribución
+		lineageTag: 63230ab2-4652-436f-8d9c-ee4f9d7e51f0
+
+	/// Ventas de productos con pérdida material (más de US$ 0.01).
+	measure 'Ventas productos con beneficio negativo' = CALCULATE ( [Ventas], FILTER ( VALUES ( DimProducto[product_id] ), [Beneficio] < -0.01 ) )
+		formatString: US$ #,##0
+		displayFolder: 03 Contribución
+		lineageTag: 2ee0dde6-1abf-48c3-b9ad-f07c1341c0e9
+
+	/// Beneficio de productos con pérdida material (más de US$ 0.01).
+	measure 'Beneficio productos con beneficio negativo' = CALCULATE ( [Beneficio], FILTER ( VALUES ( DimProducto[product_id] ), [Beneficio] < -0.01 ) )
+		formatString: US$ #,##0
+		displayFolder: 03 Contribución
+		lineageTag: d548b12e-c3a3-45b5-99de-d2f0fcd39c92
+
+	/// Clientes de alto valor cuyo beneficio acumulado es negativo.
+	measure 'Clientes alto valor con beneficio negativo' = CALCULATE ( [Clientes con beneficio negativo], KEEPFILTERS ( DimCliente[high_monetary] = TRUE () ) )
+		formatString: #,##0
+		displayFolder: 04 Clientes
+		lineageTag: cda7be1e-5e7a-4ba6-ba8c-80c24c59db4d
+
+	column x
+		lineageTag: e8547e4f-8d7b-457a-bcd5-85e81a26f98d
+		isNameInferred
+		sourceColumn: [x]
+
+	partition _Medidas = calculated
+		mode: import
+		source = ROW ( "x", 1 )
+

@@ -30,3 +30,6 @@ scratch/
 /reports/figures/*
 !/reports/figures/.gitkeep
 /reports/run_manifest.json
+
+# Artefactos locales de Power BI
+power_bi/**/.pbi/
