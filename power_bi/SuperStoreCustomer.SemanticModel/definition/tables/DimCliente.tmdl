@@ -1,0 +1,241 @@
+/// Dimensión de cliente enriquecida con RFM, alto valor, cluster y PCA.
+table DimCliente
+	lineageTag: aca84856-0be9-416b-a278-bbdd22aa0914
+
+	column customer_id
+		dataType: string
+		isHidden
+		lineageTag: 3e33672b-7dd9-44ac-9991-b1a53bdd810a
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	/// Nombre del cliente. customer_id es la clave.
+	column Cliente
+		dataType: string
+		lineageTag: 5036ad8f-ffe2-4d37-a940-decedbe00057
+		summarizeBy: none
+		sourceColumn: customer_name
+
+	/// Segmento comercial: Consumer, Corporate, Home Office.
+	column Segmento
+		dataType: string
+		lineageTag: b685a7aa-d6ee-437e-9542-5a8fa5c0cf15
+		summarizeBy: none
+		sourceColumn: segment
+
+	/// Región principal del cliente (moda de sus pedidos).
+	column 'Región del cliente'
+		dataType: string
+		lineageTag: 13042548-1cef-401e-83b8-88fe75d5017d
+		summarizeBy: none
+		sourceColumn: primary_region
+
+	column last_region
+		dataType: string
+		isHidden
+		lineageTag: 58e3f8ab-96fb-474e-807f-01992cc6be54
+		summarizeBy: none
+		sourceColumn: last_region
+
+	/// Número de regiones en las que el cliente ha comprado.
+	column 'Regiones distintas'
+		dataType: int64
+		formatString: 0
+		lineageTag: b4783aec-486d-4076-ae57-ca2e115cd4b1
+		summarizeBy: none
+		sourceColumn: region_count
+
+	column primary_city
+		dataType: string
+		isHidden
+		lineageTag: e300519e-b18c-4ac5-9ea1-9cd47caf061a
+		summarizeBy: none
+		sourceColumn: primary_city
+
+	column primary_state
+		dataType: string
+		isHidden
+		lineageTag: 75387bd9-5d6d-44a9-8eed-b7cb6499d980
+		summarizeBy: none
+		sourceColumn: primary_state
+
+	column primary_postal_code
+		dataType: string
+		isHidden
+		lineageTag: 9c52849d-d4a7-4b3a-8e3d-b74fbcd024fe
+		summarizeBy: none
+		sourceColumn: primary_postal_code
+
+	column orders_snapshot
+		dataType: int64
+		isHidden
+		lineageTag: 1cc743d1-5957-49a0-b72f-a6bd48d4bdc0
+		summarizeBy: none
+		sourceColumn: orders_snapshot
+
+	column 'Primera compra'
+		dataType: dateTime
+		isHidden
+		formatString: dd/MM/yyyy
+		lineageTag: 60e75a45-ea4c-4082-95cb-12cd5afee816
+		summarizeBy: none
+		sourceColumn: first_order_date
+
+	/// Fecha del último pedido del cliente.
+	column 'Última compra'
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 00af2c55-262c-4b82-b60a-1e9948d405c0
+		summarizeBy: none
+		sourceColumn: last_order_date
+
+	/// Días desde la última compra hasta la fecha de referencia RFM (2017-12-31).
+	column Recencia
+		dataType: int64
+		formatString: 0
+		lineageTag: 525d4a5c-556e-47c0-9d41-4df16734894a
+		summarizeBy: none
+		sourceColumn: recency
+
+	column frequency_snapshot
+		dataType: int64
+		isHidden
+		lineageTag: 82d3e017-de65-4dae-b207-621ae61830a3
+		summarizeBy: none
+		sourceColumn: frequency_snapshot
+
+	column monetary_snapshot
+		dataType: double
+		isHidden
+		lineageTag: f545c6e7-839b-426e-845c-5934a6d0b850
+		summarizeBy: none
+		sourceColumn: monetary_snapshot
+
+	column profit_snapshot
+		dataType: double
+		isHidden
+		lineageTag: 668e699f-1367-423e-91a8-9b54a13c7e6d
+		summarizeBy: none
+		sourceColumn: profit_snapshot
+
+	column high_monetary
+		dataType: boolean
+		isHidden
+		lineageTag: 2f289886-e21e-4378-8959-d37b4e447510
+		summarizeBy: none
+		sourceColumn: high_monetary
+
+	column positive_profit
+		dataType: boolean
+		isHidden
+		lineageTag: d944eb3c-1074-48de-8b5c-d5f139671097
+		summarizeBy: none
+		sourceColumn: positive_profit
+
+	column reference_date
+		dataType: dateTime
+		isHidden
+		formatString: dd/MM/yyyy
+		lineageTag: 614d0951-afde-4aa2-8a7c-988a9993f918
+		summarizeBy: none
+		sourceColumn: reference_date
+
+	column cluster
+		dataType: int64
+		isHidden
+		lineageTag: 076acf77-8a22-44b1-a7d9-66c2c376dd46
+		summarizeBy: none
+		sourceColumn: cluster
+
+	column pca_1
+		dataType: double
+		isHidden
+		lineageTag: d4440e95-51f3-477d-9ace-87dd87dca8bf
+		summarizeBy: none
+		sourceColumn: pca_1
+
+	column pca_2
+		dataType: double
+		isHidden
+		lineageTag: 49e24f29-1017-434f-96e8-bb0c79274b27
+		summarizeBy: none
+		sourceColumn: pca_2
+
+	/// Etiqueta descriptiva del cluster K-Means. No es una predicción.
+	column 'Perfil cluster'
+		dataType: string
+		lineageTag: 6a637861-892e-4dc9-98e0-02d4ceb25ddb
+		summarizeBy: none
+		sourceColumn: Cluster Etiqueta
+
+	/// Alto valor = cuartil superior de Monetary (P75).
+	column 'Grupo de valor'
+		dataType: string
+		lineageTag: f1826e50-d2b6-4803-a7eb-a973430766e5
+		summarizeBy: none
+		sourceColumn: Alto valor
+
+	/// Rentable si el beneficio acumulado del cliente es positivo.
+	column 'Estado de rentabilidad'
+		dataType: string
+		lineageTag: b4b23c53-fdae-4570-9abd-4f4364243c79
+		summarizeBy: none
+		sourceColumn: Rentabilidad
+
+	partition DimCliente = m
+		mode: import
+		source =
+				let
+				    Cliente = Csv.Document(File.Contents(RutaDatos & "\final\customer_dim.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    ClienteHeaders = Table.PromoteHeaders(Cliente, [PromoteAllScalars=true]),
+				    ClienteTipos = Table.TransformColumnTypes(ClienteHeaders, {
+				        {"customer_id", type text},
+				        {"customer_name", type text},
+				        {"segment", type text},
+				        {"primary_region", type text},
+				        {"last_region", type text},
+				        {"region_count", Int64.Type},
+				        {"primary_city", type text},
+				        {"primary_state", type text},
+				        {"primary_postal_code", type text},
+				        {"orders", Int64.Type},
+				        {"first_order_date", type date},
+				        {"last_order_date", type date}
+				    }),
+				    RFM = Csv.Document(File.Contents(RutaDatos & "\final\customer_rfm.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    RFMHeaders = Table.PromoteHeaders(RFM, [PromoteAllScalars=true]),
+				    RFMTipos = Table.TransformColumnTypes(RFMHeaders, {
+				        {"customer_id", type text},
+				        {"recency", Int64.Type},
+				        {"frequency", Int64.Type},
+				        {"monetary", type number},
+				        {"profit", type number},
+				        {"last_order_date", type date},
+				        {"high_monetary", type logical},
+				        {"positive_profit", type logical},
+				        {"reference_date", type date}
+				    }),
+				    Seg = Csv.Document(File.Contents(RutaDatos & "\final\customer_segments.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    SegHeaders = Table.PromoteHeaders(Seg, [PromoteAllScalars=true]),
+				    SegTipos = Table.TransformColumnTypes(SegHeaders, {
+				        {"customer_id", type text},
+				        {"cluster", Int64.Type},
+				        {"pca_1", type number},
+				        {"pca_2", type number}
+				    }),
+				    MergeRFM = Table.NestedJoin(ClienteTipos, {"customer_id"}, RFMTipos, {"customer_id"}, "RFM", JoinKind.LeftOuter),
+				    ExpandRFM = Table.ExpandTableColumn(MergeRFM, "RFM", {"recency", "frequency", "monetary", "profit", "high_monetary", "positive_profit", "reference_date"}, {"recency", "frequency", "monetary", "profit", "high_monetary", "positive_profit", "reference_date"}),
+				    MergeSeg = Table.NestedJoin(ExpandRFM, {"customer_id"}, SegTipos, {"customer_id"}, "Seg", JoinKind.LeftOuter),
+				    ExpandSeg = Table.ExpandTableColumn(MergeSeg, "Seg", {"cluster", "pca_1", "pca_2"}, {"cluster", "pca_1", "pca_2"}),
+				    Rename = Table.RenameColumns(ExpandSeg, {
+				        {"orders", "orders_snapshot"},
+				        {"frequency", "frequency_snapshot"},
+				        {"monetary", "monetary_snapshot"},
+				        {"profit", "profit_snapshot"}
+				    }),
+				    ClusterEtiqueta = Table.AddColumn(Rename, "Cluster Etiqueta", each if [cluster] = 1 then "Cluster 1 · Alto valor" else "Cluster 0 · Base", type text),
+				    AltoValor = Table.AddColumn(ClusterEtiqueta, "Alto valor", each if [high_monetary] = true then "Alto valor" else "Resto", type text),
+				    Rentabilidad = Table.AddColumn(AltoValor, "Rentabilidad", each if [positive_profit] = true then "Rentable" else "No rentable", type text)
+				in
+				    Rentabilidad
+

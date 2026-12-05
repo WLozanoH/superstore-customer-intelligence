@@ -1,0 +1,4 @@
+/// Ruta base de los CSV generados por el pipeline.
+expression RutaDatos = "C:\Users\Usuario\Desktop\Projects\superstore-customer-intelligence\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 5c9dfee1-ba4c-4b57-9064-a39fe52bffff
+

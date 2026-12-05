@@ -1,0 +1,67 @@
+/// Dimensión canónica de producto. Producto añade el ID solo cuando el nombre está repetido.
+table DimProducto
+	lineageTag: b0155443-69f7-49db-a86a-5e031bc277a5
+
+	column product_id
+		dataType: string
+		isHidden
+		lineageTag: 12ac81bf-9d63-483e-969c-aab450d14022
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column product_name
+		dataType: string
+		isHidden
+		lineageTag: 830f4a6a-c409-445a-89d1-e06eb0d8d718
+		summarizeBy: none
+		sourceColumn: product_name
+
+	/// Categoría de producto.
+	column Categoría
+		dataType: string
+		lineageTag: f1eb171b-2435-4d24-acda-e5ee663e0fbd
+		summarizeBy: none
+		sourceColumn: category
+
+	/// Subcategoría de producto.
+	column Subcategoría
+		dataType: string
+		lineageTag: f6968150-b32f-47a4-82a6-96812bb66ac5
+		summarizeBy: none
+		sourceColumn: sub_category
+
+	column name_variants
+		dataType: int64
+		isHidden
+		lineageTag: 9a26e82e-8e02-4c86-ac3e-966f45e3385e
+		summarizeBy: none
+		sourceColumn: name_variants
+
+	/// Nombre canónico. Incluye el ID solo si el nombre está repetido.
+	column Producto
+		dataType: string
+		lineageTag: 22eed189-1310-4cf7-80fb-8bb40f2f2145
+		summarizeBy: none
+		sourceColumn: Producto
+
+	partition DimProducto = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "\final\product_dim.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {
+				        {"product_id", type text},
+				        {"product_name", type text},
+				        {"category", type text},
+				        {"sub_category", type text},
+				        {"name_variants", Int64.Type}
+				    }),
+				    Conteo = Table.Group(Tipos, {"product_name"}, {{"ConteoNombre", each Table.RowCount(_), Int64.Type}}),
+				    Unido = Table.NestedJoin(Tipos, {"product_name"}, Conteo, {"product_name"}, "Conteo", JoinKind.LeftOuter),
+				    Expandido = Table.ExpandTableColumn(Unido, "Conteo", {"ConteoNombre"}, {"ConteoNombre"}),
+				    Producto = Table.AddColumn(Expandido, "Producto", each if [ConteoNombre] > 1 then [product_name] & " · " & [product_id] else [product_name], type text),
+				    Limpieza = Table.RemoveColumns(Producto, {"ConteoNombre"})
+				in
+				    Limpieza
+

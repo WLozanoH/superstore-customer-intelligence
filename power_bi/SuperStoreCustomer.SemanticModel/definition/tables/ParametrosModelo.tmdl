@@ -1,0 +1,79 @@
+/// Metadatos de la última ejecución: fecha RFM, umbral P75, k, silhouette, ARI y varianza PCA. Tabla desconectada.
+table ParametrosModelo
+	lineageTag: 50a7767e-3029-456e-9751-19bbae5629d4
+
+	/// Fecha de referencia del snapshot RFM.
+	column referencia_rfm
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 1a0dd5a8-00da-4a45-bf9b-3ef81a64ee7c
+		summarizeBy: none
+		sourceColumn: referencia_rfm
+
+	/// Umbral P75 de Monetary usado para la etiqueta de alto valor.
+	column alto_valor_p75
+		dataType: double
+		formatString: US$ #,##0.00
+		lineageTag: a5b8ed5b-d2d8-4526-a14d-e21636c6bd3b
+		summarizeBy: none
+		sourceColumn: alto_valor_p75
+
+	/// Número de clusters elegido.
+	column k
+		dataType: int64
+		formatString: 0
+		lineageTag: e5434aaa-713f-4d5e-aa30-d5d1c2967683
+		summarizeBy: none
+		sourceColumn: k
+
+	/// Silhouette del k elegido.
+	column silhouette
+		dataType: double
+		formatString: 0.000
+		lineageTag: 9b9d32ef-d79f-40d2-896d-935e54cb041e
+		summarizeBy: none
+		sourceColumn: silhouette
+
+	/// Estabilidad ARI del k elegido.
+	column stability_ari
+		dataType: double
+		formatString: 0.000
+		lineageTag: 7f0dae45-14af-48f0-a5ce-96a739f3051c
+		summarizeBy: none
+		sourceColumn: stability_ari
+
+	/// Varianza explicada por dos componentes PCA.
+	column pca_variance
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 222484b7-f4c8-43da-ab20-64cf531e5b20
+		summarizeBy: none
+		sourceColumn: pca_variance
+
+	partition ParametrosModelo = m
+		mode: import
+		source =
+				let
+				    Origen = Json.Document(File.Contents(RutaDatos & "\..\reports\metrics.json")),
+				    Clusters = Origen[clusters],
+				    Run = Origen[run],
+				    RFM = Csv.Document(File.Contents(RutaDatos & "\final\customer_rfm.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    RFMHeaders = Table.PromoteHeaders(RFM, [PromoteAllScalars=true]),
+				    RFMTipos = Table.TransformColumnTypes(RFMHeaders, {{"monetary", type number}}),
+				    Monetary = List.RemoveNulls(RFMTipos[monetary]),
+				    Umbral = List.Percentile(Monetary, 0.75),
+				    Tabla = #table(
+				        {"referencia_rfm", "alto_valor_p75", "k", "silhouette", "stability_ari", "pca_variance"},
+				        {{Date.FromText(Run[reference_date]), Umbral, Clusters[k], Clusters[silhouette], Clusters[stability_ari], Clusters[pca_variance]}}
+				    ),
+				    Tipos = Table.TransformColumnTypes(Tabla, {
+				        {"referencia_rfm", type date},
+				        {"alto_valor_p75", type number},
+				        {"k", Int64.Type},
+				        {"silhouette", type number},
+				        {"stability_ari", type number},
+				        {"pca_variance", type number}
+				    })
+				in
+				    Tipos
+

@@ -1,0 +1,93 @@
+/// Coeficientes observacionales del modelo de descuentos. Tabla desconectada de evidencia.
+table ModeloDescuentos
+	lineageTag: 623c8e3d-87f7-4daa-bea6-a8f4e39c015c
+
+	column modelo
+		dataType: string
+		lineageTag: 94445de6-dfd4-46d6-a018-ee09d623d99f
+		summarizeBy: none
+		sourceColumn: modelo
+
+	column formula
+		dataType: string
+		isHidden
+		lineageTag: 10925fe4-1852-4964-b9ea-61a90fb51876
+		summarizeBy: none
+		sourceColumn: formula
+
+	column termino
+		dataType: string
+		lineageTag: 8abad887-d2ab-4a9e-a763-9ce5fc645bd7
+		summarizeBy: none
+		sourceColumn: termino
+
+	column coeficiente
+		dataType: double
+		formatString: US$ #,##0.00
+		lineageTag: a957f98c-d1df-43be-9cac-c4f8f5227c3e
+		summarizeBy: none
+		sourceColumn: coeficiente
+
+	column error_estandar_cluster
+		dataType: double
+		formatString: US$ #,##0.00
+		lineageTag: e31fafa2-6315-4598-a927-b7098ffd9a8a
+		summarizeBy: none
+		sourceColumn: error_estandar_cluster
+
+	column p_valor
+		dataType: double
+		formatString: 0.00E+00
+		lineageTag: 6a6da06e-4a45-4a95-a7ca-cb34846d2107
+		summarizeBy: none
+		sourceColumn: p_valor
+
+	column ic_95_inferior
+		dataType: double
+		formatString: US$ #,##0.00
+		lineageTag: 26165b26-4a37-42c8-a604-eae83def2243
+		summarizeBy: none
+		sourceColumn: ic_95_inferior
+
+	column ic_95_superior
+		dataType: double
+		formatString: US$ #,##0.00
+		lineageTag: ce3f49f0-fc18-46f1-bd4a-2abfd65dd942
+		summarizeBy: none
+		sourceColumn: ic_95_superior
+
+	column observaciones
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 6fdb3506-3138-441e-ab42-7b8708644a0a
+		summarizeBy: none
+		sourceColumn: observaciones
+
+	column r2
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 20a25550-208b-400d-afb8-9eba5c0e071a
+		summarizeBy: none
+		sourceColumn: r2
+
+	partition ModeloDescuentos = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "\final\modelo_descuentos.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {
+				        {"modelo", type text},
+				        {"formula", type text},
+				        {"termino", type text},
+				        {"coeficiente", type number},
+				        {"error_estandar_cluster", type number},
+				        {"p_valor", type number},
+				        {"ic_95_inferior", type number},
+				        {"ic_95_superior", type number},
+				        {"observaciones", Int64.Type},
+				        {"r2", type number}
+				    })
+				in
+				    Tipos
+

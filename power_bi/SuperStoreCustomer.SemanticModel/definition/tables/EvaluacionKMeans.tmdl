@@ -1,0 +1,46 @@
+/// Evaluación de k=2..8. Tabla desconectada para la ficha del modelo.
+table EvaluacionKMeans
+	lineageTag: 5da77cee-f295-40e7-bf7d-46d25e63b00c
+
+	column k
+		dataType: int64
+		lineageTag: 1c639125-5b12-4ff7-8ade-4862e466a8c4
+		summarizeBy: none
+		sourceColumn: k
+
+	column inertia
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 24d921cc-1230-45fa-a28c-ed1408ec48b1
+		summarizeBy: none
+		sourceColumn: inertia
+
+	column silhouette
+		dataType: double
+		formatString: 0.000
+		lineageTag: c1106601-e19e-4cda-a9b2-0719a9f5d127
+		summarizeBy: none
+		sourceColumn: silhouette
+
+	column stability_ari
+		dataType: double
+		formatString: 0.000
+		lineageTag: be100119-e71e-4256-a768-5f37df589899
+		summarizeBy: none
+		sourceColumn: stability_ari
+
+	partition EvaluacionKMeans = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "\final\kmeans_evaluation.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {
+				        {"k", Int64.Type},
+				        {"inertia", type number},
+				        {"silhouette", type number},
+				        {"stability_ari", type number}
+				    })
+				in
+				    Tipos
+

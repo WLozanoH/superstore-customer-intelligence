@@ -1,0 +1,27 @@
+model Model
+	culture: es-PE
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: es-PE
+	valueFilterBehavior: independent
+	defaultMeasure: _Medidas.Ventas
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
+
+ref table _Medidas
+ref table FactVentas
+ref table DimProducto
+ref table DimCliente
+ref table DimFecha
+ref table ModeloDescuentos
+ref table EvaluacionKMeans
+ref table ControlPipeline
+ref table ParametrosModelo
+
+ref cultureInfo es-PE
+

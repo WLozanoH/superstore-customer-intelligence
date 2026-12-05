@@ -1,0 +1,102 @@
+/// Calendario 2014-2017. Tabla de fechas marcada para inteligencia temporal.
+table DimFecha
+	lineageTag: 25d750a3-b1df-455a-a4b0-4d9da1faa6fc
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isHidden
+		isUnique
+		isKey
+		isNullable: false
+		formatString: dd/MM/yyyy
+		lineageTag: 6da47e64-ba76-4bc5-8058-4195dee3a2c0
+		summarizeBy: none
+		sourceColumn: Date
+
+	/// Año calendario.
+	column Año
+		dataType: int64
+		formatString: 0
+		lineageTag: e41b092e-a116-4a6c-9fc7-04cd3768d7cc
+		summarizeBy: none
+		sourceColumn: Año
+
+	/// Trimestre calendario (T1–T4).
+	column Trimestre
+		dataType: string
+		lineageTag: 2f747f39-f30b-4c23-a9ff-173141e91560
+		summarizeBy: none
+		sourceColumn: Trimestre
+
+	/// Número de mes (1–12).
+	column Mes
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5af5d0d1-2d28-4cdb-a765-d3a0d433a4d5
+		summarizeBy: none
+		sourceColumn: Mes
+
+	/// Nombre del mes en español.
+	column NombreMes
+		dataType: string
+		lineageTag: 1979b057-ead3-4083-a869-ae9970736fda
+		summarizeBy: none
+		sourceColumn: NombreMes
+		sortByColumn: Mes
+
+	/// Año y mes en formato yyyy-MM.
+	column AñoMes
+		dataType: string
+		lineageTag: 630ab079-2f5d-4b0d-b848-3caed0cf8893
+		summarizeBy: none
+		sourceColumn: AñoMes
+		sortByColumn: AñoMesOrden
+
+	/// Clave de orden de AñoMes.
+	column AñoMesOrden
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 797fc261-002b-48f0-b4fd-394dba661ab8
+		summarizeBy: none
+		sourceColumn: AñoMesOrden
+
+	/// Día de la semana en español.
+	column DíaSemana
+		dataType: string
+		isHidden
+		lineageTag: 7851bbd4-3a80-4a4c-a238-404d25a308cf
+		summarizeBy: none
+		sourceColumn: DíaSemana
+
+	/// 1 si es sábado o domingo; 0 si no.
+	column EsFinDeSemana
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6bc67760-8339-4db3-9fde-119d45018bf8
+		summarizeBy: none
+		sourceColumn: EsFinDeSemana
+
+	partition DimFecha = m
+		mode: import
+		source =
+				let
+				    Inicio = #date(2014, 1, 1),
+				    Fin = #date(2017, 12, 31),
+				    Fechas = List.Dates(Inicio, Duration.Days(Fin - Inicio) + 1, #duration(1, 0, 0, 0)),
+				    Tabla = Table.FromList(Fechas, Splitter.SplitByNothing(), {"Date"}, null, ExtraValues.Error),
+				    Tipo = Table.TransformColumnTypes(Tabla, {{"Date", type date}}),
+				    Anio = Table.AddColumn(Tipo, "Año", each Date.Year([Date]), Int64.Type),
+				    Trimestre = Table.AddColumn(Anio, "Trimestre", each "T" & Text.From(Date.QuarterOfYear([Date])), type text),
+				    Mes = Table.AddColumn(Trimestre, "Mes", each Date.Month([Date]), Int64.Type),
+				    NombreMes = Table.AddColumn(Mes, "NombreMes", each Date.ToText([Date], "MMMM", "es-PE"), type text),
+				    AnioMes = Table.AddColumn(NombreMes, "AñoMes", each Date.ToText([Date], "yyyy-MM", "es-PE"), type text),
+				    AnioMesOrden = Table.AddColumn(AnioMes, "AñoMesOrden", each Date.Year([Date]) * 100 + Date.Month([Date]), Int64.Type),
+				    DiaSemana = Table.AddColumn(AnioMesOrden, "DíaSemana", each Date.ToText([Date], "dddd", "es-PE"), type text),
+				    FinDeSemana = Table.AddColumn(DiaSemana, "EsFinDeSemana", each if Date.DayOfWeek([Date], Day.Monday) >= 5 then 1 else 0, Int64.Type)
+				in
+				    FinDeSemana
+
