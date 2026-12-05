@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Librería DAX · SuperStore Customer Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0B1F33;
+    --slate: #4A5A6A;
+    --muted: #7C8A98;
+    --canvas: #F7F5F2;
+    --card: #FFFFFF;
+    --line: #E6E1DA;
+    --teal: #1F7A8C;
+    --teal-soft: #7FB3C0;
+    --green: #2A9D8F;
+    --amber: #E0A458;
+    --coral: #D1495B;
+    --pale: #C9D6E3;
+    --shadow-sm: 0 1px 2px rgba(11,31,51,0.06);
+    --shadow-md: 0 4px 12px rgba(11,31,51,0.10);
+    --shadow-lg: 0 12px 32px rgba(11,31,51,0.14);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --transition: 180ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #F7F5F2;
+      --slate: #C9D6E3;
+      --muted: #9BB0C5;
+      --canvas: #0B1F33;
+      --card: #142A4A;
+      --line: #1E3A5F;
+      --teal: #4FD1E7;
+      --teal-soft: #8FDCE8;
+      --green: #5FD9C4;
+      --amber: #F0C06E;
+      --coral: #E87A8A;
+      --pale: #5A7A9A;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.25);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.35);
+      --shadow-lg: 0 12px 32px rgba(0,0,0,0.45);
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--canvas);
+    color: var(--ink);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ===== HEADER ===== */
+  .hero {
+    position: relative;
+    background: var(--ink);
+    color: #fff;
+    padding: clamp(48px, 8vw, 80px) clamp(24px, 5vw, 80px);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 20% 0%, rgba(31,122,140,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 30% at 80% 100%, rgba(42,157,143,0.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--teal), var(--green), var(--amber), var(--coral));
+    opacity: 0.9;
+  }
+  .hero-content { position: relative; max-width: 1200px; margin: 0 auto; }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: rgba(31,122,140,0.2);
+    border: 1px solid rgba(31,122,140,0.4);
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--teal-soft);
+    margin-bottom: 16px;
+  }
+  .hero-badge::before {
+    content: ''; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--green); animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+  .hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+  .hero h1 span { color: var(--teal); }
+  .hero p {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--pale);
+    max-width: 60ch;
+    font-weight: 400;
+  }
+  .hero-stats {
+    display: flex; flex-wrap: wrap; gap: 24px;
+    margin-top: 32px; padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .hero-stat {
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .hero-stat-value {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 700; color: var(--teal);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .hero-stat-label { font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* ===== MAIN ===== */
+  main { max-width: 1400px; margin: 0 auto; padding: clamp(32px, 5vw, 60px) clamp(24px, 5vw, 80px); }
+
+  /* Toolbar */
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 16px; align-items: center;
+    margin-bottom: 32px; padding: 20px;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    position: sticky; top: 24px; z-index: 100;
+  }
+  .search-wrap { flex: 1; min-width: 280px; position: relative; }
+  .search-wrap svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: var(--muted); pointer-events: none; }
+  .search-input {
+    width: 100%; padding: 12px 16px 12px 48px;
+    background: var(--canvas); border: 1px solid var(--line);
+    border-radius: var(--radius-sm); font-size: 0.95rem; color: var(--ink);
+    font-family: inherit; transition: var(--transition);
+  }
+  .search-input:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(31,122,140,0.15); }
+  .search-input::placeholder { color: var(--muted); }
+
+  .filter-group { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filter-chip {
+    padding: 8px 16px;
+    background: var(--canvas); border: 1px solid var(--line);
+    border-radius: 100px; font-size: 0.8rem; font-weight: 500;
+    color: var(--slate); cursor: pointer; transition: var(--transition);
+    white-space: nowrap;
+  }
+  .filter-chip:hover { border-color: var(--teal); color: var(--teal); }
+  .filter-chip.active {
+    background: var(--teal); border-color: var(--teal); color: #fff;
+  }
+  .filter-chip .count { margin-left: 6px; padding: 2px 8px; background: var(--ink); color: var(--teal); border-radius: 100px; font-size: 0.7rem; font-family: 'JetBrains Mono', monospace; }
+  .filter-chip.active .count { background: rgba(255,255,255,0.2); color: #fff; }
+
+  .toolbar-actions { margin-left: auto; display: flex; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 20px; border-radius: var(--radius-sm);
+    font-size: 0.85rem; font-weight: 600; font-family: inherit;
+    cursor: pointer; transition: var(--transition); border: none;
+  }
+  .btn-primary { background: var(--ink); color: #fff; }
+  .btn-primary:hover { background: var(--slate); }
+  .btn-secondary { background: var(--canvas); color: var(--ink); border: 1px solid var(--line); }
+  .btn-secondary:hover { border-color: var(--teal); color: var(--teal); }
+
+  /* Folder Tabs Navigation */
+  .folder-nav {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 32px; padding: 4px;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+  }
+  .folder-tab {
+    flex: 1; min-width: 120px; text-align: center;
+    padding: 12px 16px; border-radius: calc(var(--radius) - 4px);
+    font-size: 0.85rem; font-weight: 600; color: var(--slate);
+    background: transparent; border: none; cursor: pointer;
+    transition: var(--transition); position: relative;
+  }
+  .folder-tab::after {
+    content: attr(data-count);
+    display: inline-block; margin-left: 8px;
+    padding: 2px 8px; background: var(--canvas); color: var(--muted);
+    border-radius: 100px; font-size: 0.7rem; font-family: 'JetBrains Mono', monospace;
+    font-weight: 500;
+  }
+  .folder-tab:hover { color: var(--teal); background: rgba(31,122,140,0.06); }
+  .folder-tab.active { background: var(--ink); color: #fff; }
+  .folder-tab.active::after { background: var(--teal); color: #fff; }
+
+  /* Measures Grid */
+  .measures-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 20px;
+  }
+  .measures-grid.list-view { grid-template-columns: 1fr; }
+  .measure-card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 24px;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+    position: relative; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .measure-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: var(--folder-color, var(--teal));
+    transform: scaleX(0); transform-origin: left; transition: transform 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .measure-card:hover {
+    box-shadow: var(--shadow-md); border-color: var(--teal);
+    transform: translateY(-2px);
+  }
+  .measure-card:hover::before { transform: scaleX(1); }
+  .measure-card.hidden { display: none !important; }
+
+  .measure-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+  .measure-name { font-size: 1.1rem; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .measure-folder {
+    font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+    padding: 4px 10px; border-radius: 100px;
+    background: var(--folder-bg, rgba(31,122,140,0.12));
+    color: var(--folder-color, var(--teal));
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .measure-format {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.8rem;
+    padding: 4px 10px; background: var(--canvas); color: var(--slate);
+    border-radius: 6px; border: 1px solid var(--line);
+  }
+
+  .measure-desc { color: var(--slate); font-size: 0.9rem; margin-bottom: 20px; line-height: 1.6; flex: 1; }
+
+  .measure-dax {
+    position: relative; margin-bottom: 16px;
+  }
+  .dax-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .dax-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+  .copy-btn {
+    padding: 6px 12px; font-size: 0.75rem; font-weight: 600;
+    background: var(--canvas); color: var(--slate); border: 1px solid var(--line);
+    border-radius: 6px; cursor: pointer; transition: var(--transition);
+    font-family: inherit;
+  }
+  .copy-btn:hover { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .copy-btn.copied { background: var(--green); border-color: var(--green); color: #fff; }
+  .dax-code {
+    background: var(--ink); color: #E8E8E8;
+    padding: 16px; border-radius: var(--radius-sm);
+    font-family: 'JetBrains Mono', monospace; font-size: 0.8rem;
+    line-height: 1.7; overflow-x: auto;
+    white-space: pre-wrap; word-break: break-word;
+  }
+  .dax-code .kw { color: #FF79C6; }
+  .dax-code .fn { color: #8BE9FD; }
+  .dax-code .col { color: #F1FA8C; }
+  .dax-code .measure { color: #50FA7B; }
+  .dax-code .num { color: #BD93F9; }
+  .dax-code .op { color: #FF79C6; }
+  .dax-code .paren { color: #F8F8F2; }
+  .dax-code .comment { color: #6272A4; font-style: italic; }
+
+  .measure-meta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); }
+  .meta-item {
+    display: flex; flex-direction: column; gap: 2px;
+    flex: 1; min-width: 140px;
+  }
+  .meta-label { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+  .meta-value { font-size: 0.85rem; font-weight: 600; color: var(--ink); font-family: 'JetBrains Mono', monospace; }
+  .meta-value.positive { color: var(--green); }
+  .meta-value.negative { color: var(--coral); }
+  .meta-value.warning { color: var(--amber); }
+
+  /* Section Dividers */
+  .section-divider {
+    grid-column: 1 / -1;
+    display: flex; align-items: center; gap: 16px;
+    padding: 8px 0; margin: 8px 0;
+    opacity: 0; transform: translateY(-10px); animation: slideIn 400ms forwards;
+  }
+  @keyframes slideIn { to { opacity: 1; transform: translateY(0); } }
+  .section-divider::before,
+  .section-divider::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+  .section-divider span {
+    font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--muted);
+    white-space: nowrap; padding: 0 8px;
+    background: var(--canvas); border-radius: 100px;
+  }
+  .section-divider[data-folder="01"] span { color: #1F7A8C; border: 1px solid #1F7A8C; }
+  .section-divider[data-folder="02"] span { color: #2A9D8F; border: 1px solid #2A9D8F; }
+  .section-divider[data-folder="03"] span { color: #E0A458; border: 1px solid #E0A458; }
+  .section-divider[data-folder="04"] span { color: #D1495B; border: 1px solid #D1495B; }
+  .section-divider[data-folder="05"] span { color: #7C3AED; border: 1px solid #7C3AED; }
+  .section-divider[data-folder="06"] span { color: #F97316; border: 1px solid #F97316; }
+  .section-divider[data-folder="07"] span { color: #6366F1; border: 1px solid #6366F1; }
+  .section-divider[data-folder="08"] span { color: #EC4899; border: 1px solid #EC4899; }
+
+  /* Empty State */
+  .empty-state {
+    grid-column: 1 / -1; text-align: center; padding: 60px 20px;
+    color: var(--muted);
+  }
+  .empty-state svg { width: 64px; height: 64px; margin-bottom: 16px; opacity: 0.5; }
+  .empty-state h3 { font-size: 1.1rem; margin-bottom: 8px; color: var(--slate); }
+  .empty-state p { font-size: 0.9rem; }
+
+  /* Footer */
+  footer {
+    margin-top: 60px; padding: 40px clamp(24px, 5vw, 80px);
+    background: var(--ink); color: #fff;
+  }
+  .footer-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 32px; }
+  .footer-section h4 { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal-soft); margin-bottom: 16px; }
+  .footer-section p { font-size: 0.9rem; color: var(--pale); line-height: 1.7; }
+  .footer-links { display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a { color: var(--pale); text-decoration: none; font-size: 0.9rem; transition: var(--transition); }
+  .footer-links a:hover { color: var(--teal); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); margin-top: 32px; padding-top: 24px; text-align: center; font-size: 0.85rem; color: var(--muted); }
+
+  /* Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    .section-divider { opacity: 1; transform: none; }
+  }
+
+  /* Print Styles */
+  @media print {
+    .hero, .toolbar, .folder-nav, .copy-btn, footer { display: none !important; }
+    .measure-card { break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
+    body { background: #fff; color: #000; }
+    main { padding: 0; }
+    .measures-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-content">
+    <span class="hero-badge">Modelo Semántico · Power BI</span>
+    <h1>Librería <span>DAX</span></h1>
+    <p>81 medidas organizadas en 8 carpetas de visualización. Modelo en estrella, grano de línea, validado contra <code>metrics.json</code> (52 checks · 0 diferencias).</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="hero-stat-value">81</span><span class="hero-stat-label">Medidas DAX</span></div>
+      <div class="hero-stat"><span class="hero-stat-value">8</span><span class="hero-stat-label">Carpetas</span></div>
+      <div class="hero-stat"><span class="hero-stat-value">52</span><span class="hero-stat-label">Checks QA</span></div>
+      <div class="hero-stat"><span class="hero-stat-value">0</span><span class="hero-stat-label">Diferencias</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="toolbar">
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="search" class="search-input" id="searchInput" placeholder="Buscar medida, fórmula, descripción..." aria-label="Buscar medidas">
+    </div>
+    <div class="filter-group" id="formatFilters" role="group" aria-label="Filtrar por formato">
+    </div>
+    <div class="toolbar-actions">
+      <button class="btn btn-secondary" id="viewToggle" aria-label="Alternar vista">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Cuadrícula</span>
+      </button>
+      <button class="btn btn-primary" id="exportBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Exportar CSV
+      </button>
+    </div>
+  </div>
+
+  <nav class="folder-nav" id="folderNav" role="tablist" aria-label="Carpetas de medidas"></nav>
+
+  <div class="measures-grid" id="measuresGrid" role="list"></div>
+</main>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-section">
+      <h4>SuperStore Customer Intelligence</h4>
+      <p>Modelo semántico en estrella para análisis de rentabilidad, segmentación de clientes y evidencia de descuentos. Construido con Power BI Desktop · Pipeline reproducible en Python.</p>
+    </div>
+    <div class="footer-section">
+      <h4>Navegación rápida</h4>
+      <div class="footer-links">
+        <a href="#folder-01">01 Base</a>
+        <a href="#folder-02">02 Tiempo</a>
+        <a href="#folder-03">03 Contribución</a>
+        <a href="#folder-04">04 Clientes</a>
+        <a href="#folder-05">05 Segmentación</a>
+        <a href="#folder-06">06 Descuentos</a>
+        <a href="#folder-07">07 Evidencia</a>
+        <a href="#folder-08">08 UX</a>
+      </div>
+    </div>
+    <div class="footer-section">
+      <h4>Recursos</h4>
+      <div class="footer-links">
+        <a href="../README.md">Documentación del modelo</a>
+        <a href="../docs/model.md">Esquema dimensional</a>
+        <a href="../docs/dax-library.md">Librería DAX (Markdown)</a>
+        <a href="../docs/qa-dax.md">Validación QA en Desktop</a>
+        <a href="../../reports/metrics.json">Métricas fuente (JSON)</a>
+      </div>
+    </div>
+    <div class="footer-section">
+      <h4>Paleta del tema</h4>
+      <p style="font-family:'JetBrains Mono',monospace;font-size:0.8rem;line-height:2;">
+        <span style="color:#0B1F33">■ Ink #0B1F33</span><br>
+        <span style="color:#1F7A8C">■ Teal #1F7A8C</span><br>
+        <span style="color:#2A9D8F">■ Green #2A9D8F</span><br>
+        <span style="color:#E0A458">■ Amber #E0A458</span><br>
+        <span style="color:#D1495B">■ Coral #D1495B</span><br>
+        <span style="color:#F7F5F2">■ Canvas #F7F5F2</span>
+      </p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    Generado desde <code>power_bi/SuperStoreCustomer.SemanticModel/definition/tables/_Medidas.tmdl</code> · Última actualización: <span id="buildDate"></span> · <a href="https://github.com/WLozanoH/superstore-customer-intelligence" style="color:var(--teal);" target="_blank">Repositorio</a>
+  </div>
+</footer>
+
+<script>
+/* ==================== DATA ==================== */
+const MEASURES = [
+{"name": "Ventas", "folder": "01 Base", "folderLabel": "01 Base", "description": "Suma de ventas netas a grano de línea.", "format": "US$ #,##0", "dax": "SUM ( FactVentas[sales] )", "value": "2,296,919.49", "valueClass": "positive"},
+{"name": "Beneficio", "folder": "01 Base", "folderLabel": "01 Base", "description": "Suma de beneficio. Puede ser negativo.", "format": "US$ #,##0", "dax": "SUM ( FactVentas[profit] )", "value": "286,409.08", "valueClass": "positive"},
+{"name": "Margen %", "folder": "01 Base", "folderLabel": "01 Base", "description": "Beneficio agregado dividido entre ventas agregadas. Nunca promedio de márgenes por fila.", "format": "0.0%", "dax": "DIVIDE ( [Beneficio], [Ventas] )", "value": "12.47%", "valueClass": "positive"},
+{"name": "Pedidos", "folder": "01 Base", "folderLabel": "01 Base", "description": "Pedidos distintos. Las líneas de un pedido cuentan una vez.", "format": "#,##0", "dax": "DISTINCTCOUNT ( FactVentas[order_id] )", "value": "5,009", "valueClass": "positive"},
+{"name": "Clientes", "folder": "01 Base", "folderLabel": "01 Base", "description": "Clientes distintos con compras en el contexto.", "format": "#,##0", "dax": "DISTINCTCOUNT ( FactVentas[customer_id] )", "value": "793", "valueClass": "positive"},
+{"name": "Unidades", "folder": "01 Base", "folderLabel": "01 Base", "description": "Unidades vendidas.", "format": "#,##0", "dax": "SUM ( FactVentas[quantity] )", "value": "—", "valueClass": ""},
+{"name": "Líneas", "folder": "01 Base", "folderLabel": "01 Base", "description": "Líneas de pedido en el contexto.", "format": "#,##0", "dax": "COUNTROWS ( FactVentas )", "value": "9,993", "valueClass": "positive"},
+{"name": "Ticket medio", "folder": "01 Base", "folderLabel": "01 Base", "description": "Ventas divididas entre pedidos distintos.", "format": "US$ #,##0.00", "dax": "DIVIDE ( [Ventas], [Pedidos] )", "value": "458.56", "valueClass": "positive"},
+{"name": "Ventas por cliente", "folder": "01 Base", "folderLabel": "01 Base", "description": "Ventas divididas entre clientes distintos.", "format": "US$ #,##0", "dax": "DIVIDE ( [Ventas], [Clientes] )", "value": "2,896.49", "valueClass": "positive"},
+{"name": "Beneficio por pedido", "folder": "01 Base", "folderLabel": "01 Base", "description": "Beneficio dividido entre pedidos distintos.", "format": "US$ #,##0.00", "dax": "DIVIDE ( [Beneficio], [Pedidos] )", "value": "57.18", "valueClass": "positive"},
+{"name": "Precio medio unitario", "folder": "01 Base", "folderLabel": "01 Base", "description": "Ventas divididas entre unidades.", "format": "US$ #,##0.00", "dax": "DIVIDE ( [Ventas], [Unidades] )", "value": "114.37", "valueClass": "positive"},
+{"name": "Descuento medio ponderado", "folder": "01 Base", "folderLabel": "01 Base", "description": "Descuento medio ponderado por ventas. No es el promedio simple por línea.", "format": "0.0%", "dax": "DIVIDE ( SUMX ( FactVentas, FactVentas[sales] * FactVentas[discount] ), [Ventas] )", "value": "14.04%", "valueClass": "warning"},
+{"name": "Líneas por pedido", "folder": "01 Base", "folderLabel": "01 Base", "description": "Líneas medias por pedido.", "format": "0.00", "dax": "DIVIDE ( [Líneas], [Pedidos] )", "value": "2.00", "valueClass": "positive"},
+{"name": "Ventas PY", "folder": "02 Tiempo", "folderLabel": "02 Tiempo", "description": "Ventas del mismo período del año anterior.", "format": "US$ #,##0", "dax": "CALCULATE ( [Ventas], SAMEPERIODLASTYEAR ( DimFecha[Date] ) )", "value": "609,101.74", "valueClass": "positive"},
+{"name": "Beneficio PY", "folder": "02 Tiempo", "folderLabel": "02 Tiempo", "description": "Beneficio del mismo período del año anterior.", "format": "US$ #,##0", "dax": "CALCULATE ( [Beneficio], SAMEPERIODLASTYEAR ( DimFecha[Date] ) )", "value": "77,349.16", "valueClass": "positive"},
+{"name": "Var Ventas YoY", "folder": "02 Tiempo", "folderLabel": "02 Tiempo", "description": "Variación absoluta de ventas contra el año anterior.", "format": "US$ #,##0", "dax": "[Ventas] - [Ventas PY]", "value": "124,113.52", "valueClass": "positive"},
+{"name": "Var Ventas YoY %", "folder": "02 Tiempo", "folderLabel": "02 Tiempo", "description": "Variación porcentual de ventas contra el año anterior.", "format": "0.0%", "dax": "DIVIDE ( [Var Ventas YoY], [Ventas PY] )", "value": "20.36%", "valueClass": "positive"},
+{"name": "Margen % PY", "folder": "02 Tiempo", "folderLabel": "02 Tiempo", "description": "Margen agregado del año anterior.", "format": "0.0%", "dax": "DIVIDE ( [Beneficio PY], [Ventas PY] )", "value": "12.70%", "valueClass": "positive"},
+{"name": "Var Margen pp", "folder": "02 Tiempo", "folderLabel": "02 Tiempo", "description": "Variación de margen en puntos porcentuales. Se muestra como porcentaje; el título debe indicar pp.", "format": "0.0%", "dax": "[Margen %] - [Margen % PY]", "value": "-0.68 pp", "valueClass": "negative"},
+{"name": "Ventas YTD", "folder": "02 Tiempo", "folderLabel": "02 Tiempo", "description": "Ventas acumuladas del año a la fecha.", "format": "US$ #,##0", "dax": "TOTALYTD ( [Ventas], DimFecha[Date] )", "value": "733,215.26", "valueClass": "positive"},
+{"name": "Beneficio YTD", "folder": "02 Tiempo", "folderLabel": "02 Tiempo", "description": "Beneficio acumulado del año a la fecha.", "format": "US$ #,##0", "dax": "TOTALYTD ( [Beneficio], DimFecha[Date] )", "value": "93,394.87", "valueClass": "positive"},
+{"name": "Ventas 3M", "folder": "02 Tiempo", "folderLabel": "02 Tiempo", "description": "Ventas móviles de 3 meses.", "format": "US$ #,##0", "dax": "CALCULATE ( [Ventas], DATESINPERIOD ( DimFecha[Date], MAX ( DimFecha[Date] ), -3, MONTH ) )", "value": "—", "valueClass": ""},
+{"name": "Ventas 12M", "folder": "02 Tiempo", "folderLabel": "02 Tiempo", "description": "Ventas móviles de 12 meses.", "format": "US$ #,##0", "dax": "CALCULATE ( [Ventas], DATESINPERIOD ( DimFecha[Date], MAX ( DimFecha[Date] ), -12, MONTH ) )", "value": "2,296,919.49", "valueClass": "positive"},
+{"name": "Margen YTD", "folder": "02 Tiempo", "folderLabel": "02 Tiempo", "description": "Margen agregado acumulado del año.", "format": "0.0%", "dax": "DIVIDE ( [Beneficio YTD], [Ventas YTD] )", "value": "12.74%", "valueClass": "positive"},
+{"name": "% Ventas del total", "folder": "03 Contribución", "folderLabel": "03 Contribución", "description": "Participación de la selección actual sobre el total visible, respetando slicers.", "format": "0.0%", "dax": "DIVIDE ( [Ventas], CALCULATE ( [Ventas], ALLSELECTED () ) )", "value": "—", "valueClass": ""},
+{"name": "Ranking Producto", "folder": "03 Contribución", "folderLabel": "03 Contribución", "description": "Ranking de producto por beneficio. Usa product_id porque hay nombres repetidos.", "format": "#,##0", "dax": "RANKX ( ALLSELECTED ( DimProducto[product_id] ), [Beneficio], , DESC, DENSE )", "value": "—", "valueClass": ""},
+{"name": "Ventas acumuladas", "folder": "03 Contribución", "folderLabel": "03 Contribución", "description": "Ventas acumuladas descendentes para el Pareto de productos.", "format": "US$ #,##0", "dax": "VAR Actual = [Ventas]\n\t\t\tRETURN\n\t\t\t    SUMX ( FILTER ( ALLSELECTED ( DimProducto[product_id] ), [Ventas] >= Actual ), [Ventas] )", "value": "—", "valueClass": ""},
+{"name": "% Acumulado", "folder": "03 Contribución", "folderLabel": "03 Contribución", "description": "Porcentaje acumulado de ventas para el Pareto de productos.", "format": "0.0%", "dax": "DIVIDE ( [Ventas acumuladas], CALCULATE ( [Ventas], ALLSELECTED ( DimProducto[product_id] ) ) )", "value": "—", "valueClass": ""},
+{"name": "Ranking Cliente", "folder": "03 Contribución", "folderLabel": "03 Contribución", "description": "Ranking de cliente por ventas para el Pareto de clientes.", "format": "#,##0", "dax": "RANKX ( ALLSELECTED ( DimCliente[customer_id] ), [Ventas], , DESC, DENSE )", "value": "—", "valueClass": ""},
+{"name": "Clientes alto valor", "folder": "04 Clientes", "folderLabel": "04 Clientes", "description": "Clientes en el cuartil superior de Monetary.", "format": "#,##0", "dax": "CALCULATE ( [Clientes], KEEPFILTERS ( DimCliente[high_monetary] = TRUE () ) )", "value": "199", "valueClass": "positive"},
+{"name": "% Clientes alto valor", "folder": "04 Clientes", "folderLabel": "04 Clientes", "description": "Participación de los clientes de alto valor sobre el total visible.", "format": "0.0%", "dax": "DIVIDE ( [Clientes alto valor], CALCULATE ( [Clientes], ALLSELECTED () ) )", "value": "25.09%", "valueClass": "positive"},
+{"name": "Ventas alto valor", "folder": "04 Clientes", "folderLabel": "04 Clientes", "description": "Ventas atribuidas a clientes de alto valor.", "format": "US$ #,##0", "dax": "CALCULATE ( [Ventas], KEEPFILTERS ( DimCliente[high_monetary] = TRUE () ) )", "value": "1,266,186.34", "valueClass": "positive"},
+{"name": "% Ventas alto valor", "folder": "04 Clientes", "folderLabel": "04 Clientes", "description": "Participación de los clientes de alto valor en las ventas del total visible.", "format": "0.0%", "dax": "DIVIDE ( [Ventas alto valor], CALCULATE ( [Ventas], ALLSELECTED () ) )", "value": "55.12%", "valueClass": "positive"},
+{"name": "Beneficio alto valor", "folder": "04 Clientes", "folderLabel": "04 Clientes", "description": "Beneficio atribuido a clientes de alto valor.", "format": "US$ #,##0", "dax": "CALCULATE ( [Beneficio], KEEPFILTERS ( DimCliente[high_monetary] = TRUE () ) )", "value": "187,859.52", "valueClass": "positive"},
+{"name": "% Beneficio alto valor", "folder": "04 Clientes", "folderLabel": "04 Clientes", "description": "Participación de los clientes de alto valor en el beneficio del total visible.", "format": "0.0%", "dax": "DIVIDE ( [Beneficio alto valor], CALCULATE ( [Beneficio], ALLSELECTED () ) )", "value": "65.59%", "valueClass": "positive"},
+{"name": "Clientes con beneficio negativo", "folder": "04 Clientes", "folderLabel": "04 Clientes", "description": "Clientes cuyo beneficio acumulado en el contexto es negativo.", "format": "#,##0", "dax": "CALCULATE ( [Clientes], FILTER ( VALUES ( DimCliente[customer_id] ), [Beneficio] < 0 ) )", "value": "155", "valueClass": "negative"},
+{"name": "% Clientes con beneficio negativo", "folder": "04 Clientes", "folderLabel": "04 Clientes", "description": "Participación de clientes con beneficio negativo.", "format": "0.0%", "dax": "DIVIDE ( [Clientes con beneficio negativo], [Clientes] )", "value": "19.55%", "valueClass": "negative"},
+{"name": "Clientes rentables", "folder": "04 Clientes", "folderLabel": "04 Clientes", "description": "Clientes con beneficio acumulado positivo.", "format": "#,##0", "dax": "CALCULATE ( [Clientes], FILTER ( VALUES ( DimCliente[customer_id] ), [Beneficio] > 0 ) )", "value": "638", "valueClass": "positive"},
+{"name": "% Clientes rentables", "folder": "04 Clientes", "folderLabel": "04 Clientes", "description": "Participación de clientes rentables.", "format": "0.0%", "dax": "DIVIDE ( [Clientes rentables], [Clientes] )", "value": "80.45%", "valueClass": "positive"},
+{"name": "Recencia media", "folder": "04 Clientes", "folderLabel": "04 Clientes", "description": "Recencia media en días. Snapshot RFM al 2017-12-31.", "format": "0.0", "dax": "AVERAGE ( DimCliente[Recencia] )", "value": "147.8", "valueClass": "positive"},
+{"name": "Frecuencia media", "folder": "04 Clientes", "folderLabel": "04 Clientes", "description": "Pedidos medios por cliente en el período.", "format": "0.00", "dax": "AVERAGEX ( VALUES ( FactVentas[customer_id] ), [Pedidos] )", "value": "6.32", "valueClass": "positive"},
+{"name": "Monetary medio", "folder": "04 Clientes", "folderLabel": "04 Clientes", "description": "Ventas medias por cliente en el período.", "format": "US$ #,##0", "dax": "AVERAGEX ( VALUES ( FactVentas[customer_id] ), [Ventas] )", "value": "2,896.49", "valueClass": "positive"},
+{"name": "Beneficio medio por cliente", "folder": "04 Clientes", "folderLabel": "04 Clientes", "description": "Beneficio medio por cliente en el período.", "format": "US$ #,##0", "dax": "AVERAGEX ( VALUES ( FactVentas[customer_id] ), [Beneficio] )", "value": "361.17", "valueClass": "positive"},
+{"name": "% Alto valor", "folder": "04 Clientes", "folderLabel": "04 Clientes", "description": "Porcentaje de clientes de alto valor en el contexto (por ejemplo, un cluster).", "format": "0.0%", "dax": "DIVIDE ( [Clientes alto valor], [Clientes] )", "value": "25.09%", "valueClass": "positive"},
+{"name": "% Beneficio positivo", "folder": "04 Clientes", "folderLabel": "04 Clientes", "description": "Porcentaje de clientes con beneficio positivo en el contexto.", "format": "0.0%", "dax": "DIVIDE ( CALCULATE ( [Clientes], FILTER ( VALUES ( DimCliente[customer_id] ), [Beneficio] > 0 ) ), [Clientes] )", "value": "80.45%", "valueClass": "positive"},
+{"name": "Clientes activos 90d", "folder": "04 Clientes", "folderLabel": "04 Clientes", "description": "Clientes con compras en los 90 días previos al final del contexto.", "format": "#,##0", "dax": "CALCULATE ( [Clientes], DATESINPERIOD ( DimFecha[Date], MAX ( DimFecha[Date] ), -90, DAY ) )", "value": "—", "valueClass": ""},
+{"name": "% Clientes del cluster", "folder": "05 Segmentación", "folderLabel": "05 Segmentación", "description": "Participación del cluster sobre el total visible de clientes.", "format": "0.0%", "dax": "DIVIDE ( [Clientes], CALCULATE ( [Clientes], ALLSELECTED () ) )", "value": "—", "valueClass": ""},
+{"name": "Índice Monetary vs media", "folder": "05 Segmentación", "folderLabel": "05 Segmentación", "description": "Monetary medio del cluster dividido entre el promedio del total visible. 1 = media.", "format": "0.00", "dax": "DIVIDE ( [Monetary medio], CALCULATE ( [Monetary medio], ALLSELECTED () ) )", "value": "—", "valueClass": ""},
+{"name": "k óptimo", "folder": "05 Segmentación", "folderLabel": "05 Segmentación", "description": "k con mayor silhouette en la evaluación.", "format": "0", "dax": "VAR MaxSilhouette = MAX ( EvaluacionKMeans[silhouette] )\n\t\t\tRETURN\n\t\t\t    CALCULATE ( MAX ( EvaluacionKMeans[k] ), EvaluacionKMeans[silhouette] = MaxSilhouette )", "value": "2", "valueClass": "positive"},
+{"name": "Silhouette k óptimo", "folder": "05 Segmentación", "folderLabel": "05 Segmentación", "description": "Silhouette del k seleccionado.", "format": "0.000", "dax": "VAR MaxSilhouette = MAX ( EvaluacionKMeans[silhouette] )\n\t\t\tRETURN\n\t\t\t    CALCULATE ( MAX ( EvaluacionKMeans[silhouette] ), EvaluacionKMeans[silhouette] = MaxSilhouette )", "value": "0.350", "valueClass": "positive"},
+{"name": "Estabilidad ARI k óptimo", "folder": "05 Segmentación", "folderLabel": "05 Segmentación", "description": "Estabilidad ARI del k seleccionado.", "format": "0.000", "dax": "VAR K = [k óptimo]\n\t\t\tRETURN\n\t\t\t    CALCULATE ( MAX ( EvaluacionKMeans[stability_ari] ), EvaluacionKMeans[k] = K )", "value": "0.917", "valueClass": "positive"},
+{"name": "Varianza PCA", "folder": "05 Segmentación", "folderLabel": "05 Segmentación", "description": "Varianza explicada por dos componentes PCA en la última ejecución.", "format": "0.0%", "dax": "MAX ( ParametrosModelo[pca_variance] )", "value": "87.5%", "valueClass": "positive"},
+{"name": "Alto valor P75", "folder": "05 Segmentación", "folderLabel": "05 Segmentación", "description": "Umbral P75 de Monetary de la última ejecución.", "format": "US$ #,##0.00", "dax": "MAX ( ParametrosModelo[alto_valor_p75] )", "value": "—", "valueClass": ""},
+{"name": "Referencia RFM", "folder": "05 Segmentación", "folderLabel": "05 Segmentación", "description": "Fecha de referencia del cálculo RFM.", "format": "dd/MM/yyyy", "dax": "MAX ( ParametrosModelo[referencia_rfm] )", "value": "31/12/2017", "valueClass": "positive"},
+{"name": "Ventas con descuento", "folder": "06 Descuentos", "folderLabel": "06 Descuentos", "description": "Ventas de líneas con descuento mayor que cero.", "format": "US$ #,##0", "dax": "CALCULATE ( [Ventas], FactVentas[discount] > 0 )", "value": "1,209,011.02", "valueClass": "positive"},
+{"name": "% Ventas con descuento", "folder": "06 Descuentos", "folderLabel": "06 Descuentos", "description": "Participación de ventas con descuento.", "format": "0.0%", "dax": "DIVIDE ( [Ventas con descuento], [Ventas] )", "value": "52.64%", "valueClass": "warning"},
+{"name": "Margen con descuento", "folder": "06 Descuentos", "folderLabel": "06 Descuentos", "description": "Margen agregado de las líneas con descuento.", "format": "0.0%", "dax": "CALCULATE ( [Margen %], FactVentas[discount] > 0 )", "value": "-2.86%", "valueClass": "negative"},
+{"name": "Margen sin descuento", "folder": "06 Descuentos", "folderLabel": "06 Descuentos", "description": "Margen agregado de las líneas sin descuento.", "format": "0.0%", "dax": "CALCULATE ( [Margen %], FactVentas[discount] = 0 )", "value": "29.51%", "valueClass": "positive"},
+{"name": "Brecha de margen pp", "folder": "06 Descuentos", "folderLabel": "06 Descuentos", "description": "Diferencia de margen en puntos porcentuales entre líneas con y sin descuento.", "format": "0.0%", "dax": "[Margen con descuento] - [Margen sin descuento]", "value": "-32.37 pp", "valueClass": "negative"},
+{"name": "Coeficiente descuento", "folder": "06 Descuentos", "folderLabel": "06 Descuentos", "description": "Coeficiente observacional del modelo principal. No es un efecto causal.", "format": "US$ #,##0.00", "dax": "CALCULATE ( MAX ( ModeloDescuentos[coeficiente] ), ModeloDescuentos[modelo] = \"principal_sin_ventas\", ModeloDescuentos[termino] = \"discount\" )", "value": "-249.67", "valueClass": "negative"},
+{"name": "IC 95% inferior", "folder": "06 Descuentos", "folderLabel": "06 Descuentos", "description": "Límite inferior del intervalo de confianza al 95%.", "format": "US$ #,##0.00", "dax": "CALCULATE ( MAX ( ModeloDescuentos[ic_95_inferior] ), ModeloDescuentos[modelo] = \"principal_sin_ventas\", ModeloDescuentos[termino] = \"discount\" )", "value": "-284.52", "valueClass": "negative"},
+{"name": "IC 95% superior", "folder": "06 Descuentos", "folderLabel": "06 Descuentos", "description": "Límite superior del intervalo de confianza al 95%.", "format": "US$ #,##0.00", "dax": "CALCULATE ( MAX ( ModeloDescuentos[ic_95_superior] ), ModeloDescuentos[modelo] = \"principal_sin_ventas\", ModeloDescuentos[termino] = \"discount\" )", "value": "-214.82", "valueClass": "negative"},
+{"name": "p valor", "folder": "06 Descuentos", "folderLabel": "06 Descuentos", "description": "p-valor del coeficiente de descuento.", "format": "0.00E+00", "dax": "CALCULATE ( MAX ( ModeloDescuentos[p_valor] ), ModeloDescuentos[modelo] = \"principal_sin_ventas\", ModeloDescuentos[termino] = \"discount\" )", "value": "< 0.001", "valueClass": "positive"},
+{"name": "Lectura descuento", "folder": "06 Descuentos", "folderLabel": "06 Descuentos", "description": "Lectura ejecutiva por punto porcentual. El coeficiente original es por unidad de descuento (100 pp).", "format": "General", "dax": "\"-$\" & FORMAT ( -[Coeficiente descuento] / 100, \"#,0.00\" ) & \" por punto porcentual de descuento (IC 95%: -$\" & FORMAT ( -[IC 95% superior] / 100, \"#,0.00\" ) & \" a -$\" & FORMAT ( -[IC 95% inferior] / 100, \"#,0.00\" ) & \")\"", "value": "—", "valueClass": ""},
+{"name": "p valor texto", "folder": "06 Descuentos", "folderLabel": "06 Descuentos", "description": "p-valor legible sin mostrar underflow como cero.", "format": "General", "dax": "VAR P = [p valor]\n\t\t\tRETURN\n\t\t\t    IF ( ISBLANK ( P ), \"s/d\", IF ( P < 0.001, \"p < 0.001\", \"p = \" & FORMAT ( P, \"0.000\" ) ) )", "value": "p < 0.001", "valueClass": "positive"},
+{"name": "Diferencia ventas", "folder": "07 Evidencia", "folderLabel": "07 Evidencia", "description": "Diferencia entre Power BI y la última ejecución de Python.", "format": "US$ #,##0.00", "dax": "[Ventas] - MAX ( ControlPipeline[ventas] )", "value": "0.00", "valueClass": "positive"},
+{"name": "Diferencia beneficio", "folder": "07 Evidencia", "folderLabel": "07 Evidencia", "description": "Diferencia de beneficio contra Python.", "format": "US$ #,##0.00", "dax": "[Beneficio] - MAX ( ControlPipeline[beneficio] )", "value": "0.00", "valueClass": "positive"},
+{"name": "Diferencia pedidos", "folder": "07 Evidencia", "folderLabel": "07 Evidencia", "description": "Diferencia de pedidos contra Python.", "format": "#,##0", "dax": "[Pedidos] - MAX ( ControlPipeline[pedidos] )", "value": "0", "valueClass": "positive"},
+{"name": "Diferencia clientes", "folder": "07 Evidencia", "folderLabel": "07 Evidencia", "description": "Diferencia de clientes contra Python.", "format": "#,##0", "dax": "[Clientes] - MAX ( ControlPipeline[clientes] )", "value": "0", "valueClass": "positive"},
+{"name": "Diferencia lineas", "folder": "07 Evidencia", "folderLabel": "07 Evidencia", "description": "Diferencia de líneas contra Python.", "format": "#,##0", "dax": "[Líneas] - MAX ( ControlPipeline[lineas] )", "value": "0", "valueClass": "positive"},
+{"name": "Estado control", "folder": "07 Evidencia", "folderLabel": "07 Evidencia", "description": "Semáforo de reconciliación contra metrics.json.", "format": "General", "dax": "IF (\n\t\t\t    ABS ( [Diferencia ventas] ) < 0.01\n\t\t\t        && ABS ( [Diferencia beneficio] ) < 0.01\n\t\t\t        && [Diferencia pedidos] = 0\n\t\t\t        && [Diferencia clientes] = 0\n\t\t\t        && [Diferencia lineas] = 0,\n\t\t\t    \"OK\",\n\t\t\t    \"Revisar\"\n\t\t\t)", "value": "OK", "valueClass": "positive"},
+{"name": "Color margen", "folder": "08 UX", "folderLabel": "08 UX", "description": "Color semántico para formato condicional de margen.", "format": "General", "dax": "SWITCH (\n\t\t\t    TRUE (),\n\t\t\t    ISBLANK ( [Margen %] ), \"#E6E1DA\",\n\t\t\t    [Margen %] < 0, \"#D1495B\",\n\t\t\t    [Margen %] < 0.10, \"#E0A458\",\n\t\t\t    \"#2A9D8F\"\n\t\t\t)", "value": "—", "valueClass": ""},
+{"name": "KPI YoY", "folder": "08 UX", "folderLabel": "08 UX", "description": "Texto de variación anual con flecha y signo.", "format": "General", "dax": "VAR V = [Var Ventas YoY %]\n\t\t\tRETURN\n\t\t\t    IF (\n\t\t\t        ISBLANK ( V ),\n\t\t\t        \"Sin comparativo\",\n\t\t\t        IF ( V >= 0, \"▲ \", \"▼ \" ) & FORMAT ( ABS ( V ), \"0.0%\" ) & \" vs año anterior\"\n\t\t\t    )", "value": "—", "valueClass": ""},
+{"name": "Período", "folder": "08 UX", "folderLabel": "08 UX", "description": "Rango de fechas del hecho.", "format": "General", "dax": "FORMAT ( MIN ( FactVentas[Fecha de pedido] ), \"dd/MM/yyyy\" ) & \" – \" & FORMAT ( MAX ( FactVentas[Fecha de pedido] ), \"dd/MM/yyyy\" )", "value": "03/01/2014 – 30/12/2017", "valueClass": "positive"},
+{"name": "Lectura alto valor", "folder": "08 UX", "folderLabel": "08 UX", "description": "Narrativa dinámica de concentración de valor.", "format": "General", "dax": "\"El \" & FORMAT ( [% Clientes alto valor], \"0.0%\" ) & \" de los clientes concentra el \" & FORMAT ( [% Ventas alto valor], \"0.0%\" ) & \" de las ventas.\"", "value": "—", "valueClass": ""},
+{"name": "Coeficiente por pp", "folder": "06 Descuentos", "folderLabel": "06 Descuentos", "description": "Coeficiente expresado por punto porcentual de descuento. Dividido entre 100.", "format": "US$ #,##0.00", "dax": "[Coeficiente descuento] / 100", "value": "-2.50", "valueClass": "negative"},
+{"name": "Var Margen pp texto", "folder": "08 UX", "folderLabel": "08 UX", "description": "Variación de margen en puntos porcentuales, lista para tarjeta.", "format": "General", "dax": "VAR V = [Var Margen pp] * 100\n\t\t\tRETURN\n\t\t\t    IF ( ISBLANK ( V ), \"Sin comparativo\", FORMAT ( V, \"+0.0;-0.0\" ) & \" pp vs año anterior\" )", "value": "-0.7 pp vs año anterior", "valueClass": "negative"},
+{"name": "Productos con beneficio negativo", "folder": "03 Contribución", "folderLabel": "03 Contribución", "description": "Productos con pérdida material (más de US$ 0.01). Excluye dos productos con ruido de coma flotante (~ -1e-15).", "format": "#,##0", "dax": "COUNTROWS ( FILTER ( VALUES ( DimProducto[product_id] ), [Beneficio] < -0.01 ) )", "value": "299", "valueClass": "negative"},
+{"name": "Ventas productos con beneficio negativo", "folder": "03 Contribución", "folderLabel": "03 Contribución", "description": "Ventas de productos con pérdida material (más de US$ 0.01).", "format": "US$ #,##0", "dax": "CALCULATE ( [Ventas], FILTER ( VALUES ( DimProducto[product_id] ), [Beneficio] < -0.01 ) )", "value": "543,386.62", "valueClass": "negative"},
+{"name": "Beneficio productos con beneficio negativo", "folder": "03 Contribución", "folderLabel": "03 Contribución", "description": "Beneficio de productos con pérdida material (más de US$ 0.01).", "format": "US$ #,##0", "dax": "CALCULATE ( [Beneficio], FILTER ( VALUES ( DimProducto[product_id] ), [Beneficio] < -0.01 ) )", "value": "-76,721.13", "valueClass": "negative"},
+{"name": "Clientes alto valor con beneficio negativo", "folder": "04 Clientes", "folderLabel": "04 Clientes", "description": "Clientes de alto valor cuyo beneficio acumulado es negativo.", "format": "#,##0", "dax": "CALCULATE ( [Clientes con beneficio negativo], KEEPFILTERS ( DimCliente[high_monetary] = TRUE () ) )", "value": "26", "valueClass": "negative"}
+];
+
+/* ==================== FOLDER CONFIG ==================== */
+const FOLDER_CONFIG = {
+  "01 Base": { label: "01 Base", color: "#1F7A8C", bg: "rgba(31,122,140,0.12)", icon: "📊" },
+  "02 Tiempo": { label: "02 Tiempo", color: "#2A9D8F", bg: "rgba(42,157,143,0.12)", icon: "📅" },
+  "03 Contribución": { label: "03 Contribución", color: "#E0A458", bg: "rgba(224,164,88,0.12)", icon: "📈" },
+  "04 Clientes": { label: "04 Clientes", color: "#D1495B", bg: "rgba(209,73,91,0.12)", icon: "👥" },
+  "05 Segmentación": { label: "05 Segmentación", color: "#7C3AED", bg: "rgba(124,58,237,0.12)", icon: "🎯" },
+  "06 Descuentos": { label: "06 Descuentos", color: "#F97316", bg: "rgba(249,115,22,0.12)", icon: "💸" },
+  "07 Evidencia": { label: "07 Evidencia", color: "#6366F1", bg: "rgba(99,102,241,0.12)", icon: "🔬" },
+  "08 UX": { label: "08 UX", color: "#EC4899", bg: "rgba(236,72,153,0.12)", icon: "⚙️" },
+};
+
+/* ==================== STATE ==================== */
+let activeFolder = null;
+let activeFormat = null;
+let searchQuery = "";
+let viewMode = "grid"; // grid | list
+
+/* ==================== DOM ELEMENTS ==================== */
+const measuresGrid = document.getElementById("measuresGrid");
+const folderNav = document.getElementById("folderNav");
+const formatFilters = document.getElementById("formatFilters");
+const searchInput = document.getElementById("searchInput");
+const viewToggle = document.getElementById("viewToggle");
+const exportBtn = document.getElementById("exportBtn");
+const buildDateEl = document.getElementById("buildDate");
+
+/* ==================== INIT ==================== */
+function init() {
+  buildDateEl.textContent = new Date().toLocaleDateString("es-ES", { year: "numeric", month: "long", day: "numeric" });
+  renderFolderNav();
+  renderFormatFilters();
+  renderMeasures();
+  bindEvents();
+}
+
+/* ==================== RENDER ==================== */
+function renderFolderNav() {
+  const folders = [...new Set(MEASURES.map(m => m.folder))].sort();
+  folderNav.innerHTML = folders.map((folder, i) => {
+    const cfg = FOLDER_CONFIG[folder];
+    const count = MEASURES.filter(m => m.folder === folder).length;
+    return `<button class="folder-tab${i === 0 ? " active" : ""}" data-folder="${folder}" role="tab" aria-selected="${i === 0}" data-count="${count}">
+      ${cfg.icon} ${cfg.label}
+    </button>`;
+  }).join("");
+  // Activate first by default
+  activeFolder = folders[0];
+}
+
+function renderFormatFilters() {
+  const formats = [...new Set(MEASURES.map(m => m.format))].sort();
+  formatFilters.innerHTML = formats.map(fmt => {
+    const count = MEASURES.filter(m => m.format === fmt).length;
+    return `<button class="filter-chip" data-format="${escapeHtml(fmt)}" role="button" aria-pressed="false"><span>${escapeHtml(fmt)}</span><span class="count">${count}</span></button>`;
+  }).join("");
+}
+
+function renderMeasures() {
+  const filtered = MEASURES.filter(m => {
+    const folderMatch = !activeFolder || m.folder === activeFolder;
+    const formatMatch = !activeFormat || m.format === activeFormat;
+    const searchMatch = !searchQuery ||
+      m.name.toLowerCase().includes(searchQuery) ||
+      m.description.toLowerCase().includes(searchQuery) ||
+      m.dax.toLowerCase().includes(searchQuery) ||
+      m.folderLabel.toLowerCase().includes(searchQuery);
+    return folderMatch && formatMatch && searchMatch;
+  });
+
+  if (filtered.length === 0) {
+    measuresGrid.innerHTML = `
+      <div class="empty-state" role="status">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>
+        <h3>Sin resultados</h3>
+        <p>No se encontraron medidas con los filtros actuales. Prueba a ampliar la búsqueda.</p>
+      </div>
+    `;
+    return;
+  }
+
+  // Group by folder for section dividers
+  const foldersInOrder = [...new Set(MEASURES.map(m => m.folder))].sort();
+  let html = "";
+  let lastFolder = null;
+  let delay = 0;
+
+  filtered.forEach((m, idx) => {
+    const cfg = FOLDER_CONFIG[m.folder];
+    if (m.folder !== lastFolder) {
+      html += `<div class="section-divider" data-folder="${m.folder.replace(/[^0-9]/g, '')}" style="animation-delay:${delay}ms"><span>${cfg.icon} ${cfg.label}</span></div>`;
+      lastFolder = m.folder;
+      delay += 40;
+    }
+    html += renderMeasureCard(m, cfg, idx);
+  });
+
+  measuresGrid.innerHTML = html;
+  // Stagger animation
+  requestAnimationFrame(() => {
+    measuresGrid.querySelectorAll(".measure-card").forEach((card, i) => {
+      card.style.opacity = "0";
+      card.style.transform = "translateY(12px)";
+      card.style.transition = `opacity 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94) ${i * 25}ms, transform 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94) ${i * 25}ms`;
+      requestAnimationFrame(() => {
+        card.style.opacity = "1";
+        card.style.transform = "translateY(0)";
+      });
+    });
+  });
+}
+
+function renderMeasureCard(m, cfg, index) {
+  const metaItems = [];
+  if (m.value && m.value !== "—") {
+    metaItems.push(`<div class="meta-item"><span class="meta-label">Valor actual</span><span class="meta-value ${m.valueClass || ""}">${escapeHtml(m.value)}</span></div>`);
+  }
+  metaItems.push(`<div class="meta-item"><span class="meta-label">Formato</span><span class="meta-value">${escapeHtml(m.format)}</span></div>`);
+  metaItems.push(`<div class="meta-item"><span class="meta-label">Carpeta</span><span class="meta-value">${cfg.label}</span></div>`);
+
+  const highlightedDax = highlightDax(m.dax);
+
+  return `
+    <article class="measure-card" role="listitem" data-name="${escapeHtml(m.name)}" data-folder="${escapeHtml(m.folder)}" data-format="${escapeHtml(m.format)}" style="--folder-color:${cfg.color}; --folder-bg:${cfg.bg};">
+      <div class="measure-header">
+        <h2 class="measure-name">${escapeHtml(m.name)}</h2>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <span class="measure-folder">${cfg.icon} ${cfg.label}</span>
+          <span class="measure-format">${escapeHtml(m.format)}</span>
+        </div>
+      </div>
+      <p class="measure-desc">${escapeHtml(m.description)}</p>
+      <div class="measure-dax">
+        <div class="dax-header">
+          <span class="dax-label">Fórmula DAX</span>
+          <button class="copy-btn" data-dax="${escapeHtml(m.dax).replace(/"/g, "&quot;")}" aria-label="Copiar DAX al portapapeles">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copiar
+          </button>
+        </div>
+        <code class="dax-code">${highlightedDax}</code>
+      </div>
+      <div class="measure-meta">${metaItems.join("")}</div>
+    </article>
+  `;
+}
+
+function highlightDax(code) {
+  return escapeHtml(code)
+    .replace(/\b(SUM|CALCULATE|DIVIDE|DISTINCTCOUNT|COUNTROWS|AVERAGEX|SUMX|RANKX|ALLSELECTED|ALL|ALLEXCEPT|VALUES|FILTER|INTERSECT|SAMEPERIODLASTYEAR|TOTALYTD|TOTALMTD|TOTALQTD|DATESINPERIOD|MIN|MAX|VAR|RETURN|IF|SWITCH|SELECTEDVALUE|BLANK|TRUE|FALSE)\b/g, '<span class="kw">$1</span>')
+    .replace(/\b([A-Z][a-zA-Z]*\.[a-zA-Z_][a-zA-Z0-9_]*)/g, '<span class="col">$1</span>')
+    .replace(/\b([A-Z][a-zA-Z]*\s*\()/g, '<span class="fn">$1</span>')
+    .replace(/\[([^\]]+)\]/g, '<span class="measure">[$1]</span>')
+    .replace(/\b(-?\d+\.?\d*)\b/g, '<span class="num">$1</span>')
+    .replace(/([\+\-\*\/\=\>\<\(\)])/g, '<span class="op">$1</span>')
+    .replace(/(\(|\))/g, '<span class="paren">$1</span>')
+    .replace(/(--.*$)/gm, '<span class="comment">$1</span>');
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+}
+
+/* ==================== EVENTS ==================== */
+function bindEvents() {
+  // Folder tabs
+  folderNav.addEventListener("click", e => {
+    const tab = e.target.closest(".folder-tab");
+    if (!tab) return;
+    folderNav.querySelectorAll(".folder-tab").forEach(t => {
+      t.classList.remove("active");
+      t.setAttribute("aria-selected", "false");
+    });
+    tab.classList.add("active");
+    tab.setAttribute("aria-selected", "true");
+    activeFolder = tab.dataset.folder;
+    renderMeasures();
+  });
+
+  // Format filters
+  formatFilters.addEventListener("click", e => {
+    const chip = e.target.closest(".filter-chip");
+    if (!chip) return;
+    const format = chip.dataset.format;
+    const isActive = chip.classList.toggle("active");
+    chip.setAttribute("aria-pressed", isActive);
+    activeFormat = isActive ? format : null;
+    renderMeasures();
+  });
+
+  // Search
+  let searchDebounce;
+  searchInput.addEventListener("input", e => {
+    clearTimeout(searchDebounce);
+    searchDebounce = setTimeout(() => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      renderMeasures();
+    }, 150);
+  });
+
+  // View toggle
+  viewToggle.addEventListener("click", () => {
+    viewMode = viewMode === "grid" ? "list" : "grid";
+    measuresGrid.classList.toggle("list-view", viewMode === "list");
+    viewToggle.querySelector("span").textContent = viewMode === "grid" ? "Cuadrícula" : "Lista";
+    viewToggle.querySelector("svg").innerHTML = viewMode === "grid"
+      ? '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'
+      : '<rect x="3" y="3" width="18" height="7" rx="1"/><rect x="3" y="12" width="18" height="7" rx="1"/><rect x="3" y="21" width="18" height="7" rx="1"/>';
+  });
+
+  // Copy DAX
+  measuresGrid.addEventListener("click", e => {
+    const btn = e.target.closest(".copy-btn");
+    if (!btn) return;
+    const dax = btn.dataset.dax.replace(/&quot;/g, '"');
+    navigator.clipboard.writeText(dax).then(() => {
+      btn.classList.add("copied");
+      btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Copiado`;
+      setTimeout(() => {
+        btn.classList.remove("copied");
+        btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copiar`;
+      }, 2000);
+    });
+  });
+
+  // Export CSV
+  exportBtn.addEventListener("click", () => {
+    const headers = ["Medida", "Carpeta", "Descripción", "Formato", "DAX", "Valor Benchmark"];
+    const rows = MEASURES.map(m => [
+      `"${m.name.replace(/"/g, '""')}"`,
+      `"${m.folderLabel}"`,
+      `"${m.description.replace(/"/g, '""')}"`,
+      `"${m.format}"`,
+      `"${m.dax.replace(/"/g, '""')}"`,
+      `"${m.value}"`
+    ].join(","));
+    const csv = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `medidas-dax-superstore-${new Date().toISOString().slice(0,10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  // Keyboard shortcuts
+  document.addEventListener("keydown", e => {
+    if (e.target.tagName === "INPUT") return;
+    if (e.key === "/") { e.preventDefault(); searchInput.focus(); }
+    if (e.key === "Escape") { searchInput.value = ""; searchQuery = ""; renderMeasures(); searchInput.blur(); }
+  });
+}
+
+/* ==================== START ==================== */
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
