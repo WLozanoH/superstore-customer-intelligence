@@ -11,48 +11,58 @@ table FactVentas
 
 	column order_id
 		dataType: string
-		isHidden
 		lineageTag: e9cb7655-2cd2-4eab-aa03-6ea3bd2e1d7a
 		summarizeBy: none
 		sourceColumn: order_id
 
+		changedProperty = IsHidden
+
 	/// Fecha del pedido. Se relaciona con DimFecha[Date].
 	column 'Fecha de pedido'
 		dataType: dateTime
-		isHidden
 		formatString: dd/MM/yyyy
 		lineageTag: 473d8081-3d74-4089-af7a-a277f39def0d
 		summarizeBy: none
 		sourceColumn: order_date
 
+		changedProperty = IsHidden
+
+		annotation UnderlyingDateTimeDataType = Date
+
 	column ship_date
 		dataType: dateTime
-		isHidden
 		formatString: dd/MM/yyyy
 		lineageTag: bafd7eb9-1050-4ed6-8a68-4aeef3bb45ad
 		summarizeBy: none
 		sourceColumn: ship_date
 
+		changedProperty = IsHidden
+
+		annotation UnderlyingDateTimeDataType = Date
+
 	column ship_mode
 		dataType: string
-		isHidden
 		lineageTag: ed8b607b-3c89-4fca-aef6-41d25cc35970
 		summarizeBy: none
 		sourceColumn: ship_mode
 
+		changedProperty = IsHidden
+
 	column customer_id
 		dataType: string
-		isHidden
 		lineageTag: 3dea0f32-9290-43b2-8d0c-b6efa2790647
 		summarizeBy: none
 		sourceColumn: customer_id
 
+		changedProperty = IsHidden
+
 	column customer_name
 		dataType: string
-		isHidden
 		lineageTag: 3ba0862e-013a-4f06-8c7d-0177c7265532
 		summarizeBy: none
 		sourceColumn: customer_name
+
+		changedProperty = IsHidden
 
 	column segment
 		dataType: string
@@ -61,33 +71,44 @@ table FactVentas
 		summarizeBy: none
 		sourceColumn: segment
 
+		changedProperty = IsHidden
+
 	column country
 		dataType: string
 		isHidden
 		lineageTag: 8a50c61b-0f4a-4a65-9d3c-bc8fee808ca9
+		dataCategory: Country
 		summarizeBy: none
 		sourceColumn: country
 
+		changedProperty = IsHidden
+
 	column city
 		dataType: string
-		isHidden
 		lineageTag: 324f85df-1a09-46c8-aa91-9262f1470082
+		dataCategory: City
 		summarizeBy: none
 		sourceColumn: city
 
+		changedProperty = IsHidden
+
 	column state
 		dataType: string
-		isHidden
 		lineageTag: af76ae9e-2d4a-4fdf-9cc7-9b49ceb2ced8
+		dataCategory: StateOrProvince
 		summarizeBy: none
 		sourceColumn: state
 
+		changedProperty = IsHidden
+
 	column postal_code
 		dataType: string
-		isHidden
 		lineageTag: 93a96116-4020-4826-921f-1a69daf62c76
+		dataCategory: PostalCode
 		summarizeBy: none
 		sourceColumn: postal_code
+
+		changedProperty = IsHidden
 
 	/// Región del pedido. No es la región principal del cliente.
 	column 'Región del pedido'
@@ -98,59 +119,67 @@ table FactVentas
 
 	column product_id
 		dataType: string
-		isHidden
 		lineageTag: 2354d594-44f2-4e30-aef9-ba9c158857a1
 		summarizeBy: none
 		sourceColumn: product_id
 
+		changedProperty = IsHidden
+
 	column category
 		dataType: string
-		isHidden
 		lineageTag: b0a0f4b1-4143-438c-9bd5-392e6d3c7c35
 		summarizeBy: none
 		sourceColumn: category
 
+		changedProperty = IsHidden
+
 	column sub_category
 		dataType: string
-		isHidden
 		lineageTag: be66b231-2296-4eec-9c34-1d8d73d78075
 		summarizeBy: none
 		sourceColumn: sub_category
 
+		changedProperty = IsHidden
+
 	column product_name
 		dataType: string
-		isHidden
 		lineageTag: 65247aa9-0b19-42c9-9492-2a3c175ef52d
 		summarizeBy: none
 		sourceColumn: product_name
 
+		changedProperty = IsHidden
+
 	column sales
 		dataType: double
-		isHidden
 		lineageTag: 3078223a-35ca-421c-9933-243151379f09
 		summarizeBy: none
 		sourceColumn: sales
 
+		changedProperty = IsHidden
+
 	column quantity
 		dataType: int64
-		isHidden
 		lineageTag: 6871da26-d395-4d84-bd82-5792389cbc0a
 		summarizeBy: none
 		sourceColumn: quantity
 
+		changedProperty = IsHidden
+
 	column discount
 		dataType: double
-		isHidden
 		lineageTag: 24e6079c-87b7-49b8-8569-cea9cadf58f1
 		summarizeBy: none
 		sourceColumn: discount
 
+		changedProperty = IsHidden
+
 	column profit
 		dataType: double
-		isHidden
 		lineageTag: e54b5097-c8c6-4e95-a050-5632f0d7ab47
 		summarizeBy: none
 		sourceColumn: profit
+
+		changedProperty = IsHidden
 
 	partition FactVentas = m
 		mode: import

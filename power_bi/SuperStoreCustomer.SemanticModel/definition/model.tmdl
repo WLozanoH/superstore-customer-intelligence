@@ -4,7 +4,7 @@ model Model
 	discourageImplicitMeasures
 	sourceQueryCulture: es-PE
 	valueFilterBehavior: independent
-	defaultMeasure: _Medidas.Ventas
+	defaultMeasure: _Medidas.'Total Ventas'
 	dataAccessOptions
 		legacyRedirects
 		returnErrorValuesAsNull
@@ -12,6 +12,8 @@ model Model
 annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
+
+annotation PBI_QueryOrder = ["FactVentas","DimProducto","DimCliente","DimFecha","ModeloDescuentos","EvaluacionKMeans","ControlPipeline","ParametrosModelo","RutaDatos"]
 
 ref table _Medidas
 ref table FactVentas
@@ -22,6 +24,7 @@ ref table ModeloDescuentos
 ref table EvaluacionKMeans
 ref table ControlPipeline
 ref table ParametrosModelo
+ref table 'Select KPI'
 
 ref cultureInfo es-PE
 

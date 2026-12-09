@@ -1,0 +1,49 @@
+table 'Select KPI'
+	lineageTag: d15d3bde-1fd1-4fb1-9453-6cd124d17088
+
+	column 'Select KPI'
+		lineageTag: adf56d64-8344-4c6b-be9f-4b144455bb4a
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Select KPI Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'Select KPI Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Select KPI Campos'
+		isHidden
+		lineageTag: bbf6a082-90b8-45d2-84b1-e1212614193a
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Select KPI Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Select KPI Orden'
+		isHidden
+		formatString: 0
+		lineageTag: c3591112-51c3-40ad-ad07-64c3b126abc6
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Select KPI' = calculated
+		mode: import
+		source =
+				{
+				    ("Total Ventas", NAMEOF('_Medidas'[Total Ventas]), 0),
+				    ("Beneficio", NAMEOF('_Medidas'[Beneficio]), 1),
+				    ("Cantidad", NAMEOF('_Medidas'[Cantidad]), 2)
+				}
+
+	annotation PBI_Id = 7507290252d449a1b03d7aa6b72544fd
+

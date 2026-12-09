@@ -10,6 +10,8 @@ table ParametrosModelo
 		summarizeBy: none
 		sourceColumn: referencia_rfm
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	/// Umbral P75 de Monetary usado para la etiqueta de alto valor.
 	column alto_valor_p75
 		dataType: double

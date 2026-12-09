@@ -11,7 +11,7 @@
       "type": "SharedResources"
     },
     "customTheme": {
-      "name": "SuperstorePremium.json",
+      "name": "Custom8202602902693206.json",
       "reportVersionAtImport": {
         "visual": "2.15.0",
         "report": "3.4.0",
@@ -33,8 +33,25 @@
           }
         }
       }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
     ]
   },
+  "publicCustomVisuals": [
+    "htmlContent443BE3AD55E043BF878BED274D3A6865",
+    "SimpleWaterfall"
+  ],
   "resourcePackages": [
     {
       "name": "SharedResources",
@@ -52,8 +69,8 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "SuperstorePremium.json",
-          "path": "SuperstorePremium.json",
+          "name": "Custom8202602902693206.json",
+          "path": "Custom8202602902693206.json",
           "type": "CustomTheme"
         }
       ]
@@ -66,5 +83,6 @@
     "allowChangeFilterTypes": true,
     "useEnhancedTooltips": true,
     "useDefaultAggregateDisplayName": true
-  }
+  },
+  "linguisticSchemaSyncVersion": 2
 }

@@ -2,164 +2,30 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "b9122ae2f02965b50a5a",
   "position": {
-    "x": 952,
-    "y": 694,
-    "z": 1000,
-    "height": 308,
-    "width": 920,
-    "tabOrder": 1000
+    "x": 48,
+    "y": 586,
+    "z": 18000,
+    "height": 36,
+    "width": 200,
+    "tabOrder": 22000
   },
   "visual": {
-    "visualType": "textbox",
+    "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6865",
     "objects": {
-      "general": [
+      "compatibility": [
         {
           "properties": {
-            "paragraphs": [
-              {
-                "textRuns": [
-                  {
-                    "value": "MODELO DE DESCUENTOS · EVIDENCIA",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
-                      "color": "#7FB3C0",
-                      "fontWeight": "bold"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "−US$ 2,50 por punto porcentual",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "26pt",
-                      "color": "#FFFFFF",
-                      "fontWeight": "bold"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Coeficiente −US$ 249,67 por unidad de descuento. IC 95%: −US$ 2,15 a −US$ 2,85 por pp. p < 0,001 · R² = 0,057.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "11.5pt",
-                      "color": "#C9D6E3"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Asociación observacional, no causal",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "14pt",
-                      "color": "#E0A458",
-                      "fontWeight": "bold"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "El descuento se concentra en Furniture y Technology. La evidencia sirve para priorizar revisión de política, no para afirmar un efecto causal.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "11.5pt",
-                      "color": "#C9D6E3"
-                    }
-                  }
-                ]
-              }
-            ]
-          }
-        }
-      ]
-    },
-    "visualContainerObjects": {
-      "background": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "expr": {
-                      "Literal": {
-                        "Value": "'#0B1F33'"
-                      }
-                    }
-                  }
-                }
-              }
-            },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "border": [
-        {
-          "properties": {
-            "show": {
+            "legacyRendering": {
               "expr": {
                 "Literal": {
                   "Value": "false"
                 }
               }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "expr": {
-                      "Literal": {
-                        "Value": "'#E6E1DA'"
-                      }
-                    }
-                  }
-                }
-              }
-            },
-            "radius": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
-                }
-              }
-            },
-            "width": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
             }
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   },
   "howCreated": "InsertVisualButton"
 }
