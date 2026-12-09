@@ -81,6 +81,8 @@ table DimCliente
 		summarizeBy: none
 		sourceColumn: first_order_date
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	/// Fecha del último pedido del cliente.
 	column 'Última compra'
 		dataType: dateTime
@@ -88,6 +90,8 @@ table DimCliente
 		lineageTag: 00af2c55-262c-4b82-b60a-1e9948d405c0
 		summarizeBy: none
 		sourceColumn: last_order_date
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	/// Días desde la última compra hasta la fecha de referencia RFM (2017-12-31).
 	column Recencia
@@ -139,6 +143,8 @@ table DimCliente
 		lineageTag: 614d0951-afde-4aa2-8a7c-988a9993f918
 		summarizeBy: none
 		sourceColumn: reference_date
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column cluster
 		dataType: int64

@@ -2,19 +2,19 @@ table _Medidas
 	lineageTag: f064106f-2c95-48df-8663-282a10bb287c
 
 	/// Suma de ventas netas a grano de línea.
-	measure Ventas = SUM ( FactVentas[sales] )
-		formatString: US$ #,##0
+	measure 'Total Ventas' = SUM ( FactVentas[sales] )
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
 		displayFolder: 01 Base
 		lineageTag: c54f5182-d9d3-433e-a8c8-23f0e2f85781
 
 	/// Suma de beneficio. Puede ser negativo.
 	measure Beneficio = SUM ( FactVentas[profit] )
-		formatString: US$ #,##0
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
 		displayFolder: 01 Base
 		lineageTag: d5582a48-2bf0-4e56-b76e-4447e93fe2da
 
 	/// Beneficio agregado dividido entre ventas agregadas. Nunca promedio de márgenes por fila.
-	measure 'Margen %' = DIVIDE ( [Beneficio], [Ventas] )
+	measure 'Margen %' = DIVIDE ( [Beneficio], [Total Ventas] )
 		formatString: 0.0%
 		displayFolder: 01 Base
 		lineageTag: 4b6b8726-e378-4d03-82f0-168664f55736
@@ -44,13 +44,13 @@ table _Medidas
 		lineageTag: 972e694c-bd8a-4666-8173-41d342586fb7
 
 	/// Ventas divididas entre pedidos distintos.
-	measure 'Ticket medio' = DIVIDE ( [Ventas], [Pedidos] )
+	measure 'Ticket medio' = DIVIDE ( [Total Ventas], [Pedidos] )
 		formatString: US$ #,##0.00
 		displayFolder: 01 Base
 		lineageTag: 7573a3e7-7a51-4b92-a302-9cc9f88c3055
 
 	/// Ventas divididas entre clientes distintos.
-	measure 'Ventas por cliente' = DIVIDE ( [Ventas], [Clientes] )
+	measure 'Ventas por cliente' = DIVIDE ( [Total Ventas], [Clientes] )
 		formatString: US$ #,##0
 		displayFolder: 01 Base
 		lineageTag: f2bf9418-c399-4db4-9b19-7f11e3689d55
@@ -62,13 +62,13 @@ table _Medidas
 		lineageTag: 66a90a70-cdc7-42db-b0ad-aa2880358b6b
 
 	/// Ventas divididas entre unidades.
-	measure 'Precio medio unitario' = DIVIDE ( [Ventas], [Unidades] )
+	measure 'Precio medio unitario' = DIVIDE ( [Total Ventas], [Unidades] )
 		formatString: US$ #,##0.00
 		displayFolder: 01 Base
 		lineageTag: 974e4d0b-4197-4617-b22b-3d0cc808da3c
 
 	/// Descuento medio ponderado por ventas. No es el promedio simple por línea.
-	measure 'Descuento medio ponderado' = DIVIDE ( SUMX ( FactVentas, FactVentas[sales] * FactVentas[discount] ), [Ventas] )
+	measure 'Descuento medio ponderado' = DIVIDE ( SUMX ( FactVentas, FactVentas[sales] * FactVentas[discount] ), [Total Ventas] )
 		formatString: 0.0%
 		displayFolder: 01 Base
 		lineageTag: 872138e0-9154-414b-a4ff-0c789ad5e37d
@@ -80,7 +80,7 @@ table _Medidas
 		lineageTag: e8bcb0ce-010c-477a-a7e2-f25e80a6f996
 
 	/// Ventas del mismo período del año anterior.
-	measure 'Ventas PY' = CALCULATE ( [Ventas], SAMEPERIODLASTYEAR ( DimFecha[Date] ) )
+	measure 'Ventas PY' = CALCULATE ( [Total Ventas], SAMEPERIODLASTYEAR ( DimFecha[Date] ) )
 		formatString: US$ #,##0
 		displayFolder: 02 Tiempo
 		lineageTag: 9c5ceda9-f8bb-4d27-809b-48afd6a1e4d5
@@ -92,7 +92,7 @@ table _Medidas
 		lineageTag: 223ddad0-b94d-4eed-afa4-b59f761db5cf
 
 	/// Variación absoluta de ventas contra el año anterior.
-	measure 'Var Ventas YoY' = [Ventas] - [Ventas PY]
+	measure 'Var Ventas YoY' = [Total Ventas] - [Ventas PY]
 		formatString: US$ #,##0
 		displayFolder: 02 Tiempo
 		lineageTag: 3b353e69-c384-4e2b-bcc5-621eb09af44e
@@ -102,6 +102,8 @@ table _Medidas
 		formatString: 0.0%
 		displayFolder: 02 Tiempo
 		lineageTag: e834b215-df03-4fe3-b5d1-5e111bb3b82e
+
+		annotation PBI_FormatHint = {"isCustom":true}
 
 	/// Margen agregado del año anterior.
 	measure 'Margen % PY' = DIVIDE ( [Beneficio PY], [Ventas PY] )
@@ -116,7 +118,7 @@ table _Medidas
 		lineageTag: fab29f76-1309-4eb8-bde0-21b132a09813
 
 	/// Ventas acumuladas del año a la fecha.
-	measure 'Ventas YTD' = TOTALYTD ( [Ventas], DimFecha[Date] )
+	measure 'Ventas YTD' = TOTALYTD ( [Total Ventas], DimFecha[Date] )
 		formatString: US$ #,##0
 		displayFolder: 02 Tiempo
 		lineageTag: d9861931-d0c0-4518-9275-a61539c5aa8a
@@ -128,13 +130,13 @@ table _Medidas
 		lineageTag: b1b1c119-6ee0-4359-8cbc-b42903aebea9
 
 	/// Ventas móviles de 3 meses.
-	measure 'Ventas 3M' = CALCULATE ( [Ventas], DATESINPERIOD ( DimFecha[Date], MAX ( DimFecha[Date] ), -3, MONTH ) )
+	measure 'Ventas 3M' = CALCULATE ( [Total Ventas], DATESINPERIOD ( DimFecha[Date], MAX ( DimFecha[Date] ), -3, MONTH ) )
 		formatString: US$ #,##0
 		displayFolder: 02 Tiempo
 		lineageTag: 54f1eb36-6e13-47de-99bd-2e9c6af2a0ca
 
 	/// Ventas móviles de 12 meses.
-	measure 'Ventas 12M' = CALCULATE ( [Ventas], DATESINPERIOD ( DimFecha[Date], MAX ( DimFecha[Date] ), -12, MONTH ) )
+	measure 'Ventas 12M' = CALCULATE ( [Total Ventas], DATESINPERIOD ( DimFecha[Date], MAX ( DimFecha[Date] ), -12, MONTH ) )
 		formatString: US$ #,##0
 		displayFolder: 02 Tiempo
 		lineageTag: a5ca3f06-95a2-4734-9fe4-b354306efa93
@@ -146,7 +148,7 @@ table _Medidas
 		lineageTag: b74aaf6c-c0a6-48b8-8172-36dd9f504f7c
 
 	/// Participación de la selección actual sobre el total visible, respetando slicers.
-	measure '% Ventas del total' = DIVIDE ( [Ventas], CALCULATE ( [Ventas], ALLSELECTED () ) )
+	measure '% Ventas del total' = DIVIDE ( [Total Ventas], CALCULATE ( [Total Ventas], ALLSELECTED () ) )
 		formatString: 0.0%
 		displayFolder: 03 Contribución
 		lineageTag: e5f95f54-ddac-4a88-9031-b21db094a7ae
@@ -159,21 +161,21 @@ table _Medidas
 
 	/// Ventas acumuladas descendentes para el Pareto de productos.
 	measure 'Ventas acumuladas' =
-			VAR Actual = [Ventas]
+			VAR Actual = [Total Ventas]
 			RETURN
-			    SUMX ( FILTER ( ALLSELECTED ( DimProducto[product_id] ), [Ventas] >= Actual ), [Ventas] )
+			    SUMX ( FILTER ( ALLSELECTED ( DimProducto[product_id] ), [Total Ventas] >= Actual ), [Total Ventas] )
 		formatString: US$ #,##0
 		displayFolder: 03 Contribución
 		lineageTag: 7b28a77d-5160-4b9b-b0a1-c4b8dd6575f9
 
 	/// Porcentaje acumulado de ventas para el Pareto de productos.
-	measure '% Acumulado' = DIVIDE ( [Ventas acumuladas], CALCULATE ( [Ventas], ALLSELECTED ( DimProducto[product_id] ) ) )
+	measure '% Acumulado' = DIVIDE ( [Ventas acumuladas], CALCULATE ( [Total Ventas], ALLSELECTED ( DimProducto[product_id] ) ) )
 		formatString: 0.0%
 		displayFolder: 03 Contribución
 		lineageTag: 2f3d3309-914d-4791-919b-266956832da3
 
 	/// Ranking de cliente por ventas para el Pareto de clientes.
-	measure 'Ranking Cliente' = RANKX ( ALLSELECTED ( DimCliente[customer_id] ), [Ventas], , DESC, DENSE )
+	measure 'Ranking Cliente' = RANKX ( ALLSELECTED ( DimCliente[customer_id] ), [Total Ventas], , DESC, DENSE )
 		formatString: #,##0
 		displayFolder: 03 Contribución
 		lineageTag: 7b4e7834-83c8-4ff9-9ded-042bd5d408ac
@@ -191,13 +193,13 @@ table _Medidas
 		lineageTag: 6104eb03-9954-421c-b205-0d955acbb13e
 
 	/// Ventas atribuidas a clientes de alto valor.
-	measure 'Ventas alto valor' = CALCULATE ( [Ventas], KEEPFILTERS ( DimCliente[high_monetary] = TRUE () ) )
+	measure 'Ventas alto valor' = CALCULATE ( [Total Ventas], KEEPFILTERS ( DimCliente[high_monetary] = TRUE () ) )
 		formatString: US$ #,##0
 		displayFolder: 04 Clientes
 		lineageTag: 2eb2d2d5-c5f8-40cf-bb5a-06b368c1c963
 
 	/// Participación de los clientes de alto valor en las ventas del total visible.
-	measure '% Ventas alto valor' = DIVIDE ( [Ventas alto valor], CALCULATE ( [Ventas], ALLSELECTED () ) )
+	measure '% Ventas alto valor' = DIVIDE ( [Ventas alto valor], CALCULATE ( [Total Ventas], ALLSELECTED () ) )
 		formatString: 0.0%
 		displayFolder: 04 Clientes
 		lineageTag: 459fafed-d8dc-434f-8ef5-b45f889ee33a
@@ -251,7 +253,7 @@ table _Medidas
 		lineageTag: 32dd9649-3226-416c-a2dd-55ec8e8d51e0
 
 	/// Ventas medias por cliente en el período.
-	measure 'Monetary medio' = AVERAGEX ( VALUES ( FactVentas[customer_id] ), [Ventas] )
+	measure 'Monetary medio' = AVERAGEX ( VALUES ( FactVentas[customer_id] ), [Total Ventas] )
 		formatString: US$ #,##0
 		displayFolder: 04 Clientes
 		lineageTag: 3f0049d1-8a16-435e-ad33-3394405a1dd3
@@ -338,13 +340,13 @@ table _Medidas
 		lineageTag: c3788cca-c8a4-4a28-ad04-786d1b05cff2
 
 	/// Ventas de líneas con descuento mayor que cero.
-	measure 'Ventas con descuento' = CALCULATE ( [Ventas], FactVentas[discount] > 0 )
+	measure 'Ventas con descuento' = CALCULATE ( [Total Ventas], FactVentas[discount] > 0 )
 		formatString: US$ #,##0
 		displayFolder: 06 Descuentos
 		lineageTag: 0b090a3a-7c99-4478-bd03-bc7f6b4798cd
 
 	/// Participación de ventas con descuento.
-	measure '% Ventas con descuento' = DIVIDE ( [Ventas con descuento], [Ventas] )
+	measure '% Ventas con descuento' = DIVIDE ( [Ventas con descuento], [Total Ventas] )
 		formatString: 0.0%
 		displayFolder: 06 Descuentos
 		lineageTag: c59b9e2f-827a-458a-b0ab-fa34f22aab7b
@@ -405,7 +407,7 @@ table _Medidas
 		lineageTag: e3415a77-cfa6-4745-babc-7f5be463fe14
 
 	/// Diferencia entre Power BI y la última ejecución de Python.
-	measure 'Diferencia ventas' = [Ventas] - MAX ( ControlPipeline[ventas] )
+	measure 'Diferencia ventas' = [Total Ventas] - MAX ( ControlPipeline[ventas] )
 		formatString: US$ #,##0.00
 		displayFolder: 07 Evidencia
 		lineageTag: 1e03813e-b9e7-409e-98e3-4f853618810c
@@ -503,14 +505,14 @@ table _Medidas
 		lineageTag: 63230ab2-4652-436f-8d9c-ee4f9d7e51f0
 
 	/// Ventas de productos con pérdida material (más de US$ 0.01).
-	measure 'Ventas productos con beneficio negativo' = CALCULATE ( [Ventas], FILTER ( VALUES ( DimProducto[product_id] ), [Beneficio] < -0.01 ) )
-		formatString: US$ #,##0
+	measure 'Ventas productos con beneficio negativo' = CALCULATE ( [Total Ventas], FILTER ( VALUES ( DimProducto[product_id] ), [Beneficio] < -0.01 ) )
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
 		displayFolder: 03 Contribución
 		lineageTag: 2ee0dde6-1abf-48c3-b9ad-f07c1341c0e9
 
 	/// Beneficio de productos con pérdida material (más de US$ 0.01).
 	measure 'Beneficio productos con beneficio negativo' = CALCULATE ( [Beneficio], FILTER ( VALUES ( DimProducto[product_id] ), [Beneficio] < -0.01 ) )
-		formatString: US$ #,##0
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
 		displayFolder: 03 Contribución
 		lineageTag: d548b12e-c3a3-45b5-99de-d2f0fcd39c92
 
@@ -519,6 +521,62 @@ table _Medidas
 		formatString: #,##0
 		displayFolder: 04 Clientes
 		lineageTag: cda7be1e-5e7a-4ba6-ba8c-80c24c59db4d
+
+	measure Cantidad = SUM(FactVentas[quantity])
+		formatString: 0
+		displayFolder: 01 Base
+		lineageTag: 87f092f5-5a14-4bbb-983a-3c8ef7a67afa
+
+	measure 'Title KPI dinamico' = ```
+			
+			VAR _KPISeleccionado =
+			    SELECTCOLUMNS(
+			        SUMMARIZE(
+			            'Select KPI',
+			            'Select KPI'[Select KPI],
+			            'Select KPI'[Select KPI Campos]
+			        ),
+			        "KPI", 'Select KPI'[Select KPI]
+			    )
+			RETURN
+			    "Tendencia mensual Ene 2014 - Dec 2017 - " &
+			    IF(
+			        COUNTROWS(_KPISeleccionado) = 1,
+			        MAXX(_KPISeleccionado, [KPI]),
+			        "Total Ventas"
+			    )
+			
+			```
+		displayFolder: 01 Base
+		lineageTag: aeb64d93-eee7-404f-9fb3-c1ba795f4a3a
+
+	measure 'Color Segmento' =
+			
+			SWITCH(
+			    SELECTEDVALUE('DimCliente'[Segmento]),
+			    "Consumer", "#54283F",
+			    "Corporate", "#C49ACB",
+			    "Home Office", "#B8B8B8",
+			    "#FFFFFF"
+			)
+		displayFolder: 01 Base
+		lineageTag: adbcb452-e48f-415d-a7f4-d5c997dc795b
+
+	measure 'Segmento seleccionado' =
+			
+			SELECTEDVALUE(DimCliente[Segmento],
+			"Segmentos")
+		displayFolder: 01 Base
+		lineageTag: a51f52b9-dd56-47b8-ad04-4d6b0d1045f2
+
+	measure 'Categoria seleccionada' =
+			
+			SELECTEDVALUE(DimProducto[Categoría],
+			"Categorias")
+		lineageTag: afb38351-a9cc-4f2c-972b-70f947d7ff38
+
+	measure Medida
+		lineageTag: df14d607-820c-45cc-9c34-7e43e48f242e
 
 	column x
 		lineageTag: e8547e4f-8d7b-457a-bcd5-85e81a26f98d

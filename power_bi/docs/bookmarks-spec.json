@@ -1,0 +1,104 @@
+{
+  "description": "Estructura de marcadores (bookmarks) para botones de navegación e interacción. Crear en Power BI Desktop: Vista → Marcadores → Agregar.",
+  "bookmarks": [
+    {
+      "name": "BM_Resumen",
+      "displayName": "🏠 Resumen ejecutivo",
+      "page": "ab0aed052578109288fe",
+      "description": "Navegación a página 1"
+    },
+    {
+      "name": "BM_Rentabilidad",
+      "displayName": "📊 Rentabilidad comercial",
+      "page": "a458bacd169b47ba4184",
+      "description": "Navegación a página 2"
+    },
+    {
+      "name": "BM_Clientes",
+      "displayName": "👥 Clientes",
+      "page": "addbb1038af44ecff37f",
+      "description": "Navegación a página 3"
+    },
+    {
+      "name": "BM_Segmentacion",
+      "displayName": "🔬 Segmentación",
+      "page": "aff229e641928a7a9fb2",
+      "description": "Navegación a página 4"
+    },
+    {
+      "name": "BM_Metodo",
+      "displayName": "⚙️ Método y calidad",
+      "page": "abdda6e4d803c9d651ae",
+      "description": "Navegación a página 5"
+    },
+    {
+      "name": "BM_ConDescuento",
+      "displayName": "Con descuento",
+      "page": "all",
+      "description": "Filtro global: aplica filtro Descuento > 0 en FactVentas"
+    },
+    {
+      "name": "BM_SinDescuento",
+      "displayName": "Sin descuento",
+      "page": "all",
+      "description": "Filtro global: aplica filtro Descuento = 0 en FactVentas"
+    },
+    {
+      "name": "BM_Reset",
+      "displayName": "Reset filtros",
+      "page": "all",
+      "description": "Limpia todos los filtros y slicers del reporte"
+    },
+    {
+      "name": "BM_Fullscreen",
+      "displayName": "Pantalla completa",
+      "page": "all",
+      "description": "Alterna modo pantalla completa (F11)"
+    },
+    {
+      "name": "BM_AñoSeleccionado",
+      "displayName": "Año seleccionado",
+      "page": "all",
+      "description": "Captura selección de año en slicer DimFecha[Año]"
+    },
+    {
+      "name": "BM_DrillCliente",
+      "displayName": "Drill Cliente",
+      "page": "drill_cliente",
+      "description": "Drill-through a página detalle de cliente (configurar en visual Top 10 clientes)"
+    },
+    {
+      "name": "BM_Tooltip_Margen",
+      "displayName": "Tooltip Margen",
+      "page": "tooltip_margen",
+      "description": "Tooltip page para desglose margen subcategoría"
+    },
+    {
+      "name": "BM_Tooltip_RFM",
+      "displayName": "Tooltip RFM",
+      "page": "tooltip_rfm",
+      "description": "Tooltip page para ficha RFM cliente"
+    },
+    {
+      "name": "BM_Tooltip_Cluster",
+      "displayName": "Tooltip Cluster",
+      "page": "tooltip_cluster",
+      "description": "Tooltip page para perfil de cluster"
+    },
+    {
+      "name": "BM_ClusterToggle",
+      "displayName": "Toggle Clusters",
+      "page": "all",
+      "description": "Alterna visibilidad de visuales de cluster en páginas 1-3"
+    }
+  ],
+  "setup_instructions": [
+    "1. Abre el .pbip en Power BI Desktop",
+    "2. Ve a Vista → Marcadores → Panel de marcadores",
+    "3. Para cada bookmark de la lista: navega a la página indicada, configura filtros/selecciones, clic 'Agregar' → renombra exactamente como 'name'",
+    "4. En cada botón (visual htmlContent): Formato → Acción → Tipo: Marcador → Selecciona el bookmark correspondiente",
+    "5. Para Drill-through: En visual 'Top 10 clientes' → Formato → Drill-through → Agregar campo DimCliente[Cliente] → Página destino: Detalle de cliente",
+    "6. Para Tooltips: En visual objetivo → Formato → Tooltip → Tipo: Página de informe → Selecciona página tooltip correspondiente",
+    "7. Para BM_ConDescuento/BM_SinDescuento: Crea un slicer oculto de FactVentas[Descuento] y captura su estado en el bookmark"
+  ]
+}

@@ -1,33 +1,46 @@
 /// Evaluación de k=2..8. Tabla desconectada para la ficha del modelo.
 table EvaluacionKMeans
+	isHidden
 	lineageTag: 5da77cee-f295-40e7-bf7d-46d25e63b00c
 
 	column k
 		dataType: int64
+		isHidden
 		lineageTag: 1c639125-5b12-4ff7-8ade-4862e466a8c4
 		summarizeBy: none
 		sourceColumn: k
 
+		changedProperty = IsHidden
+
 	column inertia
 		dataType: double
+		isHidden
 		formatString: #,##0.00
 		lineageTag: 24d921cc-1230-45fa-a28c-ed1408ec48b1
 		summarizeBy: none
 		sourceColumn: inertia
 
+		changedProperty = IsHidden
+
 	column silhouette
 		dataType: double
+		isHidden
 		formatString: 0.000
 		lineageTag: c1106601-e19e-4cda-a9b2-0719a9f5d127
 		summarizeBy: none
 		sourceColumn: silhouette
 
+		changedProperty = IsHidden
+
 	column stability_ari
 		dataType: double
+		isHidden
 		formatString: 0.000
 		lineageTag: be100119-e71e-4256-a768-5f37df589899
 		summarizeBy: none
 		sourceColumn: stability_ari
+
+		changedProperty = IsHidden
 
 	partition EvaluacionKMeans = m
 		mode: import
@@ -43,4 +56,6 @@ table EvaluacionKMeans
 				    })
 				in
 				    Tipos
+
+	changedProperty = IsHidden
 

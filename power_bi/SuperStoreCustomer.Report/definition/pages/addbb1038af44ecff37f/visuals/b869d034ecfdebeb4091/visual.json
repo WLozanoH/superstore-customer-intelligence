@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "b869d034ecfdebeb4091",
   "position": {
-    "x": 972,
-    "y": 694,
-    "z": 1000,
-    "height": 308,
-    "width": 900,
-    "tabOrder": 1000
+    "x": 1832,
+    "y": 1032,
+    "z": 6000,
+    "height": 24,
+    "width": 40,
+    "tabOrder": 9000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,62 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "LA PARADOJA DEL ALTO VALOR",
+                    "value": "03",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
-                      "color": "#7FB3C0",
+                      "fontSize": "9pt",
+                      "color": "#64748B",
                       "fontWeight": "bold"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "199 clientes concentran el negocio",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "17pt",
-                      "color": "#FFFFFF",
-                      "fontWeight": "bold"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "25,1% de los clientes genera 55,1% de las ventas y 65,6% del beneficio. El núcleo es pequeño y rentable.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
-                      "color": "#C9D6E3"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "26 de ellos tienen beneficio negativo",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "15pt",
-                      "color": "#FFFFFF",
-                      "fontWeight": "bold"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "No todo volumen alto es valor. 155 clientes (19,5%) destruyen beneficio: la acción debe ser selectiva.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
-                      "color": "#C9D6E3"
                     }
                   }
                 ]
@@ -91,20 +41,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "expr": {
-                      "Literal": {
-                        "Value": "'#0B1F33'"
-                      }
-                    }
-                  }
+                  "Value": "false"
                 }
               }
             },
@@ -128,23 +65,10 @@
                 }
               }
             },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "expr": {
-                      "Literal": {
-                        "Value": "'#E6E1DA'"
-                      }
-                    }
-                  }
-                }
-              }
-            },
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "10D"
                 }
               }
             },

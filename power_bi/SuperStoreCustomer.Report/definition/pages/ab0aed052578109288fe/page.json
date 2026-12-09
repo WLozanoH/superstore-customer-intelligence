@@ -4,5 +4,92 @@
   "displayName": "Resumen ejecutivo",
   "displayOption": "FitToPage",
   "height": 1080,
-  "width": 1920
+  "width": 1920,
+  "pageBinding": {
+    "name": "3ae4d4bf405104dd3072",
+    "type": "Default",
+    "parameters": []
+  },
+  "visualInteractions": [
+    {
+      "source": "dc53106237cab19596bc",
+      "target": "bda8f854e3ae97c4690a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dc53106237cab19596bc",
+      "target": "bf1dc57ba64f724cf6a7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dc53106237cab19596bc",
+      "target": "b1a42df435f756e47970",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dc53106237cab19596bc",
+      "target": "b3fc7802c8cf14beeede",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dc53106237cab19596bc",
+      "target": "b70ea2b146a4f3650df7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dc53106237cab19596bc",
+      "target": "b17de89c9879aad13427",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dc53106237cab19596bc",
+      "target": "bf2cd62954e3d6f624b5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dc53106237cab19596bc",
+      "target": "baf1047c64901c97f9e0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "245bb8d583db5ec44529",
+      "target": "baf1047c64901c97f9e0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "245bb8d583db5ec44529",
+      "target": "bda8f854e3ae97c4690a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "245bb8d583db5ec44529",
+      "target": "b34b092ecff88c4bb077",
+      "type": "NoFilter"
+    },
+    {
+      "source": "245bb8d583db5ec44529",
+      "target": "b1a42df435f756e47970",
+      "type": "NoFilter"
+    },
+    {
+      "source": "245bb8d583db5ec44529",
+      "target": "b3fc7802c8cf14beeede",
+      "type": "NoFilter"
+    },
+    {
+      "source": "245bb8d583db5ec44529",
+      "target": "b17de89c9879aad13427",
+      "type": "NoFilter"
+    },
+    {
+      "source": "245bb8d583db5ec44529",
+      "target": "b70ea2b146a4f3650df7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "245bb8d583db5ec44529",
+      "target": "bf2cd62954e3d6f624b5",
+      "type": "NoFilter"
+    }
+  ]
 }

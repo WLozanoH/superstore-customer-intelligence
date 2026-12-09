@@ -5,7 +5,6 @@ table DimFecha
 
 	column Date
 		dataType: dateTime
-		isHidden
 		isUnique
 		isKey
 		isNullable: false
@@ -14,6 +13,10 @@ table DimFecha
 		summarizeBy: none
 		sourceColumn: Date
 
+		changedProperty = IsHidden
+
+		annotation UnderlyingDateTimeDataType = Date
+
 	/// Año calendario.
 	column Año
 		dataType: int64
@@ -21,6 +24,8 @@ table DimFecha
 		lineageTag: e41b092e-a116-4a6c-9fc7-04cd3768d7cc
 		summarizeBy: none
 		sourceColumn: Año
+
+		changedProperty = SortByColumn
 
 	/// Trimestre calendario (T1–T4).
 	column Trimestre
@@ -66,19 +71,21 @@ table DimFecha
 	/// Día de la semana en español.
 	column DíaSemana
 		dataType: string
-		isHidden
 		lineageTag: 7851bbd4-3a80-4a4c-a238-404d25a308cf
 		summarizeBy: none
 		sourceColumn: DíaSemana
 
+		changedProperty = IsHidden
+
 	/// 1 si es sábado o domingo; 0 si no.
 	column EsFinDeSemana
 		dataType: int64
-		isHidden
 		formatString: 0
 		lineageTag: 6bc67760-8339-4db3-9fde-119d45018bf8
 		summarizeBy: none
 		sourceColumn: EsFinDeSemana
+
+		changedProperty = IsHidden
 
 	partition DimFecha = m
 		mode: import
