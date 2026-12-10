@@ -51,7 +51,7 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Beneficio"
+                  "Property": "Beneficio neto"
                 }
               },
               "queryRef": "_Medidas.Beneficio",
@@ -84,7 +84,7 @@
                     "Entity": "_Medidas"
                   }
                 },
-                "Property": "Beneficio"
+                "Property": "Beneficio neto"
               }
             },
             "direction": "Ascending"
@@ -422,7 +422,7 @@
                                 "Source": "_"
                               }
                             },
-                            "Property": "Beneficio"
+                            "Property": "Beneficio neto"
                           }
                         }
                       }

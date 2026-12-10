@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
+  "items": [
+    {
+      "name": "85b3a0339c5e90af40fc",
+      "displayName": "ProfitByState",
+      "children": [
+        "1f0af87040a4ee48ba94",
+        "06be5b0c488c4bd1a329"
+      ]
+    }
+  ]
+}

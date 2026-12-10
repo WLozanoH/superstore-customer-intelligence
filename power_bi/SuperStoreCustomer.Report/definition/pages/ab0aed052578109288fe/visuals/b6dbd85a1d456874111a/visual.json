@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "b6dbd85a1d456874111a",
   "position": {
-    "x": 98,
-    "y": 434,
-    "z": 4000,
-    "height": 344,
-    "width": 734,
-    "tabOrder": 4000
+    "x": 0.24286374539132405,
+    "y": 44.904875386825815,
+    "z": 0,
+    "height": 277.2387958664898,
+    "width": 640.51897218556235,
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "lineClusteredColumnComboChart",
@@ -23,10 +23,10 @@
                       "Entity": "DimFecha"
                     }
                   },
-                  "Property": "NombreMes"
+                  "Property": "MesCorto"
                 }
               },
-              "queryRef": "DimFecha.NombreMes",
+              "queryRef": "DimFecha.MesCorto",
               "nativeQueryRef": "Mes",
               "active": true,
               "displayName": "Mes"
@@ -418,5 +418,6 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  }
+  },
+  "parentGroupName": "c15b8be8085c717b04a8"
 }

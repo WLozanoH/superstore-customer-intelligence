@@ -38,22 +38,7 @@
     },
     {
       "source": "dc53106237cab19596bc",
-      "target": "b17de89c9879aad13427",
-      "type": "NoFilter"
-    },
-    {
-      "source": "dc53106237cab19596bc",
       "target": "bf2cd62954e3d6f624b5",
-      "type": "NoFilter"
-    },
-    {
-      "source": "dc53106237cab19596bc",
-      "target": "baf1047c64901c97f9e0",
-      "type": "NoFilter"
-    },
-    {
-      "source": "245bb8d583db5ec44529",
-      "target": "baf1047c64901c97f9e0",
       "type": "NoFilter"
     },
     {
@@ -74,11 +59,6 @@
     {
       "source": "245bb8d583db5ec44529",
       "target": "b3fc7802c8cf14beeede",
-      "type": "NoFilter"
-    },
-    {
-      "source": "245bb8d583db5ec44529",
-      "target": "b17de89c9879aad13427",
       "type": "NoFilter"
     },
     {
