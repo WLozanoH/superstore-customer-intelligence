@@ -1,0 +1,127 @@
+table 'Puente rentabilidad'
+	lineageTag: 98d94f37-1e13-4bb0-8484-c1a3bb207411
+
+	measure 'Aumento puente' =
+			
+			SWITCH(
+			    SELECTEDVALUE('Puente rentabilidad'[Concepto]),
+			    "Ingresos totales", [Total Ventas],
+			    "Beneficio bruto", [Beneficio bruto],
+			    "Beneficio neto", [Beneficio neto]
+			)
+		displayFolder: Cascada
+		lineageTag: 4c20e515-0b29-4ed3-8ada-929baf513bb8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Disminución puente' =
+			
+			SWITCH(
+			    SELECTEDVALUE('Puente rentabilidad'[Concepto]),
+			    "Costo de ventas", [Costo de ventas],
+			    "Descuentos", [Importe descuento]
+			)
+		displayFolder: Cascada
+		lineageTag: 0ff83b7a-b738-4909-8b66-4251d32640e8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Base puente' =
+			
+			SWITCH (
+			    SELECTEDVALUE ( 'Puente Rentabilidad'[Concepto] ),
+			    "Costo de ventas", [Beneficio bruto],
+			    "Descuentos", [Beneficio neto],
+			    0
+			)
+		displayFolder: Cascada
+		lineageTag: 58f50f01-05c2-4b87-9bb6-8e5d1d363d9e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Nivel puente' =
+			
+			SWITCH (
+			    SELECTEDVALUE ( 'Puente Rentabilidad'[Concepto] ),
+			    "Ingresos totales", [Total Ventas],
+			    "Costo de ventas", [Costo de ventas],
+			    "Beneficio bruto", [Beneficio bruto],
+			    "Descuentos", [Beneficio neto],
+			    "Beneficio neto", [Beneficio neto]
+			)
+		displayFolder: Cascada
+		lineageTag: a658b1a5-4b6c-4edc-a153-c3a856511edf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Etiqueta aumento' =
+			
+			FORMAT ( [Aumento puente] / 1000000, "0.0" ) & " mill."
+		displayFolder: Etiqueta cascada
+		lineageTag: d6fd9aee-289c-4936-b400-4c40d4549d9b
+
+	measure 'Etiqueta disminucion' =
+			
+			"-" & FORMAT ( [Disminución puente] / 1000000, "0.0" ) & " mill."
+		displayFolder: Etiqueta cascada
+		lineageTag: 393b3243-3b0c-484a-955d-335214c313dd
+
+	measure 'Valor puente firmado' =
+			
+			SWITCH (
+			    SELECTEDVALUE ( 'Puente Rentabilidad'[Concepto] ),
+			    "Ingresos totales", [Total Ventas],
+			    "Costo de ventas", -[Costo de ventas],
+			    "Beneficio bruto", [Beneficio bruto],
+			    "Descuentos", -[Importe descuento],
+			    "Beneficio neto", [Beneficio neto]
+			)
+		lineageTag: 60baf889-c49d-4058-8793-2f789531a1cb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Orden
+		formatString: 0
+		lineageTag: dec1bd31-1296-4212-9446-314bc57449a2
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Orden]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Concepto
+		lineageTag: 54dc6809-b43d-4cd8-89b1-fa7868d83d4a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Concepto]
+		sortByColumn: Orden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo
+		lineageTag: 88503e9f-1a4b-4eb2-b09e-19657ddf6f99
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Tipo]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Puente rentabilidad' = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Orden", INTEGER,
+				    "Concepto", STRING,
+				    "Tipo", STRING,
+				    {
+				        { 1, "Ingresos totales", "Aumento" },
+				        { 2, "Costo de ventas", "Disminución" },
+				        { 3, "Beneficio bruto", "Aumento" },
+				        { 4, "Descuentos", "Disminución" },
+				        { 5, "Beneficio neto", "Aumento" }
+				    }
+				)
+
+	annotation PBI_Id = fcb7ac75479242d2a0d9b94a44544f6d
+

@@ -1,6 +1,5 @@
 /// Totales de la última ejecución de Python para reconciliación. Tabla desconectada.
 table ControlPipeline
-	isHidden
 	lineageTag: 3b97e6f3-6cff-4e72-8b22-054f49be5d82
 
 	column indicador

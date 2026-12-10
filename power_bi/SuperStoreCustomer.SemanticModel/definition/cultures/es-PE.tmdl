@@ -82,17 +82,17 @@ cultureInfo es-PE
 			        }
 			      ]
 			    },
-			    "entity__medida.beneficio": {
+			    "entity__medida.beneficio_neto": {
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Medidas",
-			          "ConceptualProperty": "Beneficio"
+			          "ConceptualProperty": "Beneficio neto"
 			        }
 			      },
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "beneficio": {
+			          "beneficio neto": {
 			            "State": "Generated"
 			          }
 			        }
@@ -130,6 +130,16 @@ cultureInfo es-PE
 			              "Agent": "Thesaurus"
 			            },
 			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "Margen ganancia %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
 			          }
 			        }
 			      ]
@@ -3843,6 +3853,9 @@ cultureInfo es-PE
 			        }
 			      },
 			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
 			      "Terms": [
 			        {
 			          "segment": {
@@ -7321,16 +7334,6 @@ cultureInfo es-PE
 			            "State": "Generated",
 			            "Weight": 0.99
 			          }
-			        },
-			        {
-			          "Mes": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
 			        }
 			      ]
 			    },
@@ -7443,6 +7446,9 @@ cultureInfo es-PE
 			        }
 			      },
 			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
 			      "Terms": [
 			        {
 			          "modelo descuento": {
@@ -7466,6 +7472,9 @@ cultureInfo es-PE
 			        }
 			      },
 			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
 			      "Terms": [
 			        {
 			          "modelo": {
@@ -7601,6 +7610,9 @@ cultureInfo es-PE
 			        }
 			      },
 			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
 			      "Terms": [
 			        {
 			          "termino": {
@@ -7617,6 +7629,9 @@ cultureInfo es-PE
 			        }
 			      },
 			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
 			      "Terms": [
 			        {
 			          "coeficiente": {
@@ -7633,6 +7648,9 @@ cultureInfo es-PE
 			        }
 			      },
 			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
 			      "Terms": [
 			        {
 			          "error estandar cluster": {
@@ -7756,6 +7774,9 @@ cultureInfo es-PE
 			        }
 			      },
 			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
 			      "Terms": [
 			        {
 			          "p valor": {
@@ -7885,6 +7906,9 @@ cultureInfo es-PE
 			        }
 			      },
 			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
 			      "Terms": [
 			        {
 			          "ic 95 inferior": {
@@ -8020,6 +8044,9 @@ cultureInfo es-PE
 			        }
 			      },
 			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
 			      "Terms": [
 			        {
 			          "ic 95 superior": {
@@ -8155,6 +8182,9 @@ cultureInfo es-PE
 			        }
 			      },
 			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
 			      "Terms": [
 			        {
 			          "observacione": {
@@ -8171,6 +8201,9 @@ cultureInfo es-PE
 			        }
 			      },
 			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
 			      "Terms": [
 			        {
 			          "r 2": {
@@ -8193,6 +8226,9 @@ cultureInfo es-PE
 			        }
 			      },
 			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
 			      "Terms": [
 			        {
 			          "evaluacion K mean": {
@@ -8216,6 +8252,9 @@ cultureInfo es-PE
 			        }
 			      },
 			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
 			      "Terms": [
 			        {
 			          "k": {
@@ -8232,6 +8271,9 @@ cultureInfo es-PE
 			        }
 			      },
 			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
 			      "Terms": [
 			        {
 			          "inertia": {
@@ -8248,6 +8290,9 @@ cultureInfo es-PE
 			        }
 			      },
 			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
 			      "Terms": [
 			        {
 			          "silhouette": {
@@ -8304,6 +8349,9 @@ cultureInfo es-PE
 			        }
 			      },
 			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
 			      "Terms": [
 			        {
 			          "stability ari": {
@@ -8332,6 +8380,9 @@ cultureInfo es-PE
 			        }
 			      },
 			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
 			      "Terms": [
 			        {
 			          "control pipeline": {
@@ -8461,6 +8512,9 @@ cultureInfo es-PE
 			        }
 			      },
 			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
 			      "Terms": [
 			        {
 			          "indicador": {
@@ -8477,6 +8531,9 @@ cultureInfo es-PE
 			        }
 			      },
 			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
 			      "Terms": [
 			        {
 			          "venta": {
@@ -8493,6 +8550,9 @@ cultureInfo es-PE
 			        }
 			      },
 			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
 			      "Terms": [
 			        {
 			          "beneficio": {
@@ -8509,6 +8569,9 @@ cultureInfo es-PE
 			        }
 			      },
 			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
 			      "Terms": [
 			        {
 			          "pedido": {
@@ -8525,6 +8588,9 @@ cultureInfo es-PE
 			        }
 			      },
 			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
 			      "Terms": [
 			        {
 			          "cliente": {
@@ -8541,6 +8607,9 @@ cultureInfo es-PE
 			        }
 			      },
 			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
 			      "Terms": [
 			        {
 			          "linea": {
@@ -9057,9 +9126,1363 @@ cultureInfo es-PE
 			          }
 			        }
 			      ]
+			    },
+			    "entity__medida.segmento_seleccionado": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Medidas",
+			          "ConceptualProperty": "Segmento seleccionado"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "segmento seleccionado": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__medida.categoria_seleccionada": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Medidas",
+			          "ConceptualProperty": "Categoria seleccionada"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "categoria seleccionada": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__medida.importe_descuento": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Medidas",
+			          "ConceptualProperty": "Importe descuento"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "importe descuento": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Descuentos": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "entity__medida.beneficio_bruto": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Medidas",
+			          "ConceptualProperty": "Beneficio bruto"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "beneficio bruto": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__medida.costo_de_ventas": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Medidas",
+			          "ConceptualProperty": "Costo de ventas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "costo de ventas": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "puente_rentabilidad": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Puente rentabilidad"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "puente rentabilidad": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "puente_rentabilidad.orden": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Puente rentabilidad",
+			          "ConceptualProperty": "Orden"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "orden": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "puente_rentabilidad.concepto": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Puente rentabilidad",
+			          "ConceptualProperty": "Concepto"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "concepto": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "puente_rentabilidad.tipo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Puente rentabilidad",
+			          "ConceptualProperty": "Tipo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "tipo": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "puente_rentabilidad.aumento_puente": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Puente rentabilidad",
+			          "ConceptualProperty": "Aumento puente"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "aumento puente": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Aumento": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "puente_rentabilidad.disminución_puente": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Puente rentabilidad",
+			          "ConceptualProperty": "Disminución puente"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "disminución puente": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Disminución": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "puente_rentabilidad.base_puente": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Puente rentabilidad",
+			          "ConceptualProperty": "Base puente"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "base puente": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "puente": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "|": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "puente_rentabilidad.nivel_puente": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Puente rentabilidad",
+			          "ConceptualProperty": "Nivel puente"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "nivel puente": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "breakdown": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_fecha.mes_corto": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DimFecha",
+			          "ConceptualProperty": "MesCorto"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "mes corto": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "me corto": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "MesCorto": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "Mes": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "puente_rentabilidad.etiqueta_aumento": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Puente rentabilidad",
+			          "ConceptualProperty": "Etiqueta aumento"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "etiqueta aumento": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "puente_rentabilidad.etiqueta_disminucion": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Puente rentabilidad",
+			          "ConceptualProperty": "Etiqueta disminucion"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "etiqueta disminucion": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "puente_rentabilidad.valor_puente_firmado": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Puente rentabilidad",
+			          "ConceptualProperty": "Valor puente firmado"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "valor puente firmado": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
 			    }
 			  },
 			  "Relationships": {
+			    "fact_venta_has_entity__medida_ventas_acum_subcategoria": {
+			      "Binding": {
+			        "ConceptualEntity": "FactVentas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_venta": {
+			          "Target": {
+			            "Entity": "fact_venta"
+			          }
+			        },
+			        "entity__medida.ventas_acum_subcategoria": {
+			          "Target": {
+			            "Entity": "entity__medida.ventas_acum_subcategoria"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_venta"
+			            },
+			            "Object": {
+			              "Role": "entity__medida.ventas_acum_subcategoria"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_ventas_have_ventas_acum_subcategoria"
+			        }
+			      ]
+			    },
+			    "puente_rentabilidad_has_valor_puente_firmado": {
+			      "Binding": {
+			        "ConceptualEntity": "Puente rentabilidad"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "puente_rentabilidad": {
+			          "Target": {
+			            "Entity": "puente_rentabilidad"
+			          }
+			        },
+			        "puente_rentabilidad.valor_puente_firmado": {
+			          "Target": {
+			            "Entity": "puente_rentabilidad.valor_puente_firmado"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "puente_rentabilidad"
+			            },
+			            "Object": {
+			              "Role": "puente_rentabilidad.valor_puente_firmado"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "puente_rentabilidads_have_valor_puente_firmado"
+			        }
+			      ]
+			    },
+			    "fact_venta_has_puente_rentabilidad_valor_puente_firmado": {
+			      "Binding": {
+			        "ConceptualEntity": "FactVentas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_venta": {
+			          "Target": {
+			            "Entity": "fact_venta"
+			          }
+			        },
+			        "puente_rentabilidad.valor_puente_firmado": {
+			          "Target": {
+			            "Entity": "puente_rentabilidad.valor_puente_firmado"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_venta"
+			            },
+			            "Object": {
+			              "Role": "puente_rentabilidad.valor_puente_firmado"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_ventas_have_valor_puente_firmado"
+			        }
+			      ]
+			    },
+			    "puente_rentabilidad_has_etiqueta_disminucion": {
+			      "Binding": {
+			        "ConceptualEntity": "Puente rentabilidad"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "puente_rentabilidad": {
+			          "Target": {
+			            "Entity": "puente_rentabilidad"
+			          }
+			        },
+			        "puente_rentabilidad.etiqueta_disminucion": {
+			          "Target": {
+			            "Entity": "puente_rentabilidad.etiqueta_disminucion"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "puente_rentabilidad"
+			            },
+			            "Object": {
+			              "Role": "puente_rentabilidad.etiqueta_disminucion"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "puente_rentabilidads_have_etiqueta_disminucion"
+			        }
+			      ]
+			    },
+			    "fact_venta_has_puente_rentabilidad_etiqueta_disminucion": {
+			      "Binding": {
+			        "ConceptualEntity": "FactVentas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_venta": {
+			          "Target": {
+			            "Entity": "fact_venta"
+			          }
+			        },
+			        "puente_rentabilidad.etiqueta_disminucion": {
+			          "Target": {
+			            "Entity": "puente_rentabilidad.etiqueta_disminucion"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_venta"
+			            },
+			            "Object": {
+			              "Role": "puente_rentabilidad.etiqueta_disminucion"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_ventas_have_etiqueta_disminucion"
+			        }
+			      ]
+			    },
+			    "puente_rentabilidad_has_etiqueta_aumento": {
+			      "Binding": {
+			        "ConceptualEntity": "Puente rentabilidad"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "puente_rentabilidad": {
+			          "Target": {
+			            "Entity": "puente_rentabilidad"
+			          }
+			        },
+			        "puente_rentabilidad.etiqueta_aumento": {
+			          "Target": {
+			            "Entity": "puente_rentabilidad.etiqueta_aumento"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "puente_rentabilidad"
+			            },
+			            "Object": {
+			              "Role": "puente_rentabilidad.etiqueta_aumento"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "puente_rentabilidads_have_etiqueta_aumento"
+			        }
+			      ]
+			    },
+			    "fact_venta_has_puente_rentabilidad_etiqueta_aumento": {
+			      "Binding": {
+			        "ConceptualEntity": "FactVentas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_venta": {
+			          "Target": {
+			            "Entity": "fact_venta"
+			          }
+			        },
+			        "puente_rentabilidad.etiqueta_aumento": {
+			          "Target": {
+			            "Entity": "puente_rentabilidad.etiqueta_aumento"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_venta"
+			            },
+			            "Object": {
+			              "Role": "puente_rentabilidad.etiqueta_aumento"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_ventas_have_etiqueta_aumento"
+			        }
+			      ]
+			    },
+			    "dim_fecha_has_mes_corto": {
+			      "Binding": {
+			        "ConceptualEntity": "DimFecha"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_fecha": {
+			          "Target": {
+			            "Entity": "dim_fecha"
+			          }
+			        },
+			        "dim_fecha.mes_corto": {
+			          "Target": {
+			            "Entity": "dim_fecha.mes_corto"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_fecha"
+			            },
+			            "Object": {
+			              "Role": "dim_fecha.mes_corto"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_fechas_have_mes_cortos"
+			        }
+			      ]
+			    },
+			    "puente_rentabilidad_has_nivel_puente": {
+			      "Binding": {
+			        "ConceptualEntity": "Puente rentabilidad"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "puente_rentabilidad": {
+			          "Target": {
+			            "Entity": "puente_rentabilidad"
+			          }
+			        },
+			        "puente_rentabilidad.nivel_puente": {
+			          "Target": {
+			            "Entity": "puente_rentabilidad.nivel_puente"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "puente_rentabilidad"
+			            },
+			            "Object": {
+			              "Role": "puente_rentabilidad.nivel_puente"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "puente_rentabilidads_have_nivel_puente"
+			        }
+			      ]
+			    },
+			    "fact_venta_has_puente_rentabilidad_nivel_puente": {
+			      "Binding": {
+			        "ConceptualEntity": "FactVentas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_venta": {
+			          "Target": {
+			            "Entity": "fact_venta"
+			          }
+			        },
+			        "puente_rentabilidad.nivel_puente": {
+			          "Target": {
+			            "Entity": "puente_rentabilidad.nivel_puente"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_venta"
+			            },
+			            "Object": {
+			              "Role": "puente_rentabilidad.nivel_puente"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_ventas_have_nivel_puente"
+			        }
+			      ]
+			    },
+			    "puente_rentabilidad_has_base_puente": {
+			      "Binding": {
+			        "ConceptualEntity": "Puente rentabilidad"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "puente_rentabilidad": {
+			          "Target": {
+			            "Entity": "puente_rentabilidad"
+			          }
+			        },
+			        "puente_rentabilidad.base_puente": {
+			          "Target": {
+			            "Entity": "puente_rentabilidad.base_puente"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "puente_rentabilidad"
+			            },
+			            "Object": {
+			              "Role": "puente_rentabilidad.base_puente"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "puente_rentabilidads_have_base_puente"
+			        }
+			      ]
+			    },
+			    "fact_venta_has_puente_rentabilidad_base_puente": {
+			      "Binding": {
+			        "ConceptualEntity": "FactVentas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_venta": {
+			          "Target": {
+			            "Entity": "fact_venta"
+			          }
+			        },
+			        "puente_rentabilidad.base_puente": {
+			          "Target": {
+			            "Entity": "puente_rentabilidad.base_puente"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_venta"
+			            },
+			            "Object": {
+			              "Role": "puente_rentabilidad.base_puente"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_ventas_have_base_puente"
+			        }
+			      ]
+			    },
+			    "puente_rentabilidad_has_disminución_puente": {
+			      "Binding": {
+			        "ConceptualEntity": "Puente rentabilidad"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "puente_rentabilidad": {
+			          "Target": {
+			            "Entity": "puente_rentabilidad"
+			          }
+			        },
+			        "puente_rentabilidad.disminución_puente": {
+			          "Target": {
+			            "Entity": "puente_rentabilidad.disminución_puente"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "puente_rentabilidad"
+			            },
+			            "Object": {
+			              "Role": "puente_rentabilidad.disminución_puente"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "puente_rentabilidads_have_disminución_puente"
+			        }
+			      ]
+			    },
+			    "fact_venta_has_puente_rentabilidad_disminución_puente": {
+			      "Binding": {
+			        "ConceptualEntity": "FactVentas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_venta": {
+			          "Target": {
+			            "Entity": "fact_venta"
+			          }
+			        },
+			        "puente_rentabilidad.disminución_puente": {
+			          "Target": {
+			            "Entity": "puente_rentabilidad.disminución_puente"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_venta"
+			            },
+			            "Object": {
+			              "Role": "puente_rentabilidad.disminución_puente"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_ventas_have_disminución_puente"
+			        }
+			      ]
+			    },
+			    "puente_rentabilidad_has_aumento_puente": {
+			      "Binding": {
+			        "ConceptualEntity": "Puente rentabilidad"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "puente_rentabilidad": {
+			          "Target": {
+			            "Entity": "puente_rentabilidad"
+			          }
+			        },
+			        "puente_rentabilidad.aumento_puente": {
+			          "Target": {
+			            "Entity": "puente_rentabilidad.aumento_puente"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "puente_rentabilidad"
+			            },
+			            "Object": {
+			              "Role": "puente_rentabilidad.aumento_puente"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "puente_rentabilidads_have_aumento_puente"
+			        }
+			      ]
+			    },
+			    "fact_venta_has_puente_rentabilidad_aumento_puente": {
+			      "Binding": {
+			        "ConceptualEntity": "FactVentas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_venta": {
+			          "Target": {
+			            "Entity": "fact_venta"
+			          }
+			        },
+			        "puente_rentabilidad.aumento_puente": {
+			          "Target": {
+			            "Entity": "puente_rentabilidad.aumento_puente"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_venta"
+			            },
+			            "Object": {
+			              "Role": "puente_rentabilidad.aumento_puente"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_ventas_have_aumento_puente"
+			        }
+			      ]
+			    },
+			    "puente_rentabilidad_has_tipo": {
+			      "Binding": {
+			        "ConceptualEntity": "Puente rentabilidad"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "puente_rentabilidad": {
+			          "Target": {
+			            "Entity": "puente_rentabilidad"
+			          }
+			        },
+			        "puente_rentabilidad.tipo": {
+			          "Target": {
+			            "Entity": "puente_rentabilidad.tipo"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "puente_rentabilidad"
+			            },
+			            "Object": {
+			              "Role": "puente_rentabilidad.tipo"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "puente_rentabilidads_have_tipos"
+			        }
+			      ]
+			    },
+			    "puente_rentabilidad_has_concepto": {
+			      "Binding": {
+			        "ConceptualEntity": "Puente rentabilidad"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "puente_rentabilidad": {
+			          "Target": {
+			            "Entity": "puente_rentabilidad"
+			          }
+			        },
+			        "puente_rentabilidad.concepto": {
+			          "Target": {
+			            "Entity": "puente_rentabilidad.concepto"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "puente_rentabilidad"
+			            },
+			            "Object": {
+			              "Role": "puente_rentabilidad.concepto"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "puente_rentabilidads_have_conceptos"
+			        }
+			      ]
+			    },
+			    "puente_rentabilidad_has_orden": {
+			      "Binding": {
+			        "ConceptualEntity": "Puente rentabilidad"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "puente_rentabilidad": {
+			          "Target": {
+			            "Entity": "puente_rentabilidad"
+			          }
+			        },
+			        "puente_rentabilidad.orden": {
+			          "Target": {
+			            "Entity": "puente_rentabilidad.orden"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "puente_rentabilidad"
+			            },
+			            "Object": {
+			              "Role": "puente_rentabilidad.orden"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "puente_rentabilidads_have_ordens"
+			        }
+			      ]
+			    },
+			    "fact_venta_has_entity__medida_costo_de_ventas": {
+			      "Binding": {
+			        "ConceptualEntity": "FactVentas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_venta": {
+			          "Target": {
+			            "Entity": "fact_venta"
+			          }
+			        },
+			        "entity__medida.costo_de_ventas": {
+			          "Target": {
+			            "Entity": "entity__medida.costo_de_ventas"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_venta"
+			            },
+			            "Object": {
+			              "Role": "entity__medida.costo_de_ventas"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_ventas_have_costo_de_ventas"
+			        }
+			      ]
+			    },
+			    "fact_venta_has_entity__medida_beneficio_bruto": {
+			      "Binding": {
+			        "ConceptualEntity": "FactVentas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_venta": {
+			          "Target": {
+			            "Entity": "fact_venta"
+			          }
+			        },
+			        "entity__medida.beneficio_bruto": {
+			          "Target": {
+			            "Entity": "entity__medida.beneficio_bruto"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_venta"
+			            },
+			            "Object": {
+			              "Role": "entity__medida.beneficio_bruto"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_ventas_have_beneficio_bruto"
+			        }
+			      ]
+			    },
+			    "fact_venta_has_entity__medida_importe_descuento": {
+			      "Binding": {
+			        "ConceptualEntity": "FactVentas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_venta": {
+			          "Target": {
+			            "Entity": "fact_venta"
+			          }
+			        },
+			        "entity__medida.importe_descuento": {
+			          "Target": {
+			            "Entity": "entity__medida.importe_descuento"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_venta"
+			            },
+			            "Object": {
+			              "Role": "entity__medida.importe_descuento"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_ventas_have_importe_descuento"
+			        }
+			      ]
+			    },
+			    "dim_producto_has_entity__medida_categoria_seleccionada": {
+			      "Binding": {
+			        "ConceptualEntity": "DimProducto"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_producto": {
+			          "Target": {
+			            "Entity": "dim_producto"
+			          }
+			        },
+			        "entity__medida.categoria_seleccionada": {
+			          "Target": {
+			            "Entity": "entity__medida.categoria_seleccionada"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_producto"
+			            },
+			            "Object": {
+			              "Role": "entity__medida.categoria_seleccionada"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_productos_have_categoria_seleccionada"
+			        }
+			      ]
+			    },
+			    "dim_cliente_has_entity__medida_segmento_seleccionado": {
+			      "Binding": {
+			        "ConceptualEntity": "DimCliente"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_cliente": {
+			          "Target": {
+			            "Entity": "dim_cliente"
+			          }
+			        },
+			        "entity__medida.segmento_seleccionado": {
+			          "Target": {
+			            "Entity": "entity__medida.segmento_seleccionado"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_cliente"
+			            },
+			            "Object": {
+			              "Role": "entity__medida.segmento_seleccionado"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_clientes_have_segmento_seleccionado"
+			        }
+			      ]
+			    },
+			    "dim_cliente_has_entity__medida_color_segmento": {
+			      "Binding": {
+			        "ConceptualEntity": "DimCliente"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_cliente": {
+			          "Target": {
+			            "Entity": "dim_cliente"
+			          }
+			        },
+			        "entity__medida.color_segmento": {
+			          "Target": {
+			            "Entity": "entity__medida.color_segmento"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_cliente"
+			            },
+			            "Object": {
+			              "Role": "entity__medida.color_segmento"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_clientes_have_color_segmento"
+			        }
+			      ]
+			    },
+			    "entity__medida_has_title_KPI_dinamico": {
+			      "Binding": {
+			        "ConceptualEntity": "_Medidas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "entity__medida": {
+			          "Target": {
+			            "Entity": "entity__medida"
+			          }
+			        },
+			        "entity__medida.title_KPI_dinamico": {
+			          "Target": {
+			            "Entity": "entity__medida.title_KPI_dinamico"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "entity__medida"
+			            },
+			            "Object": {
+			              "Role": "entity__medida.title_KPI_dinamico"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing_medidas_have_title_KPI_dinamico"
+			        }
+			      ]
+			    },
+			    "select_KPI_has_select_KPI": {
+			      "Binding": {
+			        "ConceptualEntity": "Select KPI"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "select_KPI": {
+			          "Target": {
+			            "Entity": "select_KPI"
+			          }
+			        },
+			        "select_KPI.select_KPI": {
+			          "Target": {
+			            "Entity": "select_KPI.select_KPI"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "select_KPI"
+			            },
+			            "Object": {
+			              "Role": "select_KPI.select_KPI"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "select_KPIs_have_select_KPIs"
+			        },
+			        {
+			          "Name": {
+			            "Subject": {
+			              "Role": "select_KPI"
+			            },
+			            "Name": {
+			              "Role": "select_KPI.select_KPI"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "select_KPIs_are_names_IDs_of_select_KPIs"
+			        }
+			      ]
+			    },
+			    "parametros_modelo_has_pca_variance": {
+			      "Binding": {
+			        "ConceptualEntity": "ParametrosModelo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "parametros_modelo": {
+			          "Target": {
+			            "Entity": "parametros_modelo"
+			          }
+			        },
+			        "parametros_modelo.pca_variance": {
+			          "Target": {
+			            "Entity": "parametros_modelo.pca_variance"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "parametros_modelo"
+			            },
+			            "Object": {
+			              "Role": "parametros_modelo.pca_variance"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "parametros_modelos_have_pca_variances"
+			        }
+			      ]
+			    },
+			    "parametros_modelo_has_stability_ari": {
+			      "Binding": {
+			        "ConceptualEntity": "ParametrosModelo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "parametros_modelo": {
+			          "Target": {
+			            "Entity": "parametros_modelo"
+			          }
+			        },
+			        "parametros_modelo.stability_ari": {
+			          "Target": {
+			            "Entity": "parametros_modelo.stability_ari"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "parametros_modelo"
+			            },
+			            "Object": {
+			              "Role": "parametros_modelo.stability_ari"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "parametros_modelos_have_stability_ari"
+			        }
+			      ]
+			    },
+			    "parametros_modelo_has_silhouette": {
+			      "Binding": {
+			        "ConceptualEntity": "ParametrosModelo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "parametros_modelo": {
+			          "Target": {
+			            "Entity": "parametros_modelo"
+			          }
+			        },
+			        "parametros_modelo.silhouette": {
+			          "Target": {
+			            "Entity": "parametros_modelo.silhouette"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "parametros_modelo"
+			            },
+			            "Object": {
+			              "Role": "parametros_modelo.silhouette"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "parametros_modelos_have_silhouettes"
+			        }
+			      ]
+			    },
 			    "parametros_modelo_has_k": {
 			      "Binding": {
 			        "ConceptualEntity": "ParametrosModelo"
@@ -9183,795 +10606,6 @@ cultureInfo es-PE
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "parametros_modelos_have_referencia_rfms"
-			        }
-			      ]
-			    },
-			    "control_pipeline_has_linea": {
-			      "Binding": {
-			        "ConceptualEntity": "ControlPipeline"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "control_pipeline": {
-			          "Target": {
-			            "Entity": "control_pipeline"
-			          }
-			        },
-			        "control_pipeline.linea": {
-			          "Target": {
-			            "Entity": "control_pipeline.linea"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "control_pipeline"
-			            },
-			            "Object": {
-			              "Role": "control_pipeline.linea"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "control_pipelines_have_linea"
-			        }
-			      ]
-			    },
-			    "control_pipeline_has_cliente": {
-			      "Binding": {
-			        "ConceptualEntity": "ControlPipeline"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "control_pipeline": {
-			          "Target": {
-			            "Entity": "control_pipeline"
-			          }
-			        },
-			        "control_pipeline.cliente": {
-			          "Target": {
-			            "Entity": "control_pipeline.cliente"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "control_pipeline"
-			            },
-			            "Object": {
-			              "Role": "control_pipeline.cliente"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "control_pipelines_have_clientes"
-			        }
-			      ]
-			    },
-			    "control_pipeline_has_pedido": {
-			      "Binding": {
-			        "ConceptualEntity": "ControlPipeline"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "control_pipeline": {
-			          "Target": {
-			            "Entity": "control_pipeline"
-			          }
-			        },
-			        "control_pipeline.pedido": {
-			          "Target": {
-			            "Entity": "control_pipeline.pedido"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "control_pipeline"
-			            },
-			            "Object": {
-			              "Role": "control_pipeline.pedido"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "control_pipelines_have_pedidos"
-			        }
-			      ]
-			    },
-			    "control_pipeline_has_beneficio": {
-			      "Binding": {
-			        "ConceptualEntity": "ControlPipeline"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "control_pipeline": {
-			          "Target": {
-			            "Entity": "control_pipeline"
-			          }
-			        },
-			        "control_pipeline.beneficio": {
-			          "Target": {
-			            "Entity": "control_pipeline.beneficio"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "control_pipeline"
-			            },
-			            "Object": {
-			              "Role": "control_pipeline.beneficio"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "control_pipelines_have_beneficios"
-			        },
-			        {
-			          "Adjective": {
-			            "Subject": {
-			              "Role": "control_pipeline"
-			            },
-			            "Adjectives": [
-			              {
-			                "expensive": {
-			                  "State": "Generated"
-			                }
-			              }
-			            ],
-			            "Antonyms": [
-			              {
-			                "cheap": {
-			                  "State": "Generated"
-			                }
-			              }
-			            ],
-			            "Measurement": {
-			              "Role": "control_pipeline.beneficio"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "beneficio_indicates_how_expensive_control_pipelines_are"
-			        }
-			      ]
-			    },
-			    "control_pipeline_has_venta": {
-			      "Binding": {
-			        "ConceptualEntity": "ControlPipeline"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "control_pipeline": {
-			          "Target": {
-			            "Entity": "control_pipeline"
-			          }
-			        },
-			        "control_pipeline.venta": {
-			          "Target": {
-			            "Entity": "control_pipeline.venta"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "control_pipeline"
-			            },
-			            "Object": {
-			              "Role": "control_pipeline.venta"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "control_pipelines_have_ventas"
-			        },
-			        {
-			          "Adjective": {
-			            "Subject": {
-			              "Role": "control_pipeline"
-			            },
-			            "Adjectives": [
-			              {
-			                "expensive": {
-			                  "State": "Generated"
-			                }
-			              }
-			            ],
-			            "Antonyms": [
-			              {
-			                "cheap": {
-			                  "State": "Generated"
-			                }
-			              }
-			            ],
-			            "Measurement": {
-			              "Role": "control_pipeline.venta"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "venta_indicates_how_expensive_control_pipelines_are"
-			        }
-			      ]
-			    },
-			    "control_pipeline_has_indicador": {
-			      "Binding": {
-			        "ConceptualEntity": "ControlPipeline"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "control_pipeline": {
-			          "Target": {
-			            "Entity": "control_pipeline"
-			          }
-			        },
-			        "control_pipeline.indicador": {
-			          "Target": {
-			            "Entity": "control_pipeline.indicador"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "control_pipeline"
-			            },
-			            "Object": {
-			              "Role": "control_pipeline.indicador"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "control_pipelines_have_indicadors"
-			        }
-			      ]
-			    },
-			    "evaluacion_K_mean_has_stability_ari": {
-			      "Binding": {
-			        "ConceptualEntity": "EvaluacionKMeans"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "evaluacion_K_mean": {
-			          "Target": {
-			            "Entity": "evaluacion_K_mean"
-			          }
-			        },
-			        "evaluacion_K_mean.stability_ari": {
-			          "Target": {
-			            "Entity": "evaluacion_K_mean.stability_ari"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "evaluacion_K_mean"
-			            },
-			            "Object": {
-			              "Role": "evaluacion_K_mean.stability_ari"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "evaluacion_K_means_have_stability_ari"
-			        }
-			      ]
-			    },
-			    "evaluacion_K_mean_has_silhouette": {
-			      "Binding": {
-			        "ConceptualEntity": "EvaluacionKMeans"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "evaluacion_K_mean": {
-			          "Target": {
-			            "Entity": "evaluacion_K_mean"
-			          }
-			        },
-			        "evaluacion_K_mean.silhouette": {
-			          "Target": {
-			            "Entity": "evaluacion_K_mean.silhouette"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "evaluacion_K_mean"
-			            },
-			            "Object": {
-			              "Role": "evaluacion_K_mean.silhouette"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "evaluacion_K_means_have_silhouettes"
-			        }
-			      ]
-			    },
-			    "evaluacion_K_mean_has_inertia": {
-			      "Binding": {
-			        "ConceptualEntity": "EvaluacionKMeans"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "evaluacion_K_mean": {
-			          "Target": {
-			            "Entity": "evaluacion_K_mean"
-			          }
-			        },
-			        "evaluacion_K_mean.inertia": {
-			          "Target": {
-			            "Entity": "evaluacion_K_mean.inertia"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "evaluacion_K_mean"
-			            },
-			            "Object": {
-			              "Role": "evaluacion_K_mean.inertia"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "evaluacion_K_means_have_inertias"
-			        }
-			      ]
-			    },
-			    "evaluacion_K_mean_has_k": {
-			      "Binding": {
-			        "ConceptualEntity": "EvaluacionKMeans"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "evaluacion_K_mean": {
-			          "Target": {
-			            "Entity": "evaluacion_K_mean"
-			          }
-			        },
-			        "evaluacion_K_mean.k": {
-			          "Target": {
-			            "Entity": "evaluacion_K_mean.k"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "evaluacion_K_mean"
-			            },
-			            "Object": {
-			              "Role": "evaluacion_K_mean.k"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "evaluacion_K_means_have_k"
-			        }
-			      ]
-			    },
-			    "modelo_descuento_has_r_2": {
-			      "Binding": {
-			        "ConceptualEntity": "ModeloDescuentos"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "modelo_descuento": {
-			          "Target": {
-			            "Entity": "modelo_descuento"
-			          }
-			        },
-			        "modelo_descuento.r_2": {
-			          "Target": {
-			            "Entity": "modelo_descuento.r_2"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "modelo_descuento"
-			            },
-			            "Object": {
-			              "Role": "modelo_descuento.r_2"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "modelo_descuentos_have_r_2"
-			        }
-			      ]
-			    },
-			    "modelo_descuento_has_observacione": {
-			      "Binding": {
-			        "ConceptualEntity": "ModeloDescuentos"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "modelo_descuento": {
-			          "Target": {
-			            "Entity": "modelo_descuento"
-			          }
-			        },
-			        "modelo_descuento.observacione": {
-			          "Target": {
-			            "Entity": "modelo_descuento.observacione"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "modelo_descuento"
-			            },
-			            "Object": {
-			              "Role": "modelo_descuento.observacione"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "modelo_descuentos_have_observaciones"
-			        }
-			      ]
-			    },
-			    "modelo_descuento_has_ic_95_superior": {
-			      "Binding": {
-			        "ConceptualEntity": "ModeloDescuentos"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "modelo_descuento": {
-			          "Target": {
-			            "Entity": "modelo_descuento"
-			          }
-			        },
-			        "modelo_descuento.ic_95_superior": {
-			          "Target": {
-			            "Entity": "modelo_descuento.ic_95_superior"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "modelo_descuento"
-			            },
-			            "Object": {
-			              "Role": "modelo_descuento.ic_95_superior"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "modelo_descuentos_have_ic_95_superiors"
-			        },
-			        {
-			          "Adjective": {
-			            "Subject": {
-			              "Role": "modelo_descuento"
-			            },
-			            "Adjectives": [
-			              {
-			                "expensive": {
-			                  "State": "Generated"
-			                }
-			              }
-			            ],
-			            "Antonyms": [
-			              {
-			                "cheap": {
-			                  "State": "Generated"
-			                }
-			              }
-			            ],
-			            "Measurement": {
-			              "Role": "modelo_descuento.ic_95_superior"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "ic_95_superior_indicates_how_expensive_modelo_descuentos_are"
-			        }
-			      ]
-			    },
-			    "modelo_descuento_has_ic_95_inferior": {
-			      "Binding": {
-			        "ConceptualEntity": "ModeloDescuentos"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "modelo_descuento": {
-			          "Target": {
-			            "Entity": "modelo_descuento"
-			          }
-			        },
-			        "modelo_descuento.ic_95_inferior": {
-			          "Target": {
-			            "Entity": "modelo_descuento.ic_95_inferior"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "modelo_descuento"
-			            },
-			            "Object": {
-			              "Role": "modelo_descuento.ic_95_inferior"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "modelo_descuentos_have_ic_95_inferiors"
-			        },
-			        {
-			          "Adjective": {
-			            "Subject": {
-			              "Role": "modelo_descuento"
-			            },
-			            "Adjectives": [
-			              {
-			                "expensive": {
-			                  "State": "Generated"
-			                }
-			              }
-			            ],
-			            "Antonyms": [
-			              {
-			                "cheap": {
-			                  "State": "Generated"
-			                }
-			              }
-			            ],
-			            "Measurement": {
-			              "Role": "modelo_descuento.ic_95_inferior"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "ic_95_inferior_indicates_how_expensive_modelo_descuentos_are"
-			        }
-			      ]
-			    },
-			    "modelo_descuento_has_p_valor": {
-			      "Binding": {
-			        "ConceptualEntity": "ModeloDescuentos"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "modelo_descuento": {
-			          "Target": {
-			            "Entity": "modelo_descuento"
-			          }
-			        },
-			        "modelo_descuento.p_valor": {
-			          "Target": {
-			            "Entity": "modelo_descuento.p_valor"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "modelo_descuento"
-			            },
-			            "Object": {
-			              "Role": "modelo_descuento.p_valor"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "modelo_descuentos_have_p_valor"
-			        }
-			      ]
-			    },
-			    "modelo_descuento_has_error_estandar_cluster": {
-			      "Binding": {
-			        "ConceptualEntity": "ModeloDescuentos"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "modelo_descuento": {
-			          "Target": {
-			            "Entity": "modelo_descuento"
-			          }
-			        },
-			        "modelo_descuento.error_estandar_cluster": {
-			          "Target": {
-			            "Entity": "modelo_descuento.error_estandar_cluster"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "modelo_descuento"
-			            },
-			            "Object": {
-			              "Role": "modelo_descuento.error_estandar_cluster"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "modelo_descuentos_have_error_estandar_clusters"
-			        },
-			        {
-			          "Adjective": {
-			            "Subject": {
-			              "Role": "modelo_descuento"
-			            },
-			            "Adjectives": [
-			              {
-			                "expensive": {
-			                  "State": "Generated"
-			                }
-			              }
-			            ],
-			            "Antonyms": [
-			              {
-			                "cheap": {
-			                  "State": "Generated"
-			                }
-			              }
-			            ],
-			            "Measurement": {
-			              "Role": "modelo_descuento.error_estandar_cluster"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "error_estandar_cluster_indicates_how_expensive_modelo_descuentos_are"
-			        }
-			      ]
-			    },
-			    "modelo_descuento_has_coeficiente": {
-			      "Binding": {
-			        "ConceptualEntity": "ModeloDescuentos"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "modelo_descuento": {
-			          "Target": {
-			            "Entity": "modelo_descuento"
-			          }
-			        },
-			        "modelo_descuento.coeficiente": {
-			          "Target": {
-			            "Entity": "modelo_descuento.coeficiente"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "modelo_descuento"
-			            },
-			            "Object": {
-			              "Role": "modelo_descuento.coeficiente"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "modelo_descuentos_have_coeficientes"
-			        },
-			        {
-			          "Adjective": {
-			            "Subject": {
-			              "Role": "modelo_descuento"
-			            },
-			            "Adjectives": [
-			              {
-			                "expensive": {
-			                  "State": "Generated"
-			                }
-			              }
-			            ],
-			            "Antonyms": [
-			              {
-			                "cheap": {
-			                  "State": "Generated"
-			                }
-			              }
-			            ],
-			            "Measurement": {
-			              "Role": "modelo_descuento.coeficiente"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "coeficiente_indicates_how_expensive_modelo_descuentos_are"
-			        }
-			      ]
-			    },
-			    "modelo_descuento_has_termino": {
-			      "Binding": {
-			        "ConceptualEntity": "ModeloDescuentos"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "modelo_descuento": {
-			          "Target": {
-			            "Entity": "modelo_descuento"
-			          }
-			        },
-			        "modelo_descuento.termino": {
-			          "Target": {
-			            "Entity": "modelo_descuento.termino"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "modelo_descuento"
-			            },
-			            "Object": {
-			              "Role": "modelo_descuento.termino"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "modelo_descuentos_have_terminos"
-			        }
-			      ]
-			    },
-			    "modelo_descuento_has_modelo": {
-			      "Binding": {
-			        "ConceptualEntity": "ModeloDescuentos"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "modelo_descuento": {
-			          "Target": {
-			            "Entity": "modelo_descuento"
-			          }
-			        },
-			        "modelo_descuento.modelo": {
-			          "Target": {
-			            "Entity": "modelo_descuento.modelo"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "modelo_descuento"
-			            },
-			            "Object": {
-			              "Role": "modelo_descuento.modelo"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "modelo_descuentos_have_modelos"
 			        }
 			      ]
 			    },
@@ -10965,39 +11599,6 @@ cultureInfo es-PE
 			        }
 			      ]
 			    },
-			    "fact_venta_has_segment": {
-			      "Binding": {
-			        "ConceptualEntity": "FactVentas"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "fact_venta": {
-			          "Target": {
-			            "Entity": "fact_venta"
-			          }
-			        },
-			        "fact_venta.segment": {
-			          "Target": {
-			            "Entity": "fact_venta.segment"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "fact_venta"
-			            },
-			            "Object": {
-			              "Role": "fact_venta.segment"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "fact_ventas_have_segments"
-			        }
-			      ]
-			    },
 			    "fact_venta_has_customer_name": {
 			      "Binding": {
 			        "ConceptualEntity": "FactVentas"
@@ -11377,22 +11978,7 @@ cultureInfo es-PE
 			            "Entity": "entity__medida.coeficiente_por_pp"
 			          }
 			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "modelo_descuento"
-			            },
-			            "Object": {
-			              "Role": "entity__medida.coeficiente_por_pp"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "modelo_descuentos_have_coeficiente_por_pp"
-			        }
-			      ]
+			      }
 			    },
 			    "fact_venta_has_entity__medida_lectura_alto_valor": {
 			      "Binding": {
@@ -11575,22 +12161,7 @@ cultureInfo es-PE
 			            "Entity": "entity__medida.estado_control"
 			          }
 			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "control_pipeline"
-			            },
-			            "Object": {
-			              "Role": "entity__medida.estado_control"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "control_pipelines_have_estado_control"
-			        }
-			      ]
+			      }
 			    },
 			    "fact_venta_has_entity__medida_diferencia_lineas": {
 			      "Binding": {
@@ -11641,22 +12212,7 @@ cultureInfo es-PE
 			            "Entity": "entity__medida.diferencia_lineas"
 			          }
 			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "control_pipeline"
-			            },
-			            "Object": {
-			              "Role": "entity__medida.diferencia_lineas"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "control_pipelines_have_diferencia_lineas"
-			        }
-			      ]
+			      }
 			    },
 			    "fact_venta_has_entity__medida_diferencia_clientes": {
 			      "Binding": {
@@ -11707,22 +12263,7 @@ cultureInfo es-PE
 			            "Entity": "entity__medida.diferencia_clientes"
 			          }
 			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "control_pipeline"
-			            },
-			            "Object": {
-			              "Role": "entity__medida.diferencia_clientes"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "control_pipelines_have_diferencia_clientes"
-			        }
-			      ]
+			      }
 			    },
 			    "fact_venta_has_entity__medida_diferencia_pedidos": {
 			      "Binding": {
@@ -11773,22 +12314,7 @@ cultureInfo es-PE
 			            "Entity": "entity__medida.diferencia_pedidos"
 			          }
 			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "control_pipeline"
-			            },
-			            "Object": {
-			              "Role": "entity__medida.diferencia_pedidos"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "control_pipelines_have_diferencia_pedidos"
-			        }
-			      ]
+			      }
 			    },
 			    "fact_venta_has_entity__medida_diferencia_beneficio": {
 			      "Binding": {
@@ -11839,22 +12365,7 @@ cultureInfo es-PE
 			            "Entity": "entity__medida.diferencia_beneficio"
 			          }
 			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "control_pipeline"
-			            },
-			            "Object": {
-			              "Role": "entity__medida.diferencia_beneficio"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "control_pipelines_have_diferencia_beneficio"
-			        }
-			      ]
+			      }
 			    },
 			    "fact_venta_has_entity__medida_diferencia_ventas": {
 			      "Binding": {
@@ -11905,22 +12416,7 @@ cultureInfo es-PE
 			            "Entity": "entity__medida.diferencia_ventas"
 			          }
 			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "control_pipeline"
-			            },
-			            "Object": {
-			              "Role": "entity__medida.diferencia_ventas"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "control_pipelines_have_diferencia_ventas"
-			        }
-			      ]
+			      }
 			    },
 			    "modelo_descuento_has_entity__medida_p_valor_texto": {
 			      "Binding": {
@@ -11938,22 +12434,7 @@ cultureInfo es-PE
 			            "Entity": "entity__medida.p_valor_texto"
 			          }
 			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "modelo_descuento"
-			            },
-			            "Object": {
-			              "Role": "entity__medida.p_valor_texto"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "modelo_descuentos_have_p_valor_texto"
-			        }
-			      ]
+			      }
 			    },
 			    "modelo_descuento_has_entity__medida_lectura_descuento": {
 			      "Binding": {
@@ -11971,22 +12452,7 @@ cultureInfo es-PE
 			            "Entity": "entity__medida.lectura_descuento"
 			          }
 			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "modelo_descuento"
-			            },
-			            "Object": {
-			              "Role": "entity__medida.lectura_descuento"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "modelo_descuentos_have_lectura_descuento"
-			        }
-			      ]
+			      }
 			    },
 			    "modelo_descuento_has_entity__medida_p_valor": {
 			      "Binding": {
@@ -12004,22 +12470,7 @@ cultureInfo es-PE
 			            "Entity": "entity__medida.p_valor"
 			          }
 			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "modelo_descuento"
-			            },
-			            "Object": {
-			              "Role": "entity__medida.p_valor"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "modelo_descuentos_have_p_valor1"
-			        }
-			      ]
+			      }
 			    },
 			    "modelo_descuento_has_entity__medida_IC_95_superior": {
 			      "Binding": {
@@ -12037,22 +12488,7 @@ cultureInfo es-PE
 			            "Entity": "entity__medida.IC_95_superior"
 			          }
 			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "modelo_descuento"
-			            },
-			            "Object": {
-			              "Role": "entity__medida.IC_95_superior"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "modelo_descuentos_have_IC_95_superior"
-			        }
-			      ]
+			      }
 			    },
 			    "modelo_descuento_has_entity__medida_IC_95_inferior": {
 			      "Binding": {
@@ -12070,22 +12506,7 @@ cultureInfo es-PE
 			            "Entity": "entity__medida.IC_95_inferior"
 			          }
 			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "modelo_descuento"
-			            },
-			            "Object": {
-			              "Role": "entity__medida.IC_95_inferior"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "modelo_descuentos_have_IC_95_inferior"
-			        }
-			      ]
+			      }
 			    },
 			    "modelo_descuento_has_entity__medida_coeficiente_descuento": {
 			      "Binding": {
@@ -12103,22 +12524,7 @@ cultureInfo es-PE
 			            "Entity": "entity__medida.coeficiente_descuento"
 			          }
 			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "modelo_descuento"
-			            },
-			            "Object": {
-			              "Role": "entity__medida.coeficiente_descuento"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "modelo_descuentos_have_coeficiente_descuento"
-			        }
-			      ]
+			      }
 			    },
 			    "fact_venta_has_entity__medida_brecha_de_margen_pp": {
 			      "Binding": {
@@ -12400,22 +12806,7 @@ cultureInfo es-PE
 			            "Entity": "entity__medida.estabilidad_ARI_k_óptimo"
 			          }
 			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "evaluacion_K_mean"
-			            },
-			            "Object": {
-			              "Role": "entity__medida.estabilidad_ARI_k_óptimo"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "evaluacion_K_means_have_estabilidad_ARI_k_óptimo"
-			        }
-			      ]
+			      }
 			    },
 			    "evaluacion_K_mean_has_entity__medida_silhouette_k_óptimo": {
 			      "Binding": {
@@ -12433,22 +12824,7 @@ cultureInfo es-PE
 			            "Entity": "entity__medida.silhouette_k_óptimo"
 			          }
 			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "evaluacion_K_mean"
-			            },
-			            "Object": {
-			              "Role": "entity__medida.silhouette_k_óptimo"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "evaluacion_K_means_have_silhouette_k_óptimo"
-			        }
-			      ]
+			      }
 			    },
 			    "evaluacion_K_mean_has_entity__medida_k_óptimo": {
 			      "Binding": {
@@ -12466,22 +12842,7 @@ cultureInfo es-PE
 			            "Entity": "entity__medida.k_óptimo"
 			          }
 			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "evaluacion_K_mean"
-			            },
-			            "Object": {
-			              "Role": "entity__medida.k_óptimo"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "evaluacion_K_means_have_k_óptimo"
-			        }
-			      ]
+			      }
 			    },
 			    "fact_venta_has_entity__medida_índice_monetary_vs_media": {
 			      "Binding": {
@@ -14166,7 +14527,7 @@ cultureInfo es-PE
 			        }
 			      ]
 			    },
-			    "fact_venta_has_entity__medida_beneficio": {
+			    "fact_venta_has_entity__medida_beneficio_neto": {
 			      "Binding": {
 			        "ConceptualEntity": "FactVentas"
 			      },
@@ -14177,9 +14538,9 @@ cultureInfo es-PE
 			            "Entity": "fact_venta"
 			          }
 			        },
-			        "entity__medida.beneficio": {
+			        "entity__medida.beneficio_neto": {
 			          "Target": {
-			            "Entity": "entity__medida.beneficio"
+			            "Entity": "entity__medida.beneficio_neto"
 			          }
 			        }
 			      },
@@ -14190,12 +14551,12 @@ cultureInfo es-PE
 			              "Role": "fact_venta"
 			            },
 			            "Object": {
-			              "Role": "entity__medida.beneficio"
+			              "Role": "entity__medida.beneficio_neto"
 			            }
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "fact_ventas_have_beneficio"
+			          "ID": "fact_ventas_have_beneficio_neto"
 			        }
 			      ]
 			    },
@@ -14442,66 +14803,20 @@ cultureInfo es-PE
 			        }
 			      ]
 			    },
-			    "select_KPI_is_named_select_KPI": {
+			    "fact_venta_has_entity__medida_acumulado_subcategoria": {
 			      "Binding": {
-			        "ConceptualEntity": "Select KPI"
+			        "ConceptualEntity": "FactVentas"
 			      },
 			      "State": "Generated",
 			      "Roles": {
-			        "select_KPI": {
+			        "fact_venta": {
 			          "Target": {
-			            "Entity": "select_KPI"
+			            "Entity": "fact_venta"
 			          }
 			        },
-			        "select_KPI.select_KPI": {
+			        "entity__medida.acumulado_subcategoria": {
 			          "Target": {
-			            "Entity": "select_KPI.select_KPI"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Name": {
-			            "Subject": {
-			              "Role": "select_KPI"
-			            },
-			            "Name": {
-			              "Role": "select_KPI.select_KPI"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "select_KPIs_are_names_IDs_of_select_KPIs"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "select_KPI"
-			            },
-			            "Object": {
-			              "Role": "select_KPI.select_KPI"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "select_KPIs_have_select_KPIs"
-			        }
-			      ]
-			    },
-			    "parametros_modelo_has_silhouette": {
-			      "Binding": {
-			        "ConceptualEntity": "ParametrosModelo"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "parametros_modelo": {
-			          "Target": {
-			            "Entity": "parametros_modelo"
-			          }
-			        },
-			        "parametros_modelo.silhouette": {
-			          "Target": {
-			            "Entity": "parametros_modelo.silhouette"
+			            "Entity": "entity__medida.acumulado_subcategoria"
 			          }
 			        }
 			      },
@@ -14509,147 +14824,15 @@ cultureInfo es-PE
 			        {
 			          "Attribute": {
 			            "Subject": {
-			              "Role": "parametros_modelo"
+			              "Role": "fact_venta"
 			            },
 			            "Object": {
-			              "Role": "parametros_modelo.silhouette"
+			              "Role": "entity__medida.acumulado_subcategoria"
 			            }
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "parametros_modelos_have_silhouettes"
-			        }
-			      ]
-			    },
-			    "parametros_modelo_has_stability_ari": {
-			      "Binding": {
-			        "ConceptualEntity": "ParametrosModelo"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "parametros_modelo": {
-			          "Target": {
-			            "Entity": "parametros_modelo"
-			          }
-			        },
-			        "parametros_modelo.stability_ari": {
-			          "Target": {
-			            "Entity": "parametros_modelo.stability_ari"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "parametros_modelo"
-			            },
-			            "Object": {
-			              "Role": "parametros_modelo.stability_ari"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "parametros_modelos_have_stability_ari"
-			        }
-			      ]
-			    },
-			    "parametros_modelo_has_pca_variance": {
-			      "Binding": {
-			        "ConceptualEntity": "ParametrosModelo"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "parametros_modelo": {
-			          "Target": {
-			            "Entity": "parametros_modelo"
-			          }
-			        },
-			        "parametros_modelo.pca_variance": {
-			          "Target": {
-			            "Entity": "parametros_modelo.pca_variance"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "parametros_modelo"
-			            },
-			            "Object": {
-			              "Role": "parametros_modelo.pca_variance"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "parametros_modelos_have_pca_variances"
-			        }
-			      ]
-			    },
-			    "entity__medida_has_title_KPI_dinamico": {
-			      "Binding": {
-			        "ConceptualEntity": "_Medidas"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "entity__medida": {
-			          "Target": {
-			            "Entity": "entity__medida"
-			          }
-			        },
-			        "entity__medida.title_KPI_dinamico": {
-			          "Target": {
-			            "Entity": "entity__medida.title_KPI_dinamico"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "entity__medida"
-			            },
-			            "Object": {
-			              "Role": "entity__medida.title_KPI_dinamico"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "Phrasing_medidas_have_title_KPI_dinamico"
-			        }
-			      ]
-			    },
-			    "dim_cliente_has_entity__medida_color_segmento": {
-			      "Binding": {
-			        "ConceptualEntity": "DimCliente"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "dim_cliente": {
-			          "Target": {
-			            "Entity": "dim_cliente"
-			          }
-			        },
-			        "entity__medida.color_segmento": {
-			          "Target": {
-			            "Entity": "entity__medida.color_segmento"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "dim_cliente"
-			            },
-			            "Object": {
-			              "Role": "entity__medida.color_segmento"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "dim_clientes_have_color_segmento"
+			          "ID": "fact_ventas_have__acumulado_subcategoria"
 			        }
 			      ]
 			    },

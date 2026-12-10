@@ -11,7 +11,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
+annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling","DaxQueryView_Desktop"]
 
 annotation PBI_QueryOrder = ["FactVentas","DimProducto","DimCliente","DimFecha","ModeloDescuentos","EvaluacionKMeans","ControlPipeline","ParametrosModelo","RutaDatos"]
 
@@ -25,6 +25,8 @@ ref table EvaluacionKMeans
 ref table ControlPipeline
 ref table ParametrosModelo
 ref table 'Select KPI'
+ref table 'Puente rentabilidad'
+ref table IconsCatalog
 
 ref cultureInfo es-PE
 

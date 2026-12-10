@@ -41,7 +41,7 @@ table 'Select KPI'
 		source =
 				{
 				    ("Total Ventas", NAMEOF('_Medidas'[Total Ventas]), 0),
-				    ("Beneficio", NAMEOF('_Medidas'[Beneficio]), 1),
+				    ("Beneficio", NAMEOF('_Medidas'[Beneficio neto]), 1),
 				    ("Cantidad", NAMEOF('_Medidas'[Cantidad]), 2)
 				}
 

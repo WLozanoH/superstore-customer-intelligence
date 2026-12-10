@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "4a999c099b3d5f8cb566",
+  "position": {
+    "x": 1222,
+    "y": 374,
+    "z": 4000,
+    "height": 670,
+    "width": 652
+  },
+  "visualGroup": {
+    "displayName": "Lado derecho",
+    "groupMode": "ScaleMode"
+  }
+}

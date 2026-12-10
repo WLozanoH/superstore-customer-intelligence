@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "5a5a5a414e4a59f7c735",
+  "position": {
+    "x": 36.111111111111114,
+    "y": 21.486880466472304,
+    "z": 2000,
+    "height": 316.44314868804662,
+    "width": 597.83950617283949
+  },
+  "visualGroup": {
+    "displayName": "Grupo derecho",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "4a999c099b3d5f8cb566"
+}

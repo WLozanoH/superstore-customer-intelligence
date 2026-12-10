@@ -42,11 +42,12 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Beneficio"
+                  "Property": "Total Ventas"
                 }
               },
-              "queryRef": "_Medidas.Beneficio",
-              "nativeQueryRef": "Beneficio"
+              "queryRef": "_Medidas.Total Ventas",
+              "nativeQueryRef": "Ventas",
+              "displayName": "Ventas"
             },
             {
               "field": {
@@ -56,12 +57,12 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Total Ventas"
+                  "Property": "Margen %"
                 }
               },
-              "queryRef": "_Medidas.Total Ventas",
-              "nativeQueryRef": "Ventas",
-              "displayName": "Ventas"
+              "queryRef": "_Medidas.Margen %",
+              "nativeQueryRef": "Margen ganancia %",
+              "displayName": "Margen ganancia %"
             },
             {
               "field": {
@@ -139,13 +140,69 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "71D"
+                  "Value": "4D"
                 }
               }
             }
           },
           "selector": {
             "metadata": "DimCliente.Segmento"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "91.51787999110022D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Total Ventas"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "104.03076257713886D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Margen %"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "75.78847002140968D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Pedidos"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "55.35692367811822D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Cantidad"
           }
         }
       ],
@@ -199,19 +256,6 @@
                 }
               }
             }
-          }
-        },
-        {
-          "properties": {},
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ],
-            "metadata": "_Medidas.Beneficio"
           }
         }
       ],

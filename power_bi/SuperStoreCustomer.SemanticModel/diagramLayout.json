@@ -4,7 +4,7 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 8.5034931378984489,
+        "x": 1113.9108843421459,
         "y": 0
       },
       "nodes": [
@@ -134,6 +134,30 @@
           "nodeLineageTag": "d15d3bde-1fd1-4fb1-9453-6cd124d17088",
           "size": {
             "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2461.0345393421458,
+            "y": 298.43468039649292
+          },
+          "nodeIndex": "Puente rentabilidad",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2695.0345393421458,
+            "y": 298.43468039649292
+          },
+          "nodeIndex": "IconsCatalog",
+          "size": {
+            "height": 200,
             "width": 234
           },
           "zIndex": 0

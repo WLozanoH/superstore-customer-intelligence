@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "b34b092ecff88c4bb077",
   "position": {
-    "x": 435.5,
-    "y": 192,
-    "z": 9000,
+    "x": 373.5,
+    "y": 0,
+    "z": 3000,
     "height": 164,
     "width": 316,
-    "tabOrder": 2000
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Beneficio"
+                  "Property": "Beneficio neto"
                 }
               },
               "queryRef": "_Medidas.Beneficio",
-              "nativeQueryRef": "Beneficio"
+              "nativeQueryRef": "Beneficio neto"
             }
           ]
         }
@@ -186,5 +186,6 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  }
+  },
+  "parentGroupName": "8777c2517410cdd8a79d"
 }

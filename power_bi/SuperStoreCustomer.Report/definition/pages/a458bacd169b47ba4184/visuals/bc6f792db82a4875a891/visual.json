@@ -23,7 +23,7 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Beneficio"
+                  "Property": "Beneficio neto"
                 }
               },
               "queryRef": "_Medidas.Beneficio",
