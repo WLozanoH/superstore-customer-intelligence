@@ -33,3 +33,5 @@ scratch/
 
 # Artefactos locales de Power BI
 power_bi/**/.pbi/
+power_bi/**/DAXQueries/
+power_bi/docs/metrics-gallery/
