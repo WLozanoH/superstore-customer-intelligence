@@ -127,6 +127,7 @@ table FactVentas
 
 	column category
 		dataType: string
+		isHidden
 		lineageTag: b0a0f4b1-4143-438c-9bd5-392e6d3c7c35
 		summarizeBy: none
 		sourceColumn: category
@@ -135,6 +136,7 @@ table FactVentas
 
 	column sub_category
 		dataType: string
+		isHidden
 		lineageTag: be66b231-2296-4eec-9c34-1d8d73d78075
 		summarizeBy: none
 		sourceColumn: sub_category

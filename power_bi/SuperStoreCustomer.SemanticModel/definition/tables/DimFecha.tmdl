@@ -87,6 +87,15 @@ table DimFecha
 
 		changedProperty = IsHidden
 
+	column MesCorto = FORMAT(DimFecha[Date], "MMM", "es-ES")
+		lineageTag: 3725d7eb-dbb0-486c-a465-fdc2b6061092
+		summarizeBy: none
+		sortByColumn: Mes
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
 	partition DimFecha = m
 		mode: import
 		source =
