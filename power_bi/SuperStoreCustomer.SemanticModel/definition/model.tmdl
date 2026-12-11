@@ -13,7 +13,7 @@ annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling","DaxQueryView_Desktop"]
 
-annotation PBI_QueryOrder = ["FactVentas","DimProducto","DimCliente","DimFecha","ModeloDescuentos","EvaluacionKMeans","ControlPipeline","ParametrosModelo","RutaDatos"]
+annotation PBI_QueryOrder = ["FactVentas","DimProducto","DimCliente","DimFecha","ModeloDescuentos","EvaluacionKMeans","ControlPipeline","ParametrosModelo","RutaDatos","ControlActualizacion"]
 
 ref table _Medidas
 ref table FactVentas
@@ -27,6 +27,7 @@ ref table ParametrosModelo
 ref table 'Select KPI'
 ref table 'Puente rentabilidad'
 ref table IconsCatalog
+ref table ControlActualizacion
 
 ref cultureInfo es-PE
 
