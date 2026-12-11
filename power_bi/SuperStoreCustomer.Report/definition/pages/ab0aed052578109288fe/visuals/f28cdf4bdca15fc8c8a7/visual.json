@@ -3,14 +3,16 @@
   "name": "f28cdf4bdca15fc8c8a7",
   "position": {
     "x": 0,
-    "y": 0,
+    "y": 1.9533527696792987,
     "z": 1000,
-    "height": 316.44314868804662,
-    "width": 597.83950617283949
+    "height": 267.60932944606412,
+    "width": 597.83950617283949,
+    "tabOrder": 1000
   },
   "visualGroup": {
     "displayName": "top5",
     "groupMode": "ScaleMode"
   },
-  "parentGroupName": "5a5a5a414e4a59f7c735"
+  "parentGroupName": "5a5a5a414e4a59f7c735",
+  "isHidden": true
 }

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "ef0b3d542135d20cee8a",
+  "position": {
+    "x": 16.752322781107789,
+    "y": 11.578347578347595,
+    "z": 3000,
+    "height": 170.78062678062679,
+    "width": 300.14578316151466,
+    "tabOrder": 0
+  },
+  "visualGroup": {
+    "displayName": "texto superior",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "6eaa541abe0f56f20b2c"
+}

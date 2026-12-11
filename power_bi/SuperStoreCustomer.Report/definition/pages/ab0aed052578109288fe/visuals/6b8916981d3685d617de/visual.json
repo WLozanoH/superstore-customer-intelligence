@@ -5,13 +5,13 @@
     "x": 0,
     "y": 0,
     "z": 0,
-    "height": 314.48979591836735,
-    "width": 597.83950617283949
+    "height": 267.60932944606412,
+    "width": 597.83950617283949,
+    "tabOrder": 0
   },
   "visualGroup": {
     "displayName": "bottom5",
     "groupMode": "ScaleMode"
   },
-  "parentGroupName": "5a5a5a414e4a59f7c735",
-  "isHidden": true
+  "parentGroupName": "5a5a5a414e4a59f7c735"
 }

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "6f8a43e6bb6cd5bb6101",
+  "position": {
+    "x": 349.07122508450874,
+    "y": 9.2592592473497426,
+    "z": 2000,
+    "height": 92,
+    "width": 256,
+    "tabOrder": 9000
+  },
+  "visualGroup": {
+    "displayName": "filtros kpi",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "f27a30367a9e2c7e9f2c"
+}

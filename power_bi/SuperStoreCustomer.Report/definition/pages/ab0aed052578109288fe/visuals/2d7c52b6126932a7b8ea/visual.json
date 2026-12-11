@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "2d7c52b6126932a7b8ea",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 500,
+    "height": 1080.3675873805471,
+    "width": 1920.0502683597329,
+    "tabOrder": 5000
+  },
+  "visualGroup": {
+    "displayName": "Base proyecto",
+    "groupMode": "ScaleMode"
+  }
+}

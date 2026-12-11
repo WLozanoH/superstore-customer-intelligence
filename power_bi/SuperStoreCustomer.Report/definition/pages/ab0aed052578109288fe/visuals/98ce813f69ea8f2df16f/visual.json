@@ -2,9 +2,9 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "98ce813f69ea8f2df16f",
   "position": {
-    "x": 1714,
-    "y": 384,
-    "z": 8000,
+    "x": 118,
+    "y": 0,
+    "z": 1000,
     "height": 44,
     "width": 132,
     "tabOrder": 7000
@@ -120,5 +120,6 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  }
+  },
+  "parentGroupName": "99fdf7d3100be160547a"
 }

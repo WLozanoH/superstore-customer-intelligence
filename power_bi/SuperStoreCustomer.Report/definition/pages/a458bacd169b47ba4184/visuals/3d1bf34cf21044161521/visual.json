@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "3d1bf34cf21044161521",
+  "position": {
+    "x": 15.07122508450874,
+    "y": 9.2592592473497426,
+    "z": 1000,
+    "height": 44,
+    "width": 322,
+    "tabOrder": 10000
+  },
+  "visualGroup": {
+    "displayName": "filtro categoria",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "f27a30367a9e2c7e9f2c"
+}

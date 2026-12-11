@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "2dbf0d19b25858b385e7",
+  "position": {
+    "x": 62,
+    "y": 202,
+    "z": 5000,
+    "height": 160,
+    "width": 1812,
+    "tabOrder": 2000
+  },
+  "visualGroup": {
+    "displayName": "TarjetasHTML",
+    "groupMode": "ScaleMode"
+  }
+}

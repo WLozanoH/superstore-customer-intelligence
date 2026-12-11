@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "99fdf7d3100be160547a",
+  "position": {
+    "x": 374,
+    "y": 10,
+    "z": 3000,
+    "height": 50,
+    "width": 250,
+    "tabOrder": 13003
+  },
+  "visualGroup": {
+    "displayName": "filtroRegion",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "4a999c099b3d5f8cb566"
+}

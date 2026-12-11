@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "ffe27d24139dcbb21f96",
+  "position": {
+    "x": 0,
+    "y": 1.6320613542836508,
+    "z": 0,
+    "height": 31.00916573138792,
+    "width": 117.35789609053518
+  },
+  "visualGroup": {
+    "displayName": "aumento",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "806bfd6972d7a0c22dc1"
+}

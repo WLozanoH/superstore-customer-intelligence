@@ -2,12 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "b010f0c4c459ec654ccb",
   "position": {
-    "x": 272,
-    "y": 648,
+    "x": 0,
+    "y": 0,
     "z": 0,
-    "height": 320,
-    "width": 880,
-    "tabOrder": 0
+    "height": 581.66666666666674,
+    "width": 576.66666666666674
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -42,11 +41,28 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Margen %"
+                  "Property": "Total Ventas"
                 }
               },
-              "queryRef": "_Medidas.Margen %",
-              "nativeQueryRef": "Margen %"
+              "queryRef": "_Medidas.Total Ventas",
+              "nativeQueryRef": "Total Ventas",
+              "displayName": "Total Ventas"
+            }
+          ],
+          "fieldParameters": [
+            {
+              "parameterExpr": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Select KPI"
+                    }
+                  },
+                  "Property": "Select KPI"
+                }
+              },
+              "index": 0,
+              "length": 1
             }
           ]
         }
@@ -61,12 +77,13 @@
                     "Entity": "_Medidas"
                   }
                 },
-                "Property": "Margen %"
+                "Property": "Total Ventas"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
-        ]
+        ],
+        "isDefaultSort": true
       }
     },
     "objects": {
@@ -170,6 +187,37 @@
             }
           }
         }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Medidas"
+                        }
+                      },
+                      "Property": "Color categoria-Subcategoria"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ]
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -186,7 +234,18 @@
             "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "50D"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E1E1E1'"
+                    }
+                  }
                 }
               }
             }
@@ -245,8 +304,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Las 8 subcategorías con menor margen'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Title KPI dinamico pag 2"
                 }
               }
             },
@@ -280,14 +344,28 @@
             }
           }
         }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "drillFilterOtherVisuals": true
   },
+  "parentGroupName": "87f405d1ebd15d0d5e26",
   "filterConfig": {
     "filters": [
       {
-        "name": "Filter46306939f7012cb2fa19",
+        "name": "4a1d36295ef004c3040b",
         "field": {
           "Column": {
             "Expression": {
@@ -298,95 +376,21 @@
             "Property": "Subcategoría"
           }
         },
-        "type": "TopN",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "subquery",
-              "Expression": {
-                "Subquery": {
-                  "Query": {
-                    "Version": 2,
-                    "From": [
-                      {
-                        "Name": "f",
-                        "Entity": "DimProducto",
-                        "Type": 0
-                      },
-                      {
-                        "Name": "_",
-                        "Entity": "_Medidas",
-                        "Type": 0
-                      }
-                    ],
-                    "Select": [
-                      {
-                        "Column": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Source": "f"
-                            }
-                          },
-                          "Property": "Subcategoría"
-                        },
-                        "Name": "field"
-                      }
-                    ],
-                    "OrderBy": [
-                      {
-                        "Direction": 1,
-                        "Expression": {
-                          "Measure": {
-                            "Expression": {
-                              "SourceRef": {
-                                "Source": "_"
-                              }
-                            },
-                            "Property": "Margen %"
-                          }
-                        }
-                      }
-                    ],
-                    "Top": 8
-                  }
-                }
-              },
-              "Type": 2
-            },
-            {
-              "Name": "f",
-              "Entity": "DimProducto",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "f"
-                          }
-                        },
-                        "Property": "Subcategoría"
-                      }
-                    }
-                  ],
-                  "Table": {
-                    "SourceRef": {
-                      "Source": "subquery"
-                    }
-                  }
-                }
+        "type": "Categorical"
+      },
+      {
+        "name": "c3b00f73c41a3d3864e0",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
               }
-            }
-          ]
+            },
+            "Property": "Total Ventas"
+          }
         },
-        "howCreated": "User"
+        "type": "Advanced"
       }
     ]
   }
