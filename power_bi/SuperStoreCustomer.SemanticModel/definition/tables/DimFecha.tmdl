@@ -116,3 +116,5 @@ table DimFecha
 				in
 				    FinDeSemana
 
+	annotation PBI_ResultType = Table
+

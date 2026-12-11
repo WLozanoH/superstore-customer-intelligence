@@ -161,6 +161,19 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2929.0345393421458,
+            "y": 346.43468039649292
+          },
+          "nodeIndex": "ControlActualizacion",
+          "nodeLineageTag": "3026ba3f-53ce-4d8d-bea9-8254f444568f",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "Todas las tablas",

@@ -245,3 +245,5 @@ table DimCliente
 				in
 				    Rentabilidad
 
+	annotation PBI_ResultType = Table
+

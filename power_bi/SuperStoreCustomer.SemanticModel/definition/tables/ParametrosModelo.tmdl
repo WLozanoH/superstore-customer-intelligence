@@ -79,3 +79,5 @@ table ParametrosModelo
 				in
 				    Tipos
 
+	annotation PBI_ResultType = Table
+

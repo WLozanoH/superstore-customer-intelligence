@@ -215,3 +215,5 @@ table FactVentas
 				in
 				    Tipos
 
+	annotation PBI_ResultType = Table
+

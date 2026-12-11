@@ -123,3 +123,5 @@ table ModeloDescuentos
 
 	changedProperty = IsHidden
 
+	annotation PBI_ResultType = Table
+

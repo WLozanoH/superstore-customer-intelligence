@@ -65,3 +65,5 @@ table DimProducto
 				in
 				    Limpieza
 
+	annotation PBI_ResultType = Table
+
