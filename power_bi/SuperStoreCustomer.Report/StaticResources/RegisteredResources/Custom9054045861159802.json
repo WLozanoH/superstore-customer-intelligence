@@ -21,6 +21,12 @@
             },
             "transparency": 0
           }
+        ],
+        "pageSize": [
+          {
+            "pageSizeTypes": "Custom",
+            "pageSizeWidth": 1920
+          }
         ]
       }
     },
