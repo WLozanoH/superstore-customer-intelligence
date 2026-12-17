@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "bda5e8f32c8307128aa0",
+  "position": {
+    "x": 26.741603892027538,
+    "y": 303.81847884460933,
+    "z": 0,
+    "height": 38.83161086700909,
+    "width": 83.288135593220346,
+    "tabOrder": 2000
+  },
+  "visualGroup": {
+    "displayName": "linea avance",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "cc3c512d26360e2e9dde"
+}

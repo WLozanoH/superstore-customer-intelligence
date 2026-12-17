@@ -2,30 +2,78 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
   "items": [
     {
-      "name": "85b3a0339c5e90af40fc",
-      "displayName": "ProfitByState",
+      "name": "42bc46c685910a51d037",
+      "displayName": "ProfitbyState",
       "children": [
         "1f0af87040a4ee48ba94",
         "06be5b0c488c4bd1a329"
       ]
     },
     {
-      "name": "99ea717b4663746946a3",
-      "displayName": "Tutorial",
+      "name": "4540d31e83d7a0d423d1",
+      "displayName": "Resumen ejecutivo",
       "children": [
         "c396fb57a42f4489f0dc",
         "7b09683e10b2bd31d74f",
         "6ae3bd2df7266418b039",
         "0857f0209f850b9ccece",
         "44dfc381aa6886fb608b",
-        "af446c6dfa3ced4189c0"
+        "af446c6dfa3ced4189c0",
+        "76ce1f1ed5cc54922fa2",
+        "6daecd31576758fd92b4"
       ]
     },
     {
-      "name": "76ce1f1ed5cc54922fa2"
+      "name": "99efa44bff963defb900",
+      "displayName": "Rentabilidad Comercial",
+      "children": [
+        "bd4987e315d5553b1e2c",
+        "049b473e81f032366c3b",
+        "3d859d0988a0845d18cf",
+        "d8badbe7c06d81ab9beb",
+        "e657c15dff87b649aa85",
+        "4b7276fc2b531ac266af",
+        "e45b32612ea20057455f",
+        "68ab3f8e7e7ee7709273"
+      ]
     },
     {
-      "name": "6daecd31576758fd92b4"
+      "name": "42ac2e80b7513f879b85",
+      "displayName": "Clientes y valor",
+      "children": [
+        "5801bf591f499717d064",
+        "fa62bbc869863f6b72df",
+        "9e755c02f4dd86c298a1",
+        "c515e9d42be2f2739af5",
+        "216048673d814801bb04",
+        "57166daec4e2b3122246",
+        "c55be310bdfbf0cdee2d",
+        "29c98f40c6f53acb1f64"
+      ]
+    },
+    {
+      "name": "2affe6e0560f53c7c345"
+    },
+    {
+      "name": "8f94362a21ac59d371ca"
+    },
+    {
+      "name": "3ae1e562052ef46530d8"
+    },
+    {
+      "name": "4862aac9136b300bee82"
+    },
+    {
+      "name": "a19c54773912bd72c6b3"
+    },
+    {
+      "name": "3c7a1dd027482fc0a992"
+    },
+    {
+      "name": "fe1c7bb7e10a15f49d38"
+    },
+    {
+      "name": "790c20d5c583e365222f"
     }
   ]
 }

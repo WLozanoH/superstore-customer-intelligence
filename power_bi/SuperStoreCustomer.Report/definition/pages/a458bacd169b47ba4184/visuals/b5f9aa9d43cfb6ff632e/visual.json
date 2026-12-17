@@ -5,9 +5,9 @@
     "x": 0,
     "y": 0,
     "z": 0,
-    "height": 1080.3675873805471,
-    "width": 1920.0502683597329,
-    "tabOrder": 7000
+    "height": 1080,
+    "width": 1920,
+    "tabOrder": 0
   },
   "visualGroup": {
     "displayName": "Base proyecto",

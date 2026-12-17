@@ -174,6 +174,32 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3163.0345393421458,
+            "y": 322.43468039649292
+          },
+          "nodeIndex": "KPI Clientes y valor",
+          "nodeLineageTag": "834e0401-c539-4ef4-b720-585eb87b03fc",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3397.0345393421458,
+            "y": 322.43468039649292
+          },
+          "nodeIndex": "KPI Operaciones",
+          "nodeLineageTag": "1887883d-d980-4a57-b9ae-8468896b1c41",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "Todas las tablas",

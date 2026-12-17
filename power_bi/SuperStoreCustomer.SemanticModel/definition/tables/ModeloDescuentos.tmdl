@@ -33,7 +33,7 @@ table ModeloDescuentos
 	column coeficiente
 		dataType: double
 		isHidden
-		formatString: US$ #,##0.00
+		formatString: 0.00
 		lineageTag: a957f98c-d1df-43be-9cac-c4f8f5227c3e
 		summarizeBy: none
 		sourceColumn: coeficiente
@@ -43,7 +43,7 @@ table ModeloDescuentos
 	column error_estandar_cluster
 		dataType: double
 		isHidden
-		formatString: US$ #,##0.00
+		formatString: 0.00
 		lineageTag: e31fafa2-6315-4598-a927-b7098ffd9a8a
 		summarizeBy: none
 		sourceColumn: error_estandar_cluster
@@ -53,7 +53,7 @@ table ModeloDescuentos
 	column p_valor
 		dataType: double
 		isHidden
-		formatString: 0.00E+00
+		formatString: 0.0000
 		lineageTag: 6a6da06e-4a45-4a95-a7ca-cb34846d2107
 		summarizeBy: none
 		sourceColumn: p_valor
@@ -63,7 +63,7 @@ table ModeloDescuentos
 	column ic_95_inferior
 		dataType: double
 		isHidden
-		formatString: US$ #,##0.00
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		lineageTag: 26165b26-4a37-42c8-a604-eae83def2243
 		summarizeBy: none
 		sourceColumn: ic_95_inferior
@@ -73,12 +73,14 @@ table ModeloDescuentos
 	column ic_95_superior
 		dataType: double
 		isHidden
-		formatString: US$ #,##0.00
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		lineageTag: ce3f49f0-fc18-46f1-bd4a-2abfd65dd942
 		summarizeBy: none
 		sourceColumn: ic_95_superior
 
 		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-US"}
 
 	column observaciones
 		dataType: int64

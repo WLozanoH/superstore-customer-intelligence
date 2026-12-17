@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "5fea324f165cb17daaec",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "height": 363.66935483870975,
+    "width": 395
+  },
+  "visualGroup": {
+    "displayName": "tarjeta+triangulo",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "aa93b0e26fa708c3ba52"
+}

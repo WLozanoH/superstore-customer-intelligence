@@ -4,7 +4,7 @@
   "position": {
     "x": 48,
     "y": 10.285714285714334,
-    "z": 4000,
+    "z": 3500,
     "height": 41.428571428571431,
     "width": 285.71428571428572,
     "tabOrder": 5000
@@ -18,14 +18,78 @@
             "selectedBookmark": {
               "expr": {
                 "Literal": {
-                  "Value": "'06be5b0c488c4bd1a329'"
+                  "Value": "'1f0af87040a4ee48ba94'"
                 }
               }
             },
             "bookmarkGroup": {
               "expr": {
                 "Literal": {
-                  "Value": "'85b3a0339c5e90af40fc'"
+                  "Value": "'42bc46c685910a51d037'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "fill": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": -0.1
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 2,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "selected"
+          }
+        }
+      ],
+      "outline": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

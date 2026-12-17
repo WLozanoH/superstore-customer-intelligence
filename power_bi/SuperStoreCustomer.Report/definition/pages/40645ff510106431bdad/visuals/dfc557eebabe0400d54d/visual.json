@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "dfc557eebabe0400d54d",
+  "position": {
+    "x": 18.394557823129276,
+    "y": 30.999999999999986,
+    "z": 1000,
+    "height": 312,
+    "width": 430
+  },
+  "visualGroup": {
+    "displayName": "graficos mix",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "0c0447e833ca859f6f2f"
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "77f72a0d09b9ffde050a",
+  "position": {
+    "x": 197.25304359209321,
+    "y": 28.95457520617882,
+    "z": 5000,
+    "height": 157.44050268359734,
+    "width": 698.529126849064,
+    "tabOrder": 0
+  },
+  "visualGroup": {
+    "displayName": "Titulo pagina-Filtros",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "706021180ce45a69e281"
+}

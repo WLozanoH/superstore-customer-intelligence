@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Consulta los principales resultados comerciales de un vistazo.",
+                    "value": "Color verde indica ganancias y color rojo,  pérdidas. Puedes filtrar por categoría, subcategoría y los principales indicadores",
                     "textStyle": {
                       "fontSize": "14pt",
                       "color": "#999999"

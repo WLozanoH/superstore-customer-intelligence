@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "c5706dcf4651aae5bf3f",
+  "position": {
+    "x": 0,
+    "y": 177.91875133381913,
+    "z": 2000,
+    "height": 191.31589778898794,
+    "width": 250.5156765676567
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Compara la velocidad de cada modo de envío. Usa el selector 'Select KPI' para cambiar entre días promedio, % de pedidos, margen o ventas. Menos días = mejor servicio al cliente.",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#999999"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "ded01c1d8cf6482749e3"
+}

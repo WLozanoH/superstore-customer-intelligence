@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "91fb3f44219ef6638b43",
+  "position": {
+    "x": 0,
+    "y": 110.78646514458922,
+    "z": 2000,
+    "height": 135.53765987683562,
+    "width": 304.35699226985247,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Esta página analiza a 793 clientes: quienes generan más valor, cuántos son rentables y cómo se reparten por segmento RFM.",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#999999"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "64d908ed4340b9af90ce"
+}

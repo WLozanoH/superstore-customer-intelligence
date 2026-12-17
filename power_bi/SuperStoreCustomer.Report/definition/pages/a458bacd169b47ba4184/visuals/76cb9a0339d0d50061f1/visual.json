@@ -2,9 +2,9 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "76cb9a0339d0d50061f1",
   "position": {
-    "x": 969.40000000000009,
-    "y": 218,
-    "z": 5125,
+    "x": 953.40000000000009,
+    "y": 0.5,
+    "z": 2000,
     "height": 140,
     "width": 300,
     "tabOrder": 8000
@@ -48,6 +48,29 @@
         }
       ]
     },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Card Margen global'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "drillFilterOtherVisuals": true
-  }
+  },
+  "parentGroupName": "5a60485aae2e20e3df5b"
 }

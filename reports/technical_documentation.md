@@ -149,4 +149,4 @@ La integración continua ejecuta lint, formato, `--help` de la CLI y pruebas con
 
 ## Power BI
 
-La especificación de tablas, claves, medidas y páginas se mantiene en `dashboard/README.md`. El `.pbix` se incorporará cuando se construya y valide en Power BI Desktop.
+El dashboard está implementado como proyecto Power BI (`.pbip`) en `power_bi/`. La documentación operativa —páginas, KPIs, filtros, modelo, validación 52/52 y checklist de capturas— está en [`power_bi/README.md`](../power_bi/README.md); `dashboard/README.md` conserva el contrato de datos original.

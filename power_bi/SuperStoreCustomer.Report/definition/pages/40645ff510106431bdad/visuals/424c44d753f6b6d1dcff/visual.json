@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "424c44d753f6b6d1dcff",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "height": 1080,
+    "width": 1920,
+    "tabOrder": 2000
+  },
+  "visualGroup": {
+    "displayName": "Fondo-Dashboard",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "706021180ce45a69e281"
+}

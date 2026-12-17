@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "0f5ea622ea941a2e4aba",
+  "position": {
+    "x": 1392,
+    "y": 0,
+    "z": 5000,
+    "height": 130,
+    "width": 425.5,
+    "tabOrder": 2000
+  },
+  "visualGroup": {
+    "displayName": "Reset",
+    "groupMode": "ScaleMode"
+  }
+}

@@ -1,0 +1,1697 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.2.0/schema.json",
+  "displayName": "tuto1-pag3",
+  "name": "5801bf591f499717d064",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "f7b6ccb4f4d309c55bf5",
+      "0485c4597fd10f37676e",
+      "a8fe3b0697571ec05c89",
+      "36d0dae1257479d222b3",
+      "cc79e950d3b8634e3219",
+      "327d25595be6f83edb23",
+      "e17ccb488eeaf2931fd2",
+      "f0ed5d59cbd5d1cf3b2c",
+      "0d9937cb176f68a7b7dc",
+      "4e6b7a483a81f97ab4f8",
+      "64d908ed4340b9af90ce",
+      "43589f5c5d55fef408c2",
+      "91fb3f44219ef6638b43",
+      "cdb15c8a2f97b11e1c45",
+      "82285b02fcda9869e20a",
+      "591d76dcabbe6b1322d5",
+      "f00dd585cf5e745b52c7",
+      "c404564132530a3ba2fc",
+      "462fa5cd9721126ccef8",
+      "19ef9ded6adaa63d0936",
+      "1df20987b700997173ca",
+      "a9f827ccad8c76e44852",
+      "b6773117e77221ab14af",
+      "22bfd520af74d1e1d445",
+      "b2e452f019202a1f4fcc",
+      "d0fb12766e3998ad9f7e",
+      "cc3c512d26360e2e9dde",
+      "4ef56f33c620121f81c1",
+      "75ad22bded10b34db537",
+      "bda5e8f32c8307128aa0",
+      "d26aaf2f82d0c3239483",
+      "e101359287d68d0985dd",
+      "f9b8b2efc7981ec2e423",
+      "29f4be64dbdbfeb62a95",
+      "0722b38947abd05086e5",
+      "39fc4b48933b70c5989d",
+      "3ddcbd2ddd7bc704ff9b",
+      "67f346e1b45d31e673f4",
+      "693900dd8af8b4749fdf",
+      "b2653572b811cd8ed3ed",
+      "d5eb4acf5f417013b657",
+      "22d09962519bd6eb0810",
+      "4ee8828fb3af01a0f8e2",
+      "dc81967426b478ce837e",
+      "86b485bdc7a96f7edb63",
+      "9af6dfd4a4b300412ab0",
+      "5e66be46c900cca07624",
+      "2394e5799487667fb693",
+      "8e3dae9b590498c74d01",
+      "a6a77ede2a3c374b786f",
+      "fcc82cec6a1ba208da41",
+      "f4547a896737213ca1dc",
+      "65e4aa0fa30b0c4ba480",
+      "8cad8373ad990cf44df4",
+      "bf8eeda8bb1b3ac6c993",
+      "28ef18074bf2e3fa01b2",
+      "5e1fbd78f6212dfc8c2a",
+      "762766ac9d047cc970e5",
+      "78259480af12b1a00bc1",
+      "2892a972df3f578ffb42",
+      "356c895da9a8f9db8beb",
+      "6a6f162409e1ad2600c7",
+      "3619f0bb103f9bda3b9c",
+      "486f0ac7158b0493c0e9",
+      "a96d651b01b1c3e1d3ce",
+      "fa26c344dd7e4ad10f1d",
+      "dd84ae6a34f184222356",
+      "e7b90d7827f0c2a4d9b7",
+      "0082c73989038d9708f8",
+      "0c79ff91c180c741129e",
+      "4a9d6984033f154d503d",
+      "ab2dd8402c00c8f1a0fb",
+      "eff0bcf07133e6ab2cb7",
+      "21cd61ea43d7acf7d2d9",
+      "192f8491bb837af35b39",
+      "0601c76e0e66b6aabe0b",
+      "03e349aa5599ce289d52",
+      "295bc0e57e156ffaf7a6",
+      "ad608efb3cce2cc9ae02",
+      "23f323bf858b563cc5f1",
+      "ab9e203897f9a6fbc336",
+      "4473b2c71fb99b9415d2",
+      "ebee52a6bfb6cfdb50de",
+      "598161bf9d49a6900ebe",
+      "68ad62fb6908e7f73410",
+      "b02b8d1eef9cba805fe3"
+    ],
+    "preserveNewVisualVisibility": true
+  },
+  "explorationState": {
+    "version": "1.11",
+    "activeSection": "addbb1038af44ecff37f",
+    "sections": {
+      "addbb1038af44ecff37f": {
+        "visualContainers": {
+          "118cd2e0c877541b0c21": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "9beee6fc2121a03027b9": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "1df20987b700997173ca": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "a9f827ccad8c76e44852": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "22bfd520af74d1e1d445": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "b2e452f019202a1f4fcc": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "d0fb12766e3998ad9f7e": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "4ef56f33c620121f81c1": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "75ad22bded10b34db537": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "d26aaf2f82d0c3239483": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "e101359287d68d0985dd": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "03e349aa5599ce289d52": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "295bc0e57e156ffaf7a6": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "ad608efb3cce2cc9ae02": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "23f323bf858b563cc5f1": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "4473b2c71fb99b9415d2": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "598161bf9d49a6900ebe": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "68ad62fb6908e7f73410": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "b02b8d1eef9cba805fe3": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "2394e5799487667fb693": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "a6a77ede2a3c374b786f": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "fcc82cec6a1ba208da41": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "f4547a896737213ca1dc": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "65e4aa0fa30b0c4ba480": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "8cad8373ad990cf44df4": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "5e1fbd78f6212dfc8c2a": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "762766ac9d047cc970e5": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "78259480af12b1a00bc1": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "0722b38947abd05086e5": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "39fc4b48933b70c5989d": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "3ddcbd2ddd7bc704ff9b": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "67f346e1b45d31e673f4": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "b2653572b811cd8ed3ed": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "22d09962519bd6eb0810": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "4ee8828fb3af01a0f8e2": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "dc81967426b478ce837e": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "86b485bdc7a96f7edb63": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "356c895da9a8f9db8beb": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "486f0ac7158b0493c0e9": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "a96d651b01b1c3e1d3ce": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "fa26c344dd7e4ad10f1d": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "dd84ae6a34f184222356": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "0082c73989038d9708f8": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "0c79ff91c180c741129e": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "ab2dd8402c00c8f1a0fb": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "eff0bcf07133e6ab2cb7": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "e17ccb488eeaf2931fd2": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "4e6b7a483a81f97ab4f8": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "43589f5c5d55fef408c2": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "91fb3f44219ef6638b43": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "cdb15c8a2f97b11e1c45": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "591d76dcabbe6b1322d5": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "f00dd585cf5e745b52c7": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "c404564132530a3ba2fc": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "462fa5cd9721126ccef8": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "1daa00172765b85338f8": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "64853becf2e5df8e014c",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Medidas"
+                        }
+                      },
+                      "Property": "KPI Card % Clientes alto valor"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6865",
+              "objects": {}
+            }
+          },
+          "550eded2b9428e0bc36a": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "abe7361eb5ef0bf26eee",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Medidas"
+                        }
+                      },
+                      "Property": "KPI Card Recencia media"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6865",
+              "objects": {}
+            }
+          },
+          "6475975dbb7e01dbf269": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "740ff3528a946160bbe9",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Medidas"
+                        }
+                      },
+                      "Property": "KPI Card % Ventas alto valor"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6865",
+              "objects": {}
+            }
+          },
+          "73f4d2ca06ed662bfa2d": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "f0f3c210709fc3b54201",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Medidas"
+                        }
+                      },
+                      "Property": "KPI Card Clientes No Rentables"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6865",
+              "objects": {}
+            }
+          },
+          "b9757f8a2cdd0073c26a": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "7edd5dd3caf0ed498330",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Medidas"
+                        }
+                      },
+                      "Property": "KPI Card % Beneficio alto valor"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6865",
+              "objects": {}
+            }
+          },
+          "c029b2a6e38d2ab14d09": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "0bffc0d718225a99bd0e",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Medidas"
+                        }
+                      },
+                      "Property": "KPI Card Clientes Alto Valor"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6865",
+              "objects": {}
+            }
+          },
+          "2b3d90c9003bfb4fc3cc": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "db30be36337402c44e5e",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ControlActualizacion"
+                        }
+                      },
+                      "Property": "Ultima Actualizacion"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "card",
+              "objects": {}
+            }
+          },
+          "4243ba3219e89e72bc64": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "58451a63c49adbd0cb05": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "c94cfc412ffdfef204c8": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "6366b9406d32c89a2b7e",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Medidas"
+                        }
+                      },
+                      "Property": "Dashboard Title"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "cardVisual",
+              "objects": {}
+            }
+          },
+          "ca1402c92ac3aad6980c": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "84aae0a418cf03a69e22": {
+            "singleVisual": {
+              "visualType": "pageNavigator",
+              "objects": {}
+            }
+          },
+          "4fbe54247895d799345b": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "52872e77fdf0ce05280c": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "d9ffab8e74bf9c9c13ee": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "f83f822d3eecd4d6d7c7",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimFecha"
+                        }
+                      },
+                      "Property": "Año"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimFecha"
+                        }
+                      },
+                      "Property": "Año"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "372fb397f23fe31fdb4a": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "4f257145ab1985381225",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimFecha"
+                        }
+                      },
+                      "Property": "NombreMes"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimFecha"
+                        }
+                      },
+                      "Property": "NombreMes"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "a7c2cb6aec734290f81b": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "7721350a0c9a0639b768": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "8e2f75c5b986194fb46a": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "667667978b208dace9f8": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "2633995422899118a6d4",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactVentas"
+                        }
+                      },
+                      "Property": "ship_mode"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "selection": [
+                    {
+                      "properties": {
+                        "strictSingleSelect": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "false"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactVentas"
+                        }
+                      },
+                      "Property": "ship_mode"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "8e81528ec8333de703c9": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "671615e7cebbaa4f9168": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "7ff770ace84512fe34d1": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "1ecb8cadf8b9d92ab404",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimCliente"
+                        }
+                      },
+                      "Property": "Región del cliente"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimCliente"
+                        }
+                      },
+                      "Property": "Región del cliente"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "4c1cda7249a8d6391f00": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "a3774eb16afaa25d028e": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "23c9b208ed49bb5cf8a3",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimCliente"
+                        }
+                      },
+                      "Property": "Grupo de valor"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "47c724bc7636c996509d",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Medidas"
+                        }
+                      },
+                      "Property": "Clientes"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "1aaa9480046a771d834e",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Medidas"
+                        }
+                      },
+                      "Property": "% Ventas del total"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "16f70e34eb63416ad962",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Medidas"
+                        }
+                      },
+                      "Property": "Margen %"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "tableEx",
+              "objects": {}
+            }
+          },
+          "bce136874dfdb48148bb": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "d1d0018664b824344d8e",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Medidas"
+                        }
+                      },
+                      "Property": "Clientes"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "b5374d88b56269aa6b09",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimCliente"
+                        }
+                      },
+                      "Property": "Estado de rentabilidad"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "donutChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Medidas"
+                        }
+                      },
+                      "Property": "Clientes"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimCliente"
+                        }
+                      },
+                      "Property": "Estado de rentabilidad"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "1a74b3ef5ae484b48e47": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "94f22ca526a63d838e77",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "KPI Clientes y valor"
+                        }
+                      },
+                      "Property": "KPI Clientes y valor"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {
+                        "filter": {
+                          "filter": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "k",
+                                "Entity": "KPI Clientes y valor",
+                                "Type": 0
+                              }
+                            ],
+                            "Where": [
+                              {
+                                "Condition": {
+                                  "In": {
+                                    "Expressions": [
+                                      {
+                                        "Column": {
+                                          "Expression": {
+                                            "SourceRef": {
+                                              "Source": "k"
+                                            }
+                                          },
+                                          "Property": "KPI Clientes y valor Campos"
+                                        }
+                                      }
+                                    ],
+                                    "Values": [
+                                      [
+                                        {
+                                          "Literal": {
+                                            "Value": "'''_Medidas''[Frecuencia promedio (activos)]'"
+                                          }
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "selection": [
+                    {
+                      "properties": {
+                        "strictSingleSelect": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "true"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "KPI Clientes y valor"
+                        }
+                      },
+                      "Property": "KPI Clientes y valor"
+                    }
+                  }
+                ]
+              },
+              "cachedFilterDisplayItems": [
+                {
+                  "id": {
+                    "scopeId": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "KPI Clientes y valor"
+                              }
+                            },
+                            "Property": "KPI Clientes y valor Campos"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'''_Medidas''[Frecuencia promedio (activos)]'"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "displayName": "Frecuencia promedio (activos a 90d)"
+                }
+              ]
+            }
+          },
+          "9246760e321ca8ebbd47": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "a6286242fb02a003d63f": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "11a8e7a55d7bed282543": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "ced53d13a4bda4b2c4a9",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimProducto"
+                        }
+                      },
+                      "Property": "Categoría"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimProducto"
+                        }
+                      },
+                      "Property": "Categoría"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "8121cf08c0f274257137": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "8e8500ca46d412dc32c3": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "c5825a865d1ce1ac6734",
+                  "type": "TopN",
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "subquery",
+                        "Expression": {
+                          "Subquery": {
+                            "Query": {
+                              "Version": 2,
+                              "From": [
+                                {
+                                  "Name": "d",
+                                  "Entity": "DimCliente",
+                                  "Type": 0
+                                },
+                                {
+                                  "Name": "_",
+                                  "Entity": "_Medidas",
+                                  "Type": 0
+                                }
+                              ],
+                              "Select": [
+                                {
+                                  "Column": {
+                                    "Expression": {
+                                      "SourceRef": {
+                                        "Source": "d"
+                                      }
+                                    },
+                                    "Property": "Cliente"
+                                  },
+                                  "Name": "field"
+                                }
+                              ],
+                              "OrderBy": [
+                                {
+                                  "Direction": 2,
+                                  "Expression": {
+                                    "Measure": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Source": "_"
+                                        }
+                                      },
+                                      "Property": "Total Ventas"
+                                    }
+                                  }
+                                }
+                              ],
+                              "Top": 15
+                            }
+                          }
+                        },
+                        "Type": 2
+                      },
+                      {
+                        "Name": "d",
+                        "Entity": "DimCliente",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "In": {
+                            "Expressions": [
+                              {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "d"
+                                    }
+                                  },
+                                  "Property": "Cliente"
+                                }
+                              }
+                            ],
+                            "Table": {
+                              "SourceRef": {
+                                "Source": "subquery"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimCliente"
+                        }
+                      },
+                      "Property": "Cliente"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "5bc9df6ec208db31477b",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Medidas"
+                        }
+                      },
+                      "Property": "Frecuencia promedio (activos)"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "clusteredBarChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Medidas"
+                        }
+                      },
+                      "Property": "Frecuencia promedio (activos)"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimCliente"
+                        }
+                      },
+                      "Property": "Cliente"
+                    }
+                  }
+                ]
+              },
+              "projections": {
+                "Y": [
+                  {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Medidas"
+                        }
+                      },
+                      "Property": "Frecuencia promedio (activos)"
+                    }
+                  }
+                ],
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimCliente"
+                        }
+                      },
+                      "Property": "Cliente"
+                    }
+                  }
+                ]
+              },
+              "parameters": {
+                "Y": [
+                  {
+                    "expr": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "KPI Clientes y valor"
+                          }
+                        },
+                        "Property": "KPI Clientes y valor"
+                      }
+                    },
+                    "index": 0,
+                    "length": 1
+                  }
+                ]
+              }
+            }
+          },
+          "b509bd66584a3d0f55ef": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "c86591ae19cda7b9ee15": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "05c65a92f7900cbd44a5": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "293c9f3e53d90d48b866": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "b8bd0a05464190eb1e64": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "40f235b983fec9e96576",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimCliente"
+                        }
+                      },
+                      "Property": "RFM_Segment"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "9a77cfe086a6d55d1bfa",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Medidas"
+                        }
+                      },
+                      "Property": "Total Ventas"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "2e594b2424796db31dba",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimCliente"
+                        }
+                      },
+                      "Property": "Promedio de recency score"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "9785db8673703ff28526",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimCliente"
+                        }
+                      },
+                      "Property": "Promedio de Frecuency score"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "94a1c339c2c669978dd6",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimCliente"
+                        }
+                      },
+                      "Property": "Promedio de Monetary score"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "06bbc47af1dd5007a7bc",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Medidas"
+                        }
+                      },
+                      "Property": "Clientes"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "treemap",
+              "objects": {},
+              "activeProjections": {
+                "Group": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimCliente"
+                        }
+                      },
+                      "Property": "RFM_Segment"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "visualContainerGroups": {
+          "053ff07988de24d57eaf": {
+            "isHidden": false
+          },
+          "1dcb93f7eac119d6cfd2": {
+            "isHidden": false,
+            "children": {
+              "0485c4597fd10f37676e": {
+                "isHidden": true
+              },
+              "327d25595be6f83edb23": {
+                "isHidden": true
+              },
+              "36d0dae1257479d222b3": {
+                "isHidden": true
+              },
+              "a8fe3b0697571ec05c89": {
+                "isHidden": true
+              },
+              "cc79e950d3b8634e3219": {
+                "isHidden": true
+              },
+              "f7b6ccb4f4d309c55bf5": {
+                "isHidden": false
+              }
+            }
+          },
+          "6e8bb08cf61ff5b0e7aa": {
+            "isHidden": false
+          },
+          "a223560560f2ac5bf743": {
+            "isHidden": false
+          },
+          "b76e8cbb088f849855cc": {
+            "isHidden": false
+          },
+          "db8c25195afa2670dba4": {
+            "isHidden": false
+          },
+          "fc80aa4d71e40125a63e": {
+            "isHidden": false
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -6,7 +6,8 @@
     "y": 0,
     "z": 0,
     "height": 581.66666666666674,
-    "width": 576.66666666666674
+    "width": 576.66666666666674,
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -201,7 +202,7 @@
                           "Entity": "_Medidas"
                         }
                       },
-                      "Property": "Color categoria-Subcategoria"
+                      "Property": "Color ganancias-perdidas"
                     }
                   }
                 }
@@ -361,37 +362,5 @@
     },
     "drillFilterOtherVisuals": true
   },
-  "parentGroupName": "87f405d1ebd15d0d5e26",
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "4a1d36295ef004c3040b",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimProducto"
-              }
-            },
-            "Property": "Subcategoría"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "c3b00f73c41a3d3864e0",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Total Ventas"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
-  }
+  "parentGroupName": "87f405d1ebd15d0d5e26"
 }

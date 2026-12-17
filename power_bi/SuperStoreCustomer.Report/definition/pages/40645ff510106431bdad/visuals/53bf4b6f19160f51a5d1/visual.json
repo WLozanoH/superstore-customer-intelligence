@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "53bf4b6f19160f51a5d1",
+  "position": {
+    "x": 25.58032106505329,
+    "y": 0,
+    "z": 1000,
+    "height": 49.692307692307693,
+    "width": 318.02512111181744
+  },
+  "visualGroup": {
+    "displayName": "Filtro KPI",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "dfc557eebabe0400d54d"
+}

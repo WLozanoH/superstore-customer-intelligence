@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "762766ac9d047cc970e5",
+  "position": {
+    "x": 0,
+    "y": 129.13800335570477,
+    "z": 2000,
+    "height": 138.86199664429529,
+    "width": 249.99999999999997,
+    "tabOrder": 15090
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "El donut muestra que % de clientes son rentables. La tabla inferior el grupo de alto valor contra el resto en ventas y margen.",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#999999"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "28ef18074bf2e3fa01b2"
+}

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "949663737d0dc59b590c",
   "position": {
-    "x": 796,
-    "y": 736,
+    "x": 1243.1428571428571,
+    "y": 46.204081632653072,
     "z": 1000,
-    "height": 308,
+    "height": 307.42857142857144,
     "width": 462,
-    "tabOrder": 18000
+    "tabOrder": 5000
   },
   "visualGroup": {
     "displayName": "T6-tutorial",

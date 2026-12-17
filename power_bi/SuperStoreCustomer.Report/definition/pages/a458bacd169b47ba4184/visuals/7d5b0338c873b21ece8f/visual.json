@@ -3,7 +3,7 @@
   "name": "7d5b0338c873b21ece8f",
   "position": {
     "x": 0,
-    "y": 129.13800335570477,
+    "y": 124.51014677709225,
     "z": 2000,
     "height": 138.86199664429529,
     "width": 295,
@@ -19,10 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Compara las ventas y su participación porcentual en el total. Identifica las subcategorías que tienen mayor presencia en los resultados comerciales.",
+                    "value": "Al hacer click en el botón de reset, se restablecerá cualquier filtro aplicado previamente.",
                     "textStyle": {
-                      "fontSize": "14pt",
-                      "color": "#999999"
+                      "fontSize": "16pt",
+                      "color": "#d1d1d1"
                     }
                   }
                 ]

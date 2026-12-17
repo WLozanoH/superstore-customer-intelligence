@@ -1,6 +1,6 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.2.0/schema.json",
-  "displayName": "PagNormal",
+  "displayName": "Normal-pag1",
   "name": "76ce1f1ed5cc54922fa2",
   "options": {
     "applyOnlyToTargetVisuals": true,

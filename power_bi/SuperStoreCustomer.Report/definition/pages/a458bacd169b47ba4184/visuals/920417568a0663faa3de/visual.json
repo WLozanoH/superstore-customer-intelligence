@@ -94,7 +94,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Waterfall financiero | descuentos | COGS por región | Margen por categoría/subcategoría'"
+                  "Value": "'Descuentos | COGS por región | Margen por categoría/subcategoría'"
                 }
               }
             },

@@ -3,7 +3,7 @@
   "name": "8acba65c7debbb60b488",
   "position": {
     "x": 0.93404808317087706,
-    "y": 56.878501450346882,
+    "y": 52.250644871734359,
     "z": 0,
     "height": 72.569122540097808,
     "width": 265,
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Rendimiento por Subcategoría",
+                    "value": "RESET",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "18pt",

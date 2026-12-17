@@ -1,6 +1,6 @@
 # Power BI · especificación del dashboard
 
-El archivo `superstore_dashboard.pbix` aún no está construido. Este documento define el contrato de datos y las páginas para prepararlo con las tablas generadas por `python -m superstore.pipeline`.
+> **Estado:** el dashboard ya está implementado como proyecto Power BI (`.pbip`) en `power_bi/`. Consulta [`power_bi/README.md`](../power_bi/README.md) para las páginas reales, filtros, KPIs, validación y estado actual. Este documento conserva la especificación original del contrato de datos y las páginas previstas.
 
 ## Tablas de entrada
 

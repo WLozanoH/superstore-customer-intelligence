@@ -6,7 +6,8 @@
     "y": 10,
     "z": 0,
     "height": 35,
-    "width": 150
+    "width": 150,
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "textbox",

@@ -6,6 +6,7 @@ model Model
 	valueFilterBehavior: independent
 	defaultMeasure: _Medidas.'Total Ventas'
 	dataAccessOptions
+		fastCombine
 		legacyRedirects
 		returnErrorValuesAsNull
 
@@ -28,6 +29,8 @@ ref table 'Select KPI'
 ref table 'Puente rentabilidad'
 ref table IconsCatalog
 ref table ControlActualizacion
+ref table 'KPI Clientes y valor'
+ref table 'KPI Operaciones'
 
 ref cultureInfo es-PE
 

@@ -6,7 +6,8 @@
     "y": 0,
     "z": 1000,
     "height": 39.169472502805839,
-    "width": 117.35789609053518
+    "width": 117.35789609053518,
+    "tabOrder": 1000
   },
   "visualGroup": {
     "displayName": "disminucion",

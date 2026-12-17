@@ -1,6 +1,6 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.2.0/schema.json",
-  "displayName": "T1",
+  "displayName": "tuto1-pag1",
   "name": "c396fb57a42f4489f0dc",
   "options": {
     "applyOnlyToTargetVisuals": true,

@@ -6,7 +6,8 @@
     "y": 0,
     "z": 1000,
     "height": 92,
-    "width": 172
+    "width": 172,
+    "tabOrder": 0
   },
   "visual": {
     "visualType": "slicer",
@@ -199,8 +200,8 @@
                 "color": {
                   "expr": {
                     "ThemeDataColor": {
-                      "ColorId": 4,
-                      "Percent": 0.6
+                      "ColorId": 0,
+                      "Percent": -0.1
                     }
                   }
                 }

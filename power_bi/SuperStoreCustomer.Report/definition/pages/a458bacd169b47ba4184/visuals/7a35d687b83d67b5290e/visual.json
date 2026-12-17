@@ -4,7 +4,7 @@
   "position": {
     "x": 0,
     "y": 0,
-    "z": 3000,
+    "z": 5000,
     "height": 1080.3675873805471,
     "width": 1920.0502683597329,
     "tabOrder": 2000
@@ -12,6 +12,5 @@
   "visualGroup": {
     "displayName": "Tutorial",
     "groupMode": "ScaleMode"
-  },
-  "parentGroupName": "b5f9aa9d43cfb6ff632e"
+  }
 }

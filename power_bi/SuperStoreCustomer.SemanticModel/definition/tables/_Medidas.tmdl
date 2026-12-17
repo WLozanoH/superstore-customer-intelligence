@@ -3,13 +3,13 @@ table _Medidas
 
 	/// Suma de ventas netas a grano de línea.
 	measure 'Total Ventas' = SUM ( FactVentas[sales] )
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		formatString: \$#,0;(\$#,0);\$#,0
 		displayFolder: 01 Base
 		lineageTag: c54f5182-d9d3-433e-a8c8-23f0e2f85781
 
 	/// Suma de beneficio. Puede ser negativo.
 	measure 'Beneficio neto' = SUM ( FactVentas[profit] )
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		formatString: \$#,0;(\$#,0);\$#,0
 		displayFolder: 01 Base
 		lineageTag: d5582a48-2bf0-4e56-b76e-4447e93fe2da
 
@@ -181,7 +181,13 @@ table _Medidas
 		lineageTag: 7b4e7834-83c8-4ff9-9ded-042bd5d408ac
 
 	/// Clientes en el cuartil superior de Monetary.
-	measure 'Clientes alto valor' = CALCULATE ( [Clientes], KEEPFILTERS ( DimCliente[high_monetary] = TRUE () ) )
+	measure 'Clientes alto valor' =
+			CALCULATE ( [Clientes], KEEPFILTERS ( DimCliente[high_monetary] = TRUE () ) )
+			
+			/* Clientes Premium
+			TRUE: top 25 superior - gasto alto (Esta métrica mantiene solo True)
+			FALSE: top 75 inferior - gasto promedio/bajo
+			*/
 		formatString: #,##0
 		displayFolder: 04 Clientes
 		lineageTag: 98b32ba0-2e4f-427a-9c8c-53258384c13e
@@ -217,7 +223,7 @@ table _Medidas
 		lineageTag: 8bd132f5-3d10-4a1b-ab61-6a8aac7fa555
 
 	/// Clientes cuyo beneficio acumulado en el contexto es negativo.
-	measure 'Clientes con beneficio negativo' = CALCULATE ( [Clientes], FILTER ( VALUES ( DimCliente[customer_id] ), [Beneficio neto] < 0 ) )
+	measure 'Clientes con beneficio negativo' = CALCULATE ( [Clientes], FILTER ( VALUES ( DimCliente[customer_id] ), [Beneficio neto] < 0.0 ) )
 		formatString: #,##0
 		displayFolder: 04 Clientes
 		lineageTag: 1144dea6-4f4e-419a-8faa-27c047da69f3
@@ -340,7 +346,7 @@ table _Medidas
 		lineageTag: c3788cca-c8a4-4a28-ad04-786d1b05cff2
 
 	/// Ventas de líneas con descuento mayor que cero.
-	measure 'Ventas con descuento' = CALCULATE ( [Total Ventas], FactVentas[discount] > 0 )
+	measure 'Ventas con descuento' = CALCULATE ( [Total Ventas], FactVentas[discount] > 0.0 )
 		formatString: US$ #,##0
 		displayFolder: 06 Descuentos
 		lineageTag: 0b090a3a-7c99-4478-bd03-bc7f6b4798cd
@@ -352,7 +358,7 @@ table _Medidas
 		lineageTag: c59b9e2f-827a-458a-b0ab-fa34f22aab7b
 
 	/// Margen agregado de las líneas con descuento.
-	measure 'Margen con descuento' = CALCULATE ( [Margen %], FactVentas[discount] > 0 )
+	measure 'Margen con descuento' = CALCULATE ( [Margen %], FactVentas[discount] > 0.0 )
 		formatString: 0.0%
 		displayFolder: 06 Descuentos
 		lineageTag: 66d3d410-3ef6-4b19-be7d-e733a37e3cca
@@ -593,7 +599,7 @@ table _Medidas
 	measure 'Costo de ventas' =
 			
 			[Total Ventas] - [Beneficio bruto]
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		formatString: \$#,0;(\$#,0);\$#,0
 		displayFolder: 01 Base
 		lineageTag: db8ddeb5-3ac5-4ba8-94a6-3fd0c970feaf
 
@@ -982,7 +988,7 @@ table _Medidas
 			    FORMAT(Val, "0,0")
 			
 			-- Recuperar SVG desde el catalogo
-			VAR IconDataURI = [PedidosIcon]
+			VAR IconDataURI = [enviosIcon]
 			
 			-- Extraer el SVG y recuperar el color hexadecimal
 			VAR SvgRaw =
@@ -1072,7 +1078,7 @@ table _Medidas
 			            "</div>" &
 			
 			            "<div style='" & LabelStyle & "'>" &
-			                "Pedidos" &
+			                "Total envíos" &
 			            "</div>" &
 			
 			        "</div>" &
@@ -1214,11 +1220,13 @@ table _Medidas
 			
 			RETURN
 			IconSelector(IconoType, Color)
+		displayFolder: Iconos SVG
 		lineageTag: fb1b55ee-4129-4ef2-9468-a435da5ed3de
 
 	measure 'Dashboard Title' =
 			
 			"🛒  SUPERSTORE" & UNICHAR(10)
+		displayFolder: 08 UX
 		lineageTag: 53f64ee0-d8d3-43a7-b92d-6604696efea2
 
 	measure 'KPI Card Beneficio Bruto' = ```
@@ -1329,16 +1337,18 @@ table _Medidas
 			)
 			
 			```
+		displayFolder: HTML
 		lineageTag: 8ea72f7b-8b38-4b92-b604-e11225e19828
 
 	measure DescuentoIcon =
 			
 			VAR IconoType = "Discount"
 			
-			VAR Color = "FF4A5F"
+			VAR Color = "48293E"
 			
 			RETURN
 			IconSelector(IconoType, Color)
+		displayFolder: Iconos SVG
 		lineageTag: d46e7a78-8ddb-4885-9b60-2bae966333c8
 
 	measure 'KPI Card Descuentos' = ```
@@ -1449,6 +1459,7 @@ table _Medidas
 			)
 			
 			```
+		displayFolder: HTML
 		lineageTag: f2784e54-f2d2-4316-ad5d-8619e29bbcfb
 
 	measure ProductosPerdidaIcon =
@@ -1459,6 +1470,7 @@ table _Medidas
 			
 			RETURN
 			IconSelector(IconoType, Color)
+		displayFolder: Iconos SVG
 		lineageTag: 5c647dfa-8b85-4260-852b-4119563b4c4f
 
 	measure 'KPI Card Productos con Perdida' = ```
@@ -1569,6 +1581,7 @@ table _Medidas
 			)
 			
 			```
+		displayFolder: HTML
 		lineageTag: 95ff1110-1ab4-4e10-8062-6b9484f3cb5d
 
 	measure BeneficioEnPerdidaIcon =
@@ -1579,6 +1592,7 @@ table _Medidas
 			
 			RETURN
 			IconSelector(IconoType, Color)
+		displayFolder: Iconos SVG
 		lineageTag: 5d76d1b4-18e0-46d8-b0cd-61beb6caa583
 
 	measure 'KPI Card Beneficio en Pérdida' = ```
@@ -1689,16 +1703,18 @@ table _Medidas
 			)
 			
 			```
+		displayFolder: HTML
 		lineageTag: ed7d554e-9276-4cb0-bfdb-7d5c64de0c64
 
 	measure VentasConDescuentoIcon =
 			
 			VAR IconoType = "Commission"
 			
-			VAR Color = "FF4A5F"
+			VAR Color = "48293E"
 			
 			RETURN
 			IconSelector(IconoType, Color)
+		displayFolder: Iconos SVG
 		lineageTag: 33b75eb7-7aef-4b65-9fc3-5c9796ffc8d7
 
 	measure 'KPI Card % Ventas con Descuentos' = ```
@@ -1809,9 +1825,10 @@ table _Medidas
 			)
 			
 			```
+		displayFolder: HTML
 		lineageTag: 92e4ec81-cc2e-4a35-9842-aa0119872e78
 
-	measure 'Title KPI dinamico pag 2' = ```
+	measure 'Title KPI dinamico pag 2' =
 			
 			VAR _KPISeleccionado =
 			    SELECTCOLUMNS(
@@ -1823,23 +1840,1251 @@ table _Medidas
 			        "KPI", 'Select KPI'[Select KPI]
 			    )
 			RETURN
-			    "Subcategorías por - " &
 			    IF(
 			        COUNTROWS(_KPISeleccionado) = 1,
 			        MAXX(_KPISeleccionado, [KPI]),
 			        "Total Ventas"
-			    )
-			
-			```
+			    ) & "- Por subcategorías"
+		displayFolder: 08 UX
 		lineageTag: 32d39382-c3a7-4eed-aeb1-de59b736a749
 
-	measure 'Color categoria-Subcategoria' =
+	measure 'Color ganancias-perdidas' =
 			
 			VAR color = IF([Beneficio neto] > 0.0, "#00B050", "#E53935")
 			
 			RETURN
 			    color
+		displayFolder: 08 UX
 		lineageTag: a0ef013c-669c-40f1-af32-98b733fa554a
+
+	measure ClientesAltoValorIcon =
+			
+			VAR IconoType = "Leads"
+			
+			VAR Color = "00B050"
+			
+			RETURN
+			IconSelector(IconoType, Color)
+		displayFolder: Iconos SVG
+		lineageTag: 1b7a244c-8cb6-4fe5-bf75-4cfbaadaaa82
+
+	measure 'KPI Card Clientes Alto Valor' = ```
+			
+			VAR Val = [Clientes alto valor]
+			
+			-- Formato del valor
+			VAR Fmt =
+			    FORMAT(Val, "0,0")
+			
+			-- Recuperar SVG desde el catalogo
+			VAR IconDataURI = [ClientesAltoValorIcon]
+			
+			-- Extraer el SVG y recuperar el color hexadecimal
+			VAR SvgRaw =
+			    SUBSTITUTE(
+			        SUBSTITUTE(
+			            IconDataURI,
+			            "data:image/svg+xml;utf8,",
+			            ""
+			        ),
+			        "%23",
+			        "#"
+			    )
+			
+			-- Definir dimensiones del SVG
+			VAR SvgIcon =
+			    SUBSTITUTE(
+			        SvgRaw,
+			        "<svg ",
+			        "<svg width='58' height='58' "
+			    )
+			
+			-- Estilo de la tarjeta
+			VAR CardStyle =
+			    "background:#FFFFFF;
+			     border:none;
+			     border-radius:5px;
+			     box-shadow:none;
+			     padding:10px 14px;
+			     display:flex;
+			     flex-direction:row;
+			     align-items:center;
+			     justify-content:flex-start;
+			     gap:12px;
+			     min-width:160px;
+			     height:100%;
+			     font-family:'Segoe UI',sans-serif;
+			     box-sizing:border-box;"
+			
+			-- Estilo del contenedor del icono
+			VAR IconStyle =
+			    "width:84px;
+			     height:84px;
+			     min-width:84px;
+			     border-radius:50%;
+			     background:#F0E6F0;
+			     display:flex;
+			     align-items:center;
+			     justify-content:center;
+			     margin:0;"
+			
+			-- Estilo del valor
+			VAR ValueStyle =
+			    "font-size:45px;
+			     font-weight:600;
+			     color:#2D1B2C;
+			     line-height:1.2;
+			     white-space:nowrap;"
+			
+			-- Estilo de la etiqueta
+			VAR LabelStyle =
+			    "font-size:15px;
+			     color:#6B5D6C;
+			     text-align:left;
+			     margin-top:3px;
+			     font-weight:500;
+			     letter-spacing:0.2px;"
+			
+			RETURN
+			
+			IF(
+			    ISBLANK(IconDataURI),
+			    BLANK(),
+			
+			    "<div style='" & CardStyle & "'>" &
+			
+			        "<div style='" & IconStyle & "'>" &
+			            SvgIcon &
+			        "</div>" &
+			
+			        "<div style='display:flex;
+			                     flex-direction:column;
+			                     justify-content:center;
+			                     min-width:0;'>" &
+			
+			            "<div style='" & ValueStyle & "'>" &
+			                Fmt &
+			            "</div>" &
+			
+			            "<div style='" & LabelStyle & "'>" &
+			                "Clientes Alto Valor" &
+			            "</div>" &
+			
+			        "</div>" &
+			
+			    "</div>"
+			)
+			
+			```
+		displayFolder: HTML
+		lineageTag: 8622a20f-7c09-4b80-880f-6f6604f07d41
+
+	measure 'KPI Card % Clientes alto valor' = ```
+			
+			VAR Val = [% Clientes alto valor]
+			
+			-- Formato del valor
+			VAR Fmt =
+			    FORMAT(Val, "0.0%")
+			
+			-- Recuperar SVG desde el catalogo
+			VAR IconDataURI = [ClientesAltoValorIcon]
+			
+			-- Extraer el SVG y recuperar el color hexadecimal
+			VAR SvgRaw =
+			    SUBSTITUTE(
+			        SUBSTITUTE(
+			            IconDataURI,
+			            "data:image/svg+xml;utf8,",
+			            ""
+			        ),
+			        "%23",
+			        "#"
+			    )
+			
+			-- Definir dimensiones del SVG
+			VAR SvgIcon =
+			    SUBSTITUTE(
+			        SvgRaw,
+			        "<svg ",
+			        "<svg width='58' height='58' "
+			    )
+			
+			-- Estilo de la tarjeta
+			VAR CardStyle =
+			    "background:#FFFFFF;
+			     border:none;
+			     border-radius:5px;
+			     box-shadow:none;
+			     padding:10px 14px;
+			     display:flex;
+			     flex-direction:row;
+			     align-items:center;
+			     justify-content:flex-start;
+			     gap:12px;
+			     min-width:160px;
+			     height:100%;
+			     font-family:'Segoe UI',sans-serif;
+			     box-sizing:border-box;"
+			
+			-- Estilo del contenedor del icono
+			VAR IconStyle =
+			    "width:84px;
+			     height:84px;
+			     min-width:84px;
+			     border-radius:50%;
+			     background:#F0E6F0;
+			     display:flex;
+			     align-items:center;
+			     justify-content:center;
+			     margin:0;"
+			
+			-- Estilo del valor
+			VAR ValueStyle =
+			    "font-size:45px;
+			     font-weight:600;
+			     color:#2D1B2C;
+			     line-height:1.2;
+			     white-space:nowrap;"
+			
+			-- Estilo de la etiqueta
+			VAR LabelStyle =
+			    "font-size:15px;
+			     color:#6B5D6C;
+			     text-align:left;
+			     margin-top:3px;
+			     font-weight:500;
+			     letter-spacing:0.2px;"
+			
+			RETURN
+			
+			IF(
+			    ISBLANK(IconDataURI),
+			    BLANK(),
+			
+			    "<div style='" & CardStyle & "'>" &
+			
+			        "<div style='" & IconStyle & "'>" &
+			            SvgIcon &
+			        "</div>" &
+			
+			        "<div style='display:flex;
+			                     flex-direction:column;
+			                     justify-content:center;
+			                     min-width:0;'>" &
+			
+			            "<div style='" & ValueStyle & "'>" &
+			                Fmt &
+			            "</div>" &
+			
+			            "<div style='" & LabelStyle & "'>" &
+			                "% Clientes Alto Valor" &
+			            "</div>" &
+			
+			        "</div>" &
+			
+			    "</div>"
+			)
+			
+			```
+		displayFolder: HTML
+		lineageTag: 9092f9e9-8908-4248-8db8-68078f9f68f0
+
+	measure 'KPI Card % Ventas alto valor' = ```
+			
+			VAR Val = [% Ventas alto valor]
+			
+			-- Formato del valor
+			VAR Fmt =
+			    FORMAT(Val, "0.0%")
+			
+			-- Recuperar SVG desde el catalogo
+			VAR IconDataURI = [VentasIcon]
+			
+			-- Extraer el SVG y recuperar el color hexadecimal
+			VAR SvgRaw =
+			    SUBSTITUTE(
+			        SUBSTITUTE(
+			            IconDataURI,
+			            "data:image/svg+xml;utf8,",
+			            ""
+			        ),
+			        "%23",
+			        "#"
+			    )
+			
+			-- Definir dimensiones del SVG
+			VAR SvgIcon =
+			    SUBSTITUTE(
+			        SvgRaw,
+			        "<svg ",
+			        "<svg width='58' height='58' "
+			    )
+			
+			-- Estilo de la tarjeta
+			VAR CardStyle =
+			    "background:#FFFFFF;
+			     border:none;
+			     border-radius:5px;
+			     box-shadow:none;
+			     padding:10px 14px;
+			     display:flex;
+			     flex-direction:row;
+			     align-items:center;
+			     justify-content:flex-start;
+			     gap:12px;
+			     min-width:160px;
+			     height:100%;
+			     font-family:'Segoe UI',sans-serif;
+			     box-sizing:border-box;"
+			
+			-- Estilo del contenedor del icono
+			VAR IconStyle =
+			    "width:84px;
+			     height:84px;
+			     min-width:84px;
+			     border-radius:50%;
+			     background:#F0E6F0;
+			     display:flex;
+			     align-items:center;
+			     justify-content:center;
+			     margin:0;"
+			
+			-- Estilo del valor
+			VAR ValueStyle =
+			    "font-size:45px;
+			     font-weight:600;
+			     color:#2D1B2C;
+			     line-height:1.2;
+			     white-space:nowrap;"
+			
+			-- Estilo de la etiqueta
+			VAR LabelStyle =
+			    "font-size:15px;
+			     color:#6B5D6C;
+			     text-align:left;
+			     margin-top:3px;
+			     font-weight:500;
+			     letter-spacing:0.2px;"
+			
+			RETURN
+			
+			IF(
+			    ISBLANK(IconDataURI),
+			    BLANK(),
+			
+			    "<div style='" & CardStyle & "'>" &
+			
+			        "<div style='" & IconStyle & "'>" &
+			            SvgIcon &
+			        "</div>" &
+			
+			        "<div style='display:flex;
+			                     flex-direction:column;
+			                     justify-content:center;
+			                     min-width:0;'>" &
+			
+			            "<div style='" & ValueStyle & "'>" &
+			                Fmt &
+			            "</div>" &
+			
+			            "<div style='" & LabelStyle & "'>" &
+			                "% Ventas Alto Valor" &
+			            "</div>" &
+			
+			        "</div>" &
+			
+			    "</div>"
+			)
+			
+			```
+		displayFolder: HTML
+		lineageTag: 2881bfb8-29b2-4124-ad7a-0476cca8c1ad
+
+	measure 'KPI Card % Beneficio alto valor' = ```
+			
+			VAR Val = [% Beneficio alto valor]
+			
+			-- Formato del valor
+			VAR Fmt =
+			    FORMAT(Val, "0.0%")
+			
+			-- Recuperar SVG desde el catalogo
+			VAR IconDataURI = [ProfitIcon]
+			
+			-- Extraer el SVG y recuperar el color hexadecimal
+			VAR SvgRaw =
+			    SUBSTITUTE(
+			        SUBSTITUTE(
+			            IconDataURI,
+			            "data:image/svg+xml;utf8,",
+			            ""
+			        ),
+			        "%23",
+			        "#"
+			    )
+			
+			-- Definir dimensiones del SVG
+			VAR SvgIcon =
+			    SUBSTITUTE(
+			        SvgRaw,
+			        "<svg ",
+			        "<svg width='58' height='58' "
+			    )
+			
+			-- Estilo de la tarjeta
+			VAR CardStyle =
+			    "background:#FFFFFF;
+			     border:none;
+			     border-radius:5px;
+			     box-shadow:none;
+			     padding:10px 14px;
+			     display:flex;
+			     flex-direction:row;
+			     align-items:center;
+			     justify-content:flex-start;
+			     gap:12px;
+			     min-width:160px;
+			     height:100%;
+			     font-family:'Segoe UI',sans-serif;
+			     box-sizing:border-box;"
+			
+			-- Estilo del contenedor del icono
+			VAR IconStyle =
+			    "width:84px;
+			     height:84px;
+			     min-width:84px;
+			     border-radius:50%;
+			     background:#F0E6F0;
+			     display:flex;
+			     align-items:center;
+			     justify-content:center;
+			     margin:0;"
+			
+			-- Estilo del valor
+			VAR ValueStyle =
+			    "font-size:45px;
+			     font-weight:600;
+			     color:#2D1B2C;
+			     line-height:1.2;
+			     white-space:nowrap;"
+			
+			-- Estilo de la etiqueta
+			VAR LabelStyle =
+			    "font-size:15px;
+			     color:#6B5D6C;
+			     text-align:left;
+			     margin-top:3px;
+			     font-weight:500;
+			     letter-spacing:0.2px;"
+			
+			RETURN
+			
+			IF(
+			    ISBLANK(IconDataURI),
+			    BLANK(),
+			
+			    "<div style='" & CardStyle & "'>" &
+			
+			        "<div style='" & IconStyle & "'>" &
+			            SvgIcon &
+			        "</div>" &
+			
+			        "<div style='display:flex;
+			                     flex-direction:column;
+			                     justify-content:center;
+			                     min-width:0;'>" &
+			
+			            "<div style='" & ValueStyle & "'>" &
+			                Fmt &
+			            "</div>" &
+			
+			            "<div style='" & LabelStyle & "'>" &
+			                "% Beneficio Alto Valor" &
+			            "</div>" &
+			
+			        "</div>" &
+			
+			    "</div>"
+			)
+			
+			```
+		displayFolder: HTML
+		lineageTag: 09612c11-a0a5-41dd-98bc-90de6b51e837
+
+	measure ClientesNoRentablesIcon =
+			
+			VAR IconoType = "Expense"
+			
+			VAR Color = "E53935"
+			
+			RETURN
+			IconSelector(IconoType, Color)
+		displayFolder: Iconos SVG
+		lineageTag: 9f7f63f2-3f41-4adf-bf10-d6513bc77b2f
+
+	measure 'KPI Card Clientes No Rentables' = ```
+			
+			VAR Val = [Clientes con beneficio negativo]
+			
+			-- Formato del valor
+			VAR Fmt =
+			    FORMAT(Val, "0,0")
+			
+			-- Recuperar SVG desde el catalogo
+			VAR IconDataURI = [ClientesNoRentablesIcon]
+			
+			-- Extraer el SVG y recuperar el color hexadecimal
+			VAR SvgRaw =
+			    SUBSTITUTE(
+			        SUBSTITUTE(
+			            IconDataURI,
+			            "data:image/svg+xml;utf8,",
+			            ""
+			        ),
+			        "%23",
+			        "#"
+			    )
+			
+			-- Definir dimensiones del SVG
+			VAR SvgIcon =
+			    SUBSTITUTE(
+			        SvgRaw,
+			        "<svg ",
+			        "<svg width='58' height='58' "
+			    )
+			
+			-- Estilo de la tarjeta
+			VAR CardStyle =
+			    "background:#FFFFFF;
+			     border:none;
+			     border-radius:5px;
+			     box-shadow:none;
+			     padding:10px 14px;
+			     display:flex;
+			     flex-direction:row;
+			     align-items:center;
+			     justify-content:flex-start;
+			     gap:12px;
+			     min-width:160px;
+			     height:100%;
+			     font-family:'Segoe UI',sans-serif;
+			     box-sizing:border-box;"
+			
+			-- Estilo del contenedor del icono
+			VAR IconStyle =
+			    "width:84px;
+			     height:84px;
+			     min-width:84px;
+			     border-radius:50%;
+			     background:#F0E6F0;
+			     display:flex;
+			     align-items:center;
+			     justify-content:center;
+			     margin:0;"
+			
+			-- Estilo del valor
+			VAR ValueStyle =
+			    "font-size:45px;
+			     font-weight:600;
+			     color:#2D1B2C;
+			     line-height:1.2;
+			     white-space:nowrap;"
+			
+			-- Estilo de la etiqueta
+			VAR LabelStyle =
+			    "font-size:15px;
+			     color:#6B5D6C;
+			     text-align:left;
+			     margin-top:3px;
+			     font-weight:500;
+			     letter-spacing:0.2px;"
+			
+			RETURN
+			
+			IF(
+			    ISBLANK(IconDataURI),
+			    BLANK(),
+			
+			    "<div style='" & CardStyle & "'>" &
+			
+			        "<div style='" & IconStyle & "'>" &
+			            SvgIcon &
+			        "</div>" &
+			
+			        "<div style='display:flex;
+			                     flex-direction:column;
+			                     justify-content:center;
+			                     min-width:0;'>" &
+			
+			            "<div style='" & ValueStyle & "'>" &
+			                Fmt &
+			            "</div>" &
+			
+			            "<div style='" & LabelStyle & "'>" &
+			                "Clientes no rentables" &
+			            "</div>" &
+			
+			        "</div>" &
+			
+			    "</div>"
+			)
+			
+			```
+		displayFolder: HTML
+		lineageTag: 17ae572c-9e6e-4582-b493-0518c944c439
+
+	measure RecenciaIcon =
+			
+			VAR IconoType = "Bell"
+			
+			VAR Color = "48293E"
+			
+			RETURN
+			IconSelector(IconoType, Color)
+		displayFolder: Iconos SVG
+		lineageTag: ade7bcb1-18cc-4c36-a635-41a247a0cf33
+
+	measure 'KPI Card Recencia media' = ```
+			
+			VAR Val = [Recencia media]
+			
+			-- Formato del valor
+			VAR Fmt =
+			    FORMAT(Val, "0.0")
+			
+			-- Recuperar SVG desde el catalogo
+			VAR IconDataURI = [RecenciaIcon]
+			
+			-- Extraer el SVG y recuperar el color hexadecimal
+			VAR SvgRaw =
+			    SUBSTITUTE(
+			        SUBSTITUTE(
+			            IconDataURI,
+			            "data:image/svg+xml;utf8,",
+			            ""
+			        ),
+			        "%23",
+			        "#"
+			    )
+			
+			-- Definir dimensiones del SVG
+			VAR SvgIcon =
+			    SUBSTITUTE(
+			        SvgRaw,
+			        "<svg ",
+			        "<svg width='58' height='58' "
+			    )
+			
+			-- Estilo de la tarjeta
+			VAR CardStyle =
+			    "background:#FFFFFF;
+			     border:none;
+			     border-radius:5px;
+			     box-shadow:none;
+			     padding:10px 14px;
+			     display:flex;
+			     flex-direction:row;
+			     align-items:center;
+			     justify-content:flex-start;
+			     gap:12px;
+			     min-width:160px;
+			     height:100%;
+			     font-family:'Segoe UI',sans-serif;
+			     box-sizing:border-box;"
+			
+			-- Estilo del contenedor del icono
+			VAR IconStyle =
+			    "width:84px;
+			     height:84px;
+			     min-width:84px;
+			     border-radius:50%;
+			     background:#F0E6F0;
+			     display:flex;
+			     align-items:center;
+			     justify-content:center;
+			     margin:0;"
+			
+			-- Estilo del valor
+			VAR ValueStyle =
+			    "font-size:45px;
+			     font-weight:600;
+			     color:#2D1B2C;
+			     line-height:1.2;
+			     white-space:nowrap;"
+			
+			-- Estilo de la etiqueta
+			VAR LabelStyle =
+			    "font-size:15px;
+			     color:#6B5D6C;
+			     text-align:left;
+			     margin-top:3px;
+			     font-weight:500;
+			     letter-spacing:0.2px;"
+			
+			RETURN
+			
+			IF(
+			    ISBLANK(IconDataURI),
+			    BLANK(),
+			
+			    "<div style='" & CardStyle & "'>" &
+			
+			        "<div style='" & IconStyle & "'>" &
+			            SvgIcon &
+			        "</div>" &
+			
+			        "<div style='display:flex;
+			                     flex-direction:column;
+			                     justify-content:center;
+			                     min-width:0;'>" &
+			
+			            "<div style='" & ValueStyle & "'>" &
+			                Fmt &
+			            "</div>" &
+			
+			            "<div style='" & LabelStyle & "'>" &
+			                "Recencia media (días)" &
+			            "</div>" &
+			
+			        "</div>" &
+			
+			    "</div>"
+			)
+			
+			```
+		displayFolder: HTML
+		lineageTag: bb10abf5-0f77-465d-8ac9-f23c9f10741d
+
+	measure 'Title KPI dinamico clientes rentables' = ```
+			
+			VAR _KPISeleccionado =
+			    SELECTCOLUMNS(
+			        SUMMARIZE(
+			            'KPI Clientes y valor',
+			            'KPI Clientes y valor'[KPI Clientes y valor],
+			            'KPI Clientes y valor'[KPI Clientes y valor Campos]
+			        ),
+			        "KPI", 'KPI Clientes y valor'[KPI Clientes y valor]
+			    )
+			RETURN
+			    IF(
+			        COUNTROWS(_KPISeleccionado) = 1,
+			        MAXX(_KPISeleccionado, [KPI]),
+			        "Margen %"
+			    ) & "- Por Top 15 clientes"
+			
+			```
+		displayFolder: 08 UX
+		lineageTag: 59300812-cc3e-4f4d-82a6-4fa1c11e8bec
+
+	measure 'Color Grupo Valor' =
+			
+			VAR Grupo =
+			    SELECTEDVALUE(DimCliente[Grupo de valor])
+			
+			RETURN
+			    SWITCH(
+			        Grupo,
+			        "Alto valor", "#008000",
+			        "Resto", "#000000",
+			        "#000000"
+			    )
+		displayFolder: 08 UX
+		lineageTag: 23da46c1-f612-4664-be55-c4debfcb3200
+
+	measure 'Ingresos Alto Valor' = ```
+			
+			CALCULATE(
+			    [Total Ventas], 
+			    FILTER(DimCliente, DimCliente[high_monetary] = TRUE)
+			)
+			```
+		displayFolder: 01 Base
+		lineageTag: 87ee2a22-99a1-4ef7-b1d3-8754832cd132
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Frecuencia promedio (activos)' =
+			
+			CALCULATE(
+			    AVERAGE(DimCliente[frequency_snapshot]),
+			    FILTER(DimCliente, [Clientes activos 90d])
+			)
+		displayFolder: 01 Base
+		lineageTag: c0fe844b-418c-4029-8028-df6647c8bc0c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'dias envio promedio' =
+			
+			AVERAGE(FactVentas[dias_envio])
+		displayFolder: 01 Base
+		lineageTag: 20fbd3d2-0700-46c4-b06b-3402e1c202eb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'KPI Card Tiempo medio envío' = ```
+			
+			VAR Val = [dias envio promedio]
+			
+			-- Formato del valor
+			VAR Fmt =
+			    FORMAT(Val, "0")
+			
+			-- Recuperar SVG desde el catalogo
+			VAR IconDataURI = [RecenciaIcon]
+			
+			-- Extraer el SVG y recuperar el color hexadecimal
+			VAR SvgRaw =
+			    SUBSTITUTE(
+			        SUBSTITUTE(
+			            IconDataURI,
+			            "data:image/svg+xml;utf8,",
+			            ""
+			        ),
+			        "%23",
+			        "#"
+			    )
+			
+			-- Definir dimensiones del SVG
+			VAR SvgIcon =
+			    SUBSTITUTE(
+			        SvgRaw,
+			        "<svg ",
+			        "<svg width='58' height='58' "
+			    )
+			
+			-- Estilo de la tarjeta
+			VAR CardStyle =
+			    "background:#FFFFFF;
+			     border:none;
+			     border-radius:5px;
+			     box-shadow:none;
+			     padding:10px 14px;
+			     display:flex;
+			     flex-direction:row;
+			     align-items:center;
+			     justify-content:flex-start;
+			     gap:12px;
+			     min-width:160px;
+			     height:100%;
+			     font-family:'Segoe UI',sans-serif;
+			     box-sizing:border-box;"
+			
+			-- Estilo del contenedor del icono
+			VAR IconStyle =
+			    "width:84px;
+			     height:84px;
+			     min-width:84px;
+			     border-radius:50%;
+			     background:#F0E6F0;
+			     display:flex;
+			     align-items:center;
+			     justify-content:center;
+			     margin:0;"
+			
+			-- Estilo del valor
+			VAR ValueStyle =
+			    "font-size:45px;
+			     font-weight:600;
+			     color:#2D1B2C;
+			     line-height:1.2;
+			     white-space:nowrap;"
+			
+			-- Estilo de la etiqueta
+			VAR LabelStyle =
+			    "font-size:15px;
+			     color:#6B5D6C;
+			     text-align:left;
+			     margin-top:3px;
+			     font-weight:500;
+			     letter-spacing:0.2px;"
+			
+			RETURN
+			
+			IF(
+			    ISBLANK(IconDataURI),
+			    BLANK(),
+			
+			    "<div style='" & CardStyle & "'>" &
+			
+			        "<div style='" & IconStyle & "'>" &
+			            SvgIcon &
+			        "</div>" &
+			
+			        "<div style='display:flex;
+			                     flex-direction:column;
+			                     justify-content:center;
+			                     min-width:0;'>" &
+			
+			            "<div style='" & ValueStyle & "'>" &
+			                Fmt &
+			            "</div>" &
+			
+			            "<div style='" & LabelStyle & "'>" &
+			                "Tiempo medio de envío (días)" &
+			            "</div>" &
+			
+			        "</div>" &
+			
+			    "</div>"
+			)
+			
+			```
+		lineageTag: 76022c85-d75c-4abd-baf0-078b9aab7d40
+
+	measure 'pedidos mismo dia' =
+			
+			CALCULATE(
+			    [Pedidos], FactVentas[dias_envio] = 0
+			)
+			//Pedidos enviados el mismo día
+		formatString: 0
+		lineageTag: 46423513-89b1-4239-bfac-365b69d8ef17
+
+	measure '% Pedidos mismo dia' =
+			
+			DIVIDE(
+			    [pedidos mismo dia], [Pedidos]
+			)
+			// % Pedidos mismo día sobre total
+		lineageTag: d6d01afe-edf3-4435-8576-0e47bf9bf5c1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure enviosIcon =
+			
+			VAR IconoType = "Truck"
+			
+			VAR Color = "48293E"
+			
+			RETURN
+			IconSelector(IconoType, Color)
+		displayFolder: Iconos SVG
+		lineageTag: 0864f255-5cae-4ef0-9995-58bbb0f93d96
+
+	measure 'KPI Card % Descuento medio ponderado' = ```
+			
+			VAR Val = [Descuento medio ponderado]
+			
+			-- Formato del valor
+			VAR Fmt =
+			    FORMAT(Val, "0.0%")
+			
+			-- Recuperar SVG desde el catalogo
+			VAR IconDataURI = [DescuentoIcon]
+			
+			-- Extraer el SVG y recuperar el color hexadecimal
+			VAR SvgRaw =
+			    SUBSTITUTE(
+			        SUBSTITUTE(
+			            IconDataURI,
+			            "data:image/svg+xml;utf8,",
+			            ""
+			        ),
+			        "%23",
+			        "#"
+			    )
+			
+			-- Definir dimensiones del SVG
+			VAR SvgIcon =
+			    SUBSTITUTE(
+			        SvgRaw,
+			        "<svg ",
+			        "<svg width='58' height='58' "
+			    )
+			
+			-- Estilo de la tarjeta
+			VAR CardStyle =
+			    "background:#FFFFFF;
+			     border:none;
+			     border-radius:5px;
+			     box-shadow:none;
+			     padding:10px 14px;
+			     display:flex;
+			     flex-direction:row;
+			     align-items:center;
+			     justify-content:flex-start;
+			     gap:12px;
+			     min-width:160px;
+			     height:100%;
+			     font-family:'Segoe UI',sans-serif;
+			     box-sizing:border-box;"
+			
+			-- Estilo del contenedor del icono
+			VAR IconStyle =
+			    "width:84px;
+			     height:84px;
+			     min-width:84px;
+			     border-radius:50%;
+			     background:#F0E6F0;
+			     display:flex;
+			     align-items:center;
+			     justify-content:center;
+			     margin:0;"
+			
+			-- Estilo del valor
+			VAR ValueStyle =
+			    "font-size:45px;
+			     font-weight:600;
+			     color:#2D1B2C;
+			     line-height:1.2;
+			     white-space:nowrap;"
+			
+			-- Estilo de la etiqueta
+			VAR LabelStyle =
+			    "font-size:15px;
+			     color:#6B5D6C;
+			     text-align:left;
+			     margin-top:3px;
+			     font-weight:500;
+			     letter-spacing:0.2px;"
+			
+			RETURN
+			
+			IF(
+			    ISBLANK(IconDataURI),
+			    BLANK(),
+			
+			    "<div style='" & CardStyle & "'>" &
+			
+			        "<div style='" & IconStyle & "'>" &
+			            SvgIcon &
+			        "</div>" &
+			
+			        "<div style='display:flex;
+			                     flex-direction:column;
+			                     justify-content:center;
+			                     min-width:0;'>" &
+			
+			            "<div style='" & ValueStyle & "'>" &
+			                Fmt &
+			            "</div>" &
+			
+			            "<div style='" & LabelStyle & "'>" &
+			                "Descuento medio ponderado" &
+			            "</div>" &
+			
+			        "</div>" &
+			
+			    "</div>"
+			)
+			
+			```
+		lineageTag: b3a20c7d-2b05-4a24-8b2c-9b28abef7d36
+
+	measure 'KPI Card Margen Descuento' = ```
+			
+			VAR MargenCon = [Margen con descuento]
+			VAR MargenSin = [Margen sin descuento]
+			VAR Fmt = " " & FORMAT ( MargenCon, "0.0%" ) & " |  " & FORMAT ( MargenSin, "0.0%" )
+			VAR IconDataURI = [ProductosPerdidaIcon]
+			VAR SvgRaw = SUBSTITUTE ( SUBSTITUTE ( IconDataURI, "data:image/svg+xml;utf8,", "" ), "%23", "#" )
+			VAR SvgIcon = SUBSTITUTE ( SvgRaw, "<svg ", "<svg width='58' height='58' " )
+			
+			VAR CardStyle = 
+			"background:#FFFFFF;
+			border:none;
+			border-radius:none;
+			box-shadow:none;
+			padding:12px 16px;
+			display:flex;
+			flex-direction:row;
+			align-items:center;
+			justify-content:flex-start;
+			gap:14px;min-width:180px;
+			height:100%;
+			font-family:'Segoe UI',sans-serif;box-sizing:border-box;"
+			
+			VAR IconBoxStyle = 
+			"width:84px;height:84px;
+			min-width:84px;
+			border-radius:50%;
+			background:#F0E6F0;
+			display:flex;
+			align-items:center;
+			justify-content:center;
+			margin:0;"
+			
+			VAR ValueStyle = 
+			"font-size:38px;
+			font-weight:600;
+			color:#2D1B2C;
+			line-height:1.1;
+			white-space:nowrap;"
+			
+			VAR LabelStyle = 
+			"font-size:15px;
+			color:#6B5D6C;
+			text-align:left;
+			margin-top:4px;
+			font-weight:500;"
+			
+			RETURN
+			"<div style='" & CardStyle & "'>" &
+			    "<div style='" & IconBoxStyle & "'>" & SvgIcon & "</div>" &
+			    "<div style='min-width:0;display:flex;flex-direction:column;justify-content:center;'>" &
+			        "<div style='" & ValueStyle & "'>" & Fmt & "</div>" &
+			        "<div style='" & LabelStyle & "'>Margen % (Con vs Sin Descuento)</div>" &
+			    "</div>" &
+			"</div>"
+			```
+		lineageTag: 2adc6245-72e7-4653-ba7e-424e183e30a4
+
+	measure 'Insight panel operaciones' = ```
+			
+			VAR DiasProm = [dias envio promedio]
+			VAR PctSameDay = [% Pedidos mismo dia]
+			VAR MargenConDesc = [Margen con descuento]
+			VAR MargenSinDesc = [Margen sin descuento]
+			VAR BrechaPP = [Brecha de margen pp]
+			VAR PctVentasDesc = [% Ventas con descuento]
+			VAR Coef = [Coeficiente descuento]                      -- -249.67 (por 1.0 = 100%) 
+			VAR CoefPorPP = [Coeficiente por pp]                    -- -2.4967 por 1 pp
+			VAR ICLow = [IC 95% inferior] / 100                     -- -2.845
+			VAR ICHigh = [IC 95% superior] / 100                    -- -2.148
+			VAR Pval = [p valor]
+			
+			-- Rangos de descuento críticos (desde analisis_descuentos.csv)
+			VAR Margen20_30 = -0.1006
+			VAR Margen30_40 = -0.1944
+			VAR Margen40_100 = -0.7740
+			
+			-- Estilos base
+			VAR ContainerStyle = "background:#FFFFFF;border:1px solid #E8E5E9;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,0.06);padding:20px 24px;font-family:'Segoe UI',sans-serif;color:#2D1B2C;line-height:1.5;"
+			VAR TitleStyle = "font-size:16px;font-weight:600;color:#4A3549;margin-bottom:16px;display:flex;align-items:center;gap:8px;"
+			VAR CardStyle = "background:#FAF9FA;border:1px solid #F0E6F0;border-radius:8px;padding:14px 16px;margin-bottom:12px;display:flex;gap:12px;align-items:flex-start;"
+			VAR IconStyle = "width:36px;height:36px;min-width:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;"
+			VAR TextStyle = "font-size:13px;color:#3D2E3C;line-height:1.5;flex:1;"
+			VAR BadgeStyle = "font-size:11px;font-weight:600;padding:2px 8px;border-radius:12px;display:inline-block;margin-left:8px;"
+			
+			-- Insight 1: ALERTA DESCUENTOS (Rojo)
+			VAR Insight1Icon = "<svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='#E53935' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><line x1='12' y1='8' x2='12' y2='12'/><line x1='12' y1='16' x2='12.01' y2='16'/></svg>"
+			VAR Insight1Badge = "<span style='" & BadgeStyle & "background:#FDECEA;color:#E53935;'>CRÍTICO</span>"
+			VAR Insight1Text = "Los descuentos superiores al <b>20%</b> destruyen rentabilidad de forma severa: el rango 20-30% genera margen <b>-10.1%</b>, 30-40% <b>-19.4%</b> y 40-100% <b>-77.4%</b>."
+			
+			-- Insight 2: HALLAZGO CON VS SIN DESCUENTO (Azul)
+			VAR Insight2Icon = "<svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='#0078D4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><line x1='19' y1='5' x2='5' y2='19'/><circle cx='6.5' cy='6.5' r='2.5'/><circle cx='17.5' cy='17.5' r='2.5'/></svg>"
+			VAR Insight2Badge = "<span style='" & BadgeStyle & "background:#E8F1FB;color:#0078D4;'>HALLAZGO</span>"
+			VAR Insight2Text = "El <b>" & FORMAT ( PctVentasDesc, "0.0%" ) & "</b> de las ventas se realiza con descuento y su margen es <b>" & FORMAT ( MargenConDesc, "0.0%" ) & "</b>, frente a <b>" & FORMAT ( MargenSinDesc, "0.0%" ) & "</b> sin descuento: una brecha de <b>" & FORMAT ( ABS ( BrechaPP ) * 100, "0.0" ) & " pp</b> de rentabilidad."
+			
+			-- Insight 3: SENSIBILIDAD MODELO (Morada)
+			VAR Insight3Icon = "<svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='#A895A8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2L2 7l10 5 10-5-10-5z'/><path d='M2 17l10 5 10-5'/><path d='M2 12l10 5 10-5'/></svg>"
+			VAR Insight3Badge = "<span style='" & BadgeStyle & "background:#F0E6F0;color:#A895A8;'>MODELO</span>"
+			VAR Insight3Text = "Por cada <b>1 pp</b> de descuento adicional, el beneficio cae <b>$" & FORMAT ( ABS ( CoefPorPP ), "#,0.00" ) & "</b> en promedio (IC 95%: -$" & FORMAT ( ABS ( ICLOW ), "#,0.00" ) & " a -$" & FORMAT ( ABS ( ICHIGH ), "#,0.00" ) & ", p < 0.001)."
+			
+			-- Insight 4: LOGÍSTICA (Verde)
+			VAR Insight4Icon = "<svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='#00B050' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M22 11.08V12a10 10 0 1 1-5.93-9.14'/><polyline points='22 4 12 14.01 9 11.01'/></svg>"
+			VAR Insight4Badge = "<span style='" & BadgeStyle & "background:#E8F5E9;color:#00B050;'>OK</span>"
+			VAR Insight4Text = "Tiempo medio de entrega global: <b>" & FORMAT ( DiasProm, "0.0" ) & " días</b>. El modo <b>Standard</b> (5.0 días) concentra el 60% de envíos con margen saludable. Same Day (<b>" & FORMAT ( PctSameDay, "0.0%" ) & "</b> de pedidos) cumple SLA."
+			
+			RETURN
+			"<div style='" & ContainerStyle & "'>" &
+			    "<div style='" & TitleStyle & "'>" &
+			        "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='#4A3549' stroke-width='2'><path d='M13 2L3 14h9l-1 8 10-12h-9l1-8z'/></svg>" &
+			        "Insights Ejecutivos — Operaciones y Descuentos" &
+			    "</div>" &
+			    "<div style='" & CardStyle & "'>" &
+			        "<div style='" & IconStyle & "background:#FDECEA;'>" & Insight1Icon & "</div>" &
+			        "<div style='" & TextStyle & "'>" & Insight1Text & " " & Insight1Badge & "</div>" &
+			    "</div>" &
+			    "<div style='" & CardStyle & "'>" &
+			        "<div style='" & IconStyle & "background:#E8F1FB;'>" & Insight2Icon & "</div>" &
+			        "<div style='" & TextStyle & "'>" & Insight2Text & " " & Insight2Badge & "</div>" &
+			    "</div>" &
+			    "<div style='" & CardStyle & "'>" &
+			        "<div style='" & IconStyle & "background:#F0E6F0;'>" & Insight3Icon & "</div>" &
+			        "<div style='" & TextStyle & "'>" & Insight3Text & " " & Insight3Badge & "</div>" &
+			    "</div>" &
+			    "<div style='" & CardStyle & "'>" &
+			        "<div style='" & IconStyle & "background:#E8F5E9;'>" & Insight4Icon & "</div>" &
+			        "<div style='" & TextStyle & "'>" & Insight4Text & " " & Insight4Badge & "</div>" &
+			    "</div>" &
+			"</div>"
+			```
+		lineageTag: c144fa9a-097f-40f3-9d3a-795706bd4ad4
+
+	measure '% Pedidos por Modo Envio' =
+			
+			DIVIDE(
+			    [Pedidos],
+			    CALCULATE(
+			        [Pedidos],
+			        REMOVEFILTERS(FactVentas[ship_mode])
+			    ),
+			    0
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 72c9f54f-035b-4960-97ec-208496816c5b
+
+	measure 'Title KPI dinamico modo de envio' =
+			
+			VAR _KPISeleccionado =
+			    SELECTCOLUMNS(
+			        SUMMARIZE(
+			            'KPI Operaciones',
+			            'KPI Operaciones'[KPI Operaciones],
+			            'KPI Operaciones'[KPI Operaciones Campos]
+			        ),
+			        "KPI", 'KPI Operaciones'[KPI Operaciones]
+			    )
+			
+			RETURN
+			    IF(
+			        COUNTROWS(_KPISeleccionado) = 1,
+			        MAXX(_KPISeleccionado, [KPI]),
+			        "Margen %"
+			    ) & "- por Modo de envío"
+		lineageTag: ded33393-dc58-493b-a9d3-ae91a5e63dec
+
+	measure 'Color Maximo Modo Envio' = ```
+			
+			VAR _KPISeleccionado =
+			    MAXX(
+			        SUMMARIZE(
+			            'KPI Operaciones',
+			            'KPI Operaciones'[KPI Operaciones],
+			            'KPI Operaciones'[KPI Operaciones Campos]
+			        ),
+			        'KPI Operaciones'[KPI Operaciones]
+			    )
+			
+			VAR _ValorActual =
+			    SWITCH(
+			        _KPISeleccionado,
+			        "Días envío promedio", [dias envio promedio],
+			        "% Pedidos", [% Pedidos por Modo Envio],
+			        "Margen %", [Margen %],
+			        "Total Ventas", [Total Ventas],
+			        BLANK()
+			    )
+			
+			VAR _ValorMaximo =
+			    MAXX(
+			        ALLSELECTED(FactVentas[ship_mode]),
+			        CALCULATE(
+			            SWITCH(
+			                _KPISeleccionado,
+			                "Días envío promedio", [dias envio promedio],
+			                "% Pedidos", [% Pedidos por Modo Envio],
+			                "Margen %", [Margen %],
+			                "Total Ventas", [Total Ventas],
+			                BLANK()
+			            )
+			        )
+			    )
+			
+			RETURN
+			    IF(
+			        NOT ISBLANK(_ValorActual)
+			            && _ValorActual = _ValorMaximo,
+			        "#48293E",
+			        "#D9D9D9"
+			    )
+			
+			```
+		lineageTag: e13ecd6b-c03e-46d0-92af-72d627ddd331
 
 	column x
 		lineageTag: e8547e4f-8d7b-457a-bcd5-85e81a26f98d

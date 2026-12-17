@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Identifica los estados con mayores o menores beneficios mediante las opciones Top5 y Bottom5. Usa el filtro de región para delimitar el análisis geográfico.",
+                    "value": "Identifica que estados generan mayores ganancias o pérdidas, color verde para ganancias, rojo para pérdidas.",
                     "textStyle": {
                       "fontSize": "14pt",
                       "color": "#999999"
