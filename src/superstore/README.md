@@ -39,8 +39,8 @@ data/raw (CSV cp1252)
 ```python
 from superstore.config import load_settings
 
-settings = load_settings()                     # descubre la raíz por pyproject.toml
-settings = load_settings(k_max=4)              # overrides explícitos
+settings = load_settings()  # descubre la raíz por pyproject.toml
+settings = load_settings(k_max=4)  # overrides explícitos
 settings = load_settings(reference_date="2017-12-31")
 ```
 
@@ -61,8 +61,10 @@ settings = load_settings(reference_date="2017-12-31")
 ```python
 from superstore.io import read_raw
 from superstore.etl import (
-    clean_superstore, build_quality_summary,
-    build_product_dimension, build_customer_dimension,
+    clean_superstore,
+    build_quality_summary,
+    build_product_dimension,
+    build_customer_dimension,
 )
 
 raw = read_raw(settings.raw_path, encoding=settings.encoding)
@@ -83,8 +85,12 @@ customer_dim = build_customer_dimension(clean)
 
 ```python
 from superstore.metrics import (
-    overall_metrics, monthly_summary, performance_summary,
-    product_profitability, discount_summary, spearman_association,
+    overall_metrics,
+    monthly_summary,
+    performance_summary,
+    product_profitability,
+    discount_summary,
+    spearman_association,
     fit_discount_models,
 )
 
@@ -107,8 +113,12 @@ models = fit_discount_models(clean)
 
 ```python
 from superstore.rfm import (
-    build_rfm, add_customer_flags, validate_rfm,
-    summarize_customer_value, select_high_value, high_value_metrics,
+    build_rfm,
+    add_customer_flags,
+    validate_rfm,
+    summarize_customer_value,
+    select_high_value,
+    high_value_metrics,
 )
 
 rfm = build_rfm(clean, reference_date=settings.reference_date)
@@ -131,9 +141,14 @@ concentration = high_value_metrics(rfm)
 
 ```python
 from superstore.segmentation import (
-    prepare_features, evaluate_k, select_best_k,
-    fit_segmentation, profile_clusters,
-    save_segmentation_artifacts, load_segmentation_artifacts, predict_clusters,
+    prepare_features,
+    evaluate_k,
+    select_best_k,
+    fit_segmentation,
+    profile_clusters,
+    save_segmentation_artifacts,
+    load_segmentation_artifacts,
+    predict_clusters,
 )
 
 features, scaler, _ = prepare_features(rfm, settings.rfm_variables)
