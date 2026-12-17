@@ -2,9 +2,9 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "347367554d7ca14bb5b7",
   "position": {
-    "x": 1270,
-    "y": 384.28571428571433,
-    "z": 5000,
+    "x": 48,
+    "y": 10.285714285714334,
+    "z": 3500,
     "height": 41.428571428571431,
     "width": 285.71428571428572,
     "tabOrder": 5000
@@ -19,6 +19,77 @@
               "expr": {
                 "Literal": {
                   "Value": "'1f0af87040a4ee48ba94'"
+                }
+              }
+            },
+            "bookmarkGroup": {
+              "expr": {
+                "Literal": {
+                  "Value": "'42bc46c685910a51d037'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "fill": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": -0.1
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 2,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "selected"
+          }
+        }
+      ],
+      "outline": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -43,5 +114,6 @@
     },
     "drillFilterOtherVisuals": true
   },
+  "parentGroupName": "4a999c099b3d5f8cb566",
   "howCreated": "InsertVisualButton"
 }

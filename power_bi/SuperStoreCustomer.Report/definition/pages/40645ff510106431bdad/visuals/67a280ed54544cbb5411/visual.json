@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "67a280ed54544cbb5411",
+  "position": {
+    "x": 131.25,
+    "y": 533.75,
+    "z": 1000,
+    "height": 463.75,
+    "width": 463.75
+  },
+  "visualGroup": {
+    "displayName": "T6-tutorial",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "eb0b1767cf6be04e42d1",
+  "isHidden": true
+}

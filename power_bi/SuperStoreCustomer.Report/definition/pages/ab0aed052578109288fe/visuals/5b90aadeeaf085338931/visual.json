@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "5b90aadeeaf085338931",
+  "position": {
+    "x": 0,
+    "y": 95.521367521367509,
+    "z": 2000,
+    "height": 75.259259259259267,
+    "width": 300.14578316151466,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Este tutorial te ayudará a navegar y entender el Dashboard.",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#999999"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "ef0b3d542135d20cee8a"
+}

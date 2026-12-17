@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "5c3aa76006acd62ceef2",
+  "position": {
+    "x": 0,
+    "y": 129.13800335570477,
+    "z": 2000,
+    "height": 138.86199664429529,
+    "width": 295,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Identifica los estados con mayores o menores beneficios mediante las opciones Top5 y Bottom5. Usa el filtro de región para delimitar el análisis geográfico.",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#999999"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "d7afc365e707bef68560"
+}

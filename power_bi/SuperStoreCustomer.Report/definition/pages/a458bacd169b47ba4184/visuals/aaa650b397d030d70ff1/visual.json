@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "aaa650b397d030d70ff1",
+  "position": {
+    "x": 14.285714285714286,
+    "y": 24.857142857142858,
+    "z": 1000,
+    "height": 602.85714285714289,
+    "width": 794.28571428571433,
+    "tabOrder": 1000
+  },
+  "visualGroup": {
+    "displayName": "Matriz",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "9e2842fc06e98323f63a"
+}

@@ -1,6 +1,26 @@
-/// Dimensión de cliente enriquecida con RFM, alto valor, cluster y PCA.
 table DimCliente
 	lineageTag: aca84856-0be9-416b-a278-bbdd22aa0914
+
+	measure 'Promedio de recency score' =
+			
+			AVERAGE(DimCliente[Recency_Score])
+		lineageTag: 15bdceab-9f0d-4209-9fc2-fb67380fe7bf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Promedio de Frecuency score' =
+			
+			AVERAGE(DimCliente[Frequency_Score])
+		lineageTag: f54dbceb-d282-420b-8dc0-2c251bdf92f7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Promedio de Monetary score' =
+			
+			AVERAGE(DimCliente[Monetary_Score])
+		lineageTag: e5bdd74a-2612-42c9-96bf-2c354d15615e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column customer_id
 		dataType: string
@@ -103,17 +123,20 @@ table DimCliente
 
 	column frequency_snapshot
 		dataType: int64
-		isHidden
 		lineageTag: 82d3e017-de65-4dae-b207-621ae61830a3
 		summarizeBy: none
 		sourceColumn: frequency_snapshot
 
+		changedProperty = IsHidden
+
 	column monetary_snapshot
 		dataType: double
-		isHidden
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
 		lineageTag: f545c6e7-839b-426e-845c-5934a6d0b850
 		summarizeBy: none
 		sourceColumn: monetary_snapshot
+
+		changedProperty = IsHidden
 
 	column profit_snapshot
 		dataType: double
@@ -124,10 +147,11 @@ table DimCliente
 
 	column high_monetary
 		dataType: boolean
-		isHidden
 		lineageTag: 2f289886-e21e-4378-8959-d37b4e447510
 		summarizeBy: none
 		sourceColumn: high_monetary
+
+		changedProperty = IsHidden
 
 	column positive_profit
 		dataType: boolean
@@ -148,10 +172,11 @@ table DimCliente
 
 	column cluster
 		dataType: int64
-		isHidden
 		lineageTag: 076acf77-8a22-44b1-a7d9-66c2c376dd46
 		summarizeBy: none
 		sourceColumn: cluster
+
+		changedProperty = IsHidden
 
 	column pca_1
 		dataType: double
@@ -188,10 +213,57 @@ table DimCliente
 		summarizeBy: none
 		sourceColumn: Rentabilidad
 
+	column Recency_Score
+		dataType: int64
+		formatString: 0
+		lineageTag: 8a9cce67-adc0-4a3b-afa3-34c268d35fd1
+		summarizeBy: none
+		sourceColumn: Recency_Score
+
+		annotation SummarizationSetBy = Automatic
+
+	column Frequency_Score
+		dataType: int64
+		formatString: 0
+		lineageTag: 34b23886-a5d7-4783-8376-f1d8f21a0348
+		summarizeBy: none
+		sourceColumn: Frequency_Score
+
+		annotation SummarizationSetBy = Automatic
+
+	column Monetary_Score
+		dataType: int64
+		formatString: 0
+		lineageTag: db55797c-6e09-43eb-8407-0d8d76e29e78
+		summarizeBy: none
+		sourceColumn: Monetary_Score
+
+		annotation SummarizationSetBy = Automatic
+
+	column RFM_Score
+		dataType: int64
+		formatString: 0
+		lineageTag: cc2e1f80-5c48-484f-bf61-0e622ba64f70
+		summarizeBy: none
+		sourceColumn: RFM_Score
+
+		annotation SummarizationSetBy = Automatic
+
+	column RFM_Segment
+		dataType: string
+		lineageTag: 87ddf6ee-5cff-421e-8991-d5a895c3c943
+		summarizeBy: none
+		sourceColumn: RFM_Segment
+
+		annotation SummarizationSetBy = Automatic
+
 	partition DimCliente = m
 		mode: import
-		source =
+		source = ```
 				let
+				    // ═══════════════════════════════════════════════════════════════════
+				    // 1. CARGA DE FUENTES
+				    // ═══════════════════════════════════════════════════════════════════
 				    Cliente = Csv.Document(File.Contents(RutaDatos & "\final\customer_dim.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    ClienteHeaders = Table.PromoteHeaders(Cliente, [PromoteAllScalars=true]),
 				    ClienteTipos = Table.TransformColumnTypes(ClienteHeaders, {
@@ -229,19 +301,106 @@ table DimCliente
 				        {"pca_1", type number},
 				        {"pca_2", type number}
 				    }),
+				
+				    // ═══════════════════════════════════════════════════════════════════
+				    // 2. JOINS Y EXPANSIÓN
+				    // ═══════════════════════════════════════════════════════════════════
 				    MergeRFM = Table.NestedJoin(ClienteTipos, {"customer_id"}, RFMTipos, {"customer_id"}, "RFM", JoinKind.LeftOuter),
 				    ExpandRFM = Table.ExpandTableColumn(MergeRFM, "RFM", {"recency", "frequency", "monetary", "profit", "high_monetary", "positive_profit", "reference_date"}, {"recency", "frequency", "monetary", "profit", "high_monetary", "positive_profit", "reference_date"}),
 				    MergeSeg = Table.NestedJoin(ExpandRFM, {"customer_id"}, SegTipos, {"customer_id"}, "Seg", JoinKind.LeftOuter),
 				    ExpandSeg = Table.ExpandTableColumn(MergeSeg, "Seg", {"cluster", "pca_1", "pca_2"}, {"cluster", "pca_1", "pca_2"}),
+				
+				    // ═══════════════════════════════════════════════════════════════════
+				    // 3. RENAME
+				    // ═══════════════════════════════════════════════════════════════════
 				    Rename = Table.RenameColumns(ExpandSeg, {
 				        {"orders", "orders_snapshot"},
 				        {"frequency", "frequency_snapshot"},
 				        {"monetary", "monetary_snapshot"},
 				        {"profit", "profit_snapshot"}
 				    }),
-				    ClusterEtiqueta = Table.AddColumn(Rename, "Cluster Etiqueta", each if [cluster] = 1 then "Cluster 1 · Alto valor" else "Cluster 0 · Base", type text),
+				
+				    // ═══════════════════════════════════════════════════════════════════
+				    // 4. CÁLCULO RFM SCORES
+				    // ═══════════════════════════════════════════════════════════════════
+				    // --- Quintiles (P20, P40, P60, P80) ---
+				    RecencyList = List.Buffer(Rename[recency]),
+				    R_P20 = List.Percentile(RecencyList, 0.20),
+				    R_P40 = List.Percentile(RecencyList, 0.40),
+				    R_P60 = List.Percentile(RecencyList, 0.60),
+				    R_P80 = List.Percentile(RecencyList, 0.80),
+				
+				    FreqList = List.Buffer(Rename[frequency_snapshot]),
+				    F_P20 = List.Percentile(FreqList, 0.20),
+				    F_P40 = List.Percentile(FreqList, 0.40),
+				    F_P60 = List.Percentile(FreqList, 0.60),
+				    F_P80 = List.Percentile(FreqList, 0.80),
+				
+				    MonList = List.Buffer(Rename[monetary_snapshot]),
+				    M_P20 = List.Percentile(MonList, 0.20),
+				    M_P40 = List.Percentile(MonList, 0.40),
+				    M_P60 = List.Percentile(MonList, 0.60),
+				    M_P80 = List.Percentile(MonList, 0.80),
+				
+				    // --- Scores 1-5 ---
+				    AddR = Table.AddColumn(Rename, "Recency_Score", each
+				        if [recency] <= R_P20 then 5
+				        else if [recency] <= R_P40 then 4
+				        else if [recency] <= R_P60 then 3
+				        else if [recency] <= R_P80 then 2
+				        else 1, Int64.Type),
+				
+				    AddRF = Table.AddColumn(AddR, "Frequency_Score", each
+				        if [frequency_snapshot] <= F_P20 then 1
+				        else if [frequency_snapshot] <= F_P40 then 2
+				        else if [frequency_snapshot] <= F_P60 then 3
+				        else if [frequency_snapshot] <= F_P80 then 4
+				        else 5, Int64.Type),
+				
+				    AddRFM = Table.AddColumn(AddRF, "Monetary_Score", each
+				        if [monetary_snapshot] <= M_P20 then 1
+				        else if [monetary_snapshot] <= M_P40 then 2
+				        else if [monetary_snapshot] <= M_P60 then 3
+				        else if [monetary_snapshot] <= M_P80 then 4
+				        else 5, Int64.Type),
+				
+				    // --- RFM combinado + Segmento ---
+				    AddCombined = Table.AddColumn(AddRFM, "RFM_Score", each
+				        [Recency_Score] * 100 + [Frequency_Score] * 10 + [Monetary_Score], Int64.Type),
+				
+				
+				    AddSegment = Table.AddColumn(AddCombined, "RFM_Segment", each
+				        let
+				            R = [Recency_Score], F = [Frequency_Score], M = [Monetary_Score]
+				        in
+				            if R >= 4 and F >= 4 and M >= 4 then "Campeones"
+				            else if R >= 3 and F >= 4 and M >= 3 then "Clientes leales"
+				            else if R >= 3 and F >= 3 and M >= 3 then "Leales potenciales"
+				            else if R >= 4 and F <= 2 and M >= 3 then "Clientes nuevos"
+				            else if R >= 3 and M >= 4 then "Grandes"
+				            else if R <= 2 and F >= 3 and M >= 3 then "En riesgo"
+				            else if R <= 2 and F >= 3 and M <= 2 then "Requieren atención"
+				            else if R >= 3 and F <= 2 and M <= 2 then "Prometedores"
+				            else if R <= 2 and F <= 2 and M <= 2 then "Perdidos"
+				            else "Otros", type text),
+				
+				    ClusterEtiqueta = Table.AddColumn(AddSegment, "Cluster Etiqueta", each if [cluster] = 1 then "Cluster 1 · Alto valor" else "Cluster 0 · Base", type text),
 				    AltoValor = Table.AddColumn(ClusterEtiqueta, "Alto valor", each if [high_monetary] = true then "Alto valor" else "Resto", type text),
-				    Rentabilidad = Table.AddColumn(AltoValor, "Rentabilidad", each if [positive_profit] = true then "Rentable" else "No rentable", type text)
+				    Rentabilidad = Table.AddColumn(AltoValor, "Rentabilidad", each if [positive_profit] = true then "Rentable" else "No rentable", type text),
+				    // ═══════════════════════════════════════════════════════════════════
+				    // 6. TIPOS de las columnas RFM
+				    // ═══════════════════════════════════════════════════════════════════
+				    TyposRFM = Table.TransformColumnTypes(Rentabilidad, {
+				        {"Recency_Score", Int64.Type},
+				        {"Frequency_Score", Int64.Type},
+				        {"Monetary_Score", Int64.Type},
+				        {"RFM_Score", Int64.Type},
+				        {"RFM_Segment", type text}
+				    })    
+				
 				in
-				    Rentabilidad
+				    TyposRFM
+				```
+
+	annotation PBI_ResultType = Table
 

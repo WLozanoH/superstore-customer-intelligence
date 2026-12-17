@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "94c03ab8bcda69e921ca",
+  "position": {
+    "x": 0,
+    "y": 129.13800335570477,
+    "z": 2000,
+    "height": 138.86199664429529,
+    "width": 249.99999999999997,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Observa como los ingresos se convierten en beneficio neto. Los colores permiten distinguir los incrementos de las reducciones.",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#999999"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "f2831f634ddc3e2a5de3"
+}

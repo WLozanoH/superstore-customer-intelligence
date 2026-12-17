@@ -1,9 +1,45 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "addbb1038af44ecff37f",
-  "displayName": "Clientes",
+  "displayName": "Clientes y Valor",
   "displayOption": "FitToPage",
   "height": 1080,
   "width": 1920,
-  "visibility": "HiddenInViewMode"
+  "visualInteractions": [
+    {
+      "source": "8e8500ca46d412dc32c3",
+      "target": "c029b2a6e38d2ab14d09",
+      "type": "NoFilter"
+    },
+    {
+      "source": "8e8500ca46d412dc32c3",
+      "target": "1daa00172765b85338f8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "8e8500ca46d412dc32c3",
+      "target": "6475975dbb7e01dbf269",
+      "type": "NoFilter"
+    },
+    {
+      "source": "8e8500ca46d412dc32c3",
+      "target": "b9757f8a2cdd0073c26a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "8e8500ca46d412dc32c3",
+      "target": "73f4d2ca06ed662bfa2d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "8e8500ca46d412dc32c3",
+      "target": "550eded2b9428e0bc36a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "8e8500ca46d412dc32c3",
+      "target": "bce136874dfdb48148bb",
+      "type": "NoFilter"
+    }
+  ]
 }

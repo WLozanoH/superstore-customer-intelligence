@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "45bb73950367e27f1805",
+  "position": {
+    "x": 0,
+    "y": 157.95844857609731,
+    "z": 2000,
+    "height": 204.95867768595045,
+    "width": 286.25
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Tabla cruzada que combina pedidos, días promedio, margen y ventas por región y modo de envío. Úsala para detectar qué región o modo concentra retrasos o márgenes bajos.",
+                    "textStyle": {
+                      "fontSize": "16pt",
+                      "color": "#d1d1d1"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "98e8cd2057c9533faceb"
+}

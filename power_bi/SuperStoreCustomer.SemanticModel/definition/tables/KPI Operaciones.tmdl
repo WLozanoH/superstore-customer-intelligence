@@ -1,0 +1,50 @@
+table 'KPI Operaciones'
+	lineageTag: 1887883d-d980-4a57-b9ae-8468896b1c41
+
+	column 'KPI Operaciones'
+		lineageTag: 007cdac6-c17d-4b8f-874f-60a5a10feaba
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'KPI Operaciones Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'KPI Operaciones Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'KPI Operaciones Campos'
+		isHidden
+		lineageTag: 4f5574d7-0c2c-45f8-9e6d-2ccf1f5b1c3f
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'KPI Operaciones Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'KPI Operaciones Orden'
+		isHidden
+		formatString: 0
+		lineageTag: 93719f08-3179-47c9-850e-b878dbd8a87d
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'KPI Operaciones' = calculated
+		mode: import
+		source =
+				{
+				    ("Días envío promedio", NAMEOF('_Medidas'[dias envio promedio]), 0),
+				    ("% Pedidos", NAMEOF('_Medidas'[% Pedidos por Modo Envio]), 1),
+				    ("Margen %", NAMEOF('_Medidas'[Margen %]), 2),
+				    ("Total Ventas", NAMEOF('_Medidas'[Total Ventas]), 3)
+				}
+
+	annotation PBI_Id = 35957924eaad4c098a8a96de30927c48
+

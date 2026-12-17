@@ -1,0 +1,49 @@
+table 'KPI Clientes y valor'
+	lineageTag: 834e0401-c539-4ef4-b720-585eb87b03fc
+
+	column 'KPI Clientes y valor'
+		lineageTag: a347792d-3219-4580-b872-1604a6f33630
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'KPI Clientes y valor Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'KPI Clientes y valor Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'KPI Clientes y valor Campos'
+		isHidden
+		lineageTag: 97e2ab4a-18b7-438d-99c8-72227e51c65e
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'KPI Clientes y valor Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'KPI Clientes y valor Orden'
+		isHidden
+		formatString: 0
+		lineageTag: 71d6253b-ba73-46b7-9553-39336317cbcb
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'KPI Clientes y valor' = calculated
+		mode: import
+		source =
+				{
+				    ("Ingresos por clientes Premium", NAMEOF('_Medidas'[Ingresos Alto Valor]), 1),
+				    ("Margen %", NAMEOF('_Medidas'[Margen %]), 2),
+				    ("Frecuencia media (act. a 90d)", NAMEOF('_Medidas'[Frecuencia promedio (activos)]), 3)
+				}
+
+	annotation PBI_Id = 0540d3ed7f464260bd8a28cea7237dd5
+

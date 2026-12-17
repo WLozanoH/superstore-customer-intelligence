@@ -1,0 +1,51 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "39fc4b48933b70c5989d",
+  "position": {
+    "x": 0,
+    "y": 170.42386255527285,
+    "z": 2000,
+    "height": 186.32492591588428,
+    "width": 268.95623646918938,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Clientes filtrados por ventas y comparados con su KPI seleccionado. Verde = Ganancias, rojo = no rentable.",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#cccccc"
+                    }
+                  }
+                ],
+                "listType": "bullet"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Cambia la métrica con el selector superior.",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#cccccc"
+                    }
+                  }
+                ],
+                "listType": "bullet"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "29f4be64dbdbfeb62a95"
+}

@@ -11,7 +11,7 @@
       "type": "SharedResources"
     },
     "customTheme": {
-      "name": "Custom8202602902693206.json",
+      "name": "Custom9054045861159802.json",
       "reportVersionAtImport": {
         "visual": "2.15.0",
         "report": "3.4.0",
@@ -50,7 +50,8 @@
   },
   "publicCustomVisuals": [
     "htmlContent443BE3AD55E043BF878BED274D3A6865",
-    "SimpleWaterfall"
+    "SimpleWaterfall",
+    "RiskHeatmapA1E4D7191E504BBA9F44FE76C254B319"
   ],
   "resourcePackages": [
     {
@@ -69,8 +70,8 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "Custom8202602902693206.json",
-          "path": "Custom8202602902693206.json",
+          "name": "Custom9054045861159802.json",
+          "path": "Custom9054045861159802.json",
           "type": "CustomTheme"
         }
       ]

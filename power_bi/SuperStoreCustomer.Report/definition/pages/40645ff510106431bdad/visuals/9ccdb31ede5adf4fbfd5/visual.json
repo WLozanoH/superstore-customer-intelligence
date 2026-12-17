@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "9ccdb31ede5adf4fbfd5",
+  "position": {
+    "x": 314,
+    "y": 15,
+    "z": 2000,
+    "height": 48.162711864406774,
+    "width": 276.73600000000005,
+    "tabOrder": 3000
+  },
+  "visualGroup": {
+    "displayName": "Filtro envío",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "4c814004fd55fc1ac4a1"
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "22bfd520af74d1e1d445",
+  "position": {
+    "x": 0.51422555320215235,
+    "y": 144.55136550339142,
+    "z": 2000,
+    "height": 224.79166666666666,
+    "width": 291.25000000000006,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Cliente de Alto Valor: Top 25% superior de clientes que gastan más en productos.",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#cccccc"
+                    }
+                  }
+                ],
+                "listType": "bullet"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Los 6 indicadores resumen la cartera: 199 clientes de alto valor, representan el 25% del total de clientes, concentran el 55% de las ventas y el 66 % del beneficio . Úsalos para dimensionar tu mercado premium.",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#cccccc"
+                    }
+                  }
+                ],
+                "listType": "bullet"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "b6773117e77221ab14af"
+}

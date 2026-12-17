@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "fc80aa4d71e40125a63e",
+  "position": {
+    "x": 18.518518518518519,
+    "y": 369.07407407407408,
+    "z": 4000,
+    "height": 665,
+    "width": 621.66666666666674,
+    "tabOrder": 0
+  },
+  "visualGroup": {
+    "displayName": "Lateral izquierda",
+    "groupMode": "ScaleMode"
+  }
+}

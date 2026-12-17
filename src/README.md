@@ -2,6 +2,8 @@
 
 Paquete Python con la lógica reutilizable del proyecto. Los notebooks de `notebooks/` son la capa de narrativa y presentación; no contienen la implementación de las transformaciones.
 
+Consulta la documentación técnica detallada del paquete en [`src/superstore/README.md`](superstore/README.md): API pública, entradas/salidas, ejemplos de uso y relación con el pipeline.
+
 ## Módulos
 
 | Módulo | Responsabilidad |

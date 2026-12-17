@@ -6,7 +6,8 @@
     "y": 374,
     "z": 4000,
     "height": 670,
-    "width": 652
+    "width": 652,
+    "tabOrder": 3000
   },
   "visualGroup": {
     "displayName": "Lado derecho",

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "6c2103a7a2053cd03b24",
+  "position": {
+    "x": 115.6253936759889,
+    "y": 0.45754535354964915,
+    "z": 1000,
+    "height": 43.844873729931209,
+    "width": 115.6932450821588,
+    "tabOrder": 0
+  },
+  "visualGroup": {
+    "displayName": "disminucion",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "c49a5f69d9acd2aeeea1"
+}

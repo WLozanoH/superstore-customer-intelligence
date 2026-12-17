@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "13c5f5f6841cadcd76b9",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 1000,
+    "height": 33,
+    "width": 370,
+    "tabOrder": 0
+  },
+  "visualGroup": {
+    "displayName": "Filtro año",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "62aa656fe32fbddaf0b6"
+}

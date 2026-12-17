@@ -1,0 +1,47 @@
+table ControlActualizacion
+	lineageTag: 3026ba3f-53ce-4d8d-bea9-8254f444568f
+
+	measure 'Ultima Actualizacion' =
+			
+			VAR Fecha =
+			    MAX(ControlActualizacion[UltimaActualizacion])
+			RETURN
+			    "Last updated: "
+			        & FORMAT(
+			            Fecha,
+			            "dd MMM yyyy, hh:mm AM/PM",
+			            "en-US"
+			        )
+		lineageTag: f33eac40-3047-4102-b7c1-8314559f0a1b
+
+	column UltimaActualizacion
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b77278eb-413f-422a-811b-7cadf5bc73e7
+		summarizeBy: none
+		sourceColumn: UltimaActualizacion
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ControlActualizacion = m
+		mode: import
+		source =
+				let
+				    FechaActualizacion =
+				        DateTimeZone.RemoveZone(
+				            DateTimeZone.SwitchZone(
+				                DateTimeZone.UtcNow(),
+				                -5
+				            )
+				        ),
+				
+				    Tabla =
+				        #table(
+				            type table [UltimaActualizacion = datetime],
+				            {{FechaActualizacion}}
+				        )
+				in
+				    Tabla
+
+	annotation PBI_ResultType = Table
+

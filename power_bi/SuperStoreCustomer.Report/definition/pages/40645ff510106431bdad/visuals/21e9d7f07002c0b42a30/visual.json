@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "21e9d7f07002c0b42a30",
+  "position": {
+    "x": 0.51918138830053817,
+    "y": 144.55136550339142,
+    "z": 2000,
+    "height": 224.79166666666666,
+    "width": 291.25000000000006,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Resumen del negocio: total de envíos, tiempo medio de entrega, descuento promedio aplicado, % de ventas con descuento y el margen con vs sin descuento. Si el margen 'Con' es menor que 'Sin', los descuentos están restando rentabilidad.",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#cccccc"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "6cb4ac978f4a1df0643b"
+}

@@ -5,5 +5,16 @@
   "displayOption": "FitToPage",
   "height": 1080,
   "width": 1920,
-  "visibility": "HiddenInViewMode"
+  "visualInteractions": [
+    {
+      "source": "d189ee5f8fb82be8c383",
+      "target": "d506dac427864823b626",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d189ee5f8fb82be8c383",
+      "target": "11df60a5ea8d8ceedf1d",
+      "type": "DataFilter"
+    }
+  ]
 }

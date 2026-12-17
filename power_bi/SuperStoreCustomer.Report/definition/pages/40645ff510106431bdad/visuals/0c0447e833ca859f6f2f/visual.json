@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "0c0447e833ca859f6f2f",
+  "position": {
+    "x": 598,
+    "y": 374,
+    "z": 1500,
+    "height": 666,
+    "width": 1308
+  },
+  "visualGroup": {
+    "displayName": "Centro",
+    "groupMode": "ScaleMode"
+  }
+}

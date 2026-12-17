@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "b1b0bee92bf4697aaee0",
+  "position": {
+    "x": 348.61111111111114,
+    "y": 48.611111111111143,
+    "z": 1000,
+    "height": 40,
+    "width": 235,
+    "tabOrder": 1000
+  },
+  "visualGroup": {
+    "displayName": "Leyenda Aumento/Disminucion",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "fb602163cfa5962fc42c"
+}

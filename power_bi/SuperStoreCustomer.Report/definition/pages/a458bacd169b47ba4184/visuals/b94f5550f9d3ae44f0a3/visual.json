@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "b94f5550f9d3ae44f0a3",
+  "position": {
+    "x": 0,
+    "y": 33,
+    "z": 0,
+    "height": 32.999999999999993,
+    "width": 370,
+    "tabOrder": 1000
+  },
+  "visualGroup": {
+    "displayName": "Filtro mes",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "35c00235efcb21b86573"
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "801d54a17e2f03d1adfe",
+  "position": {
+    "x": 652,
+    "y": 378,
+    "z": 1000,
+    "height": 654,
+    "width": 412,
+    "tabOrder": 3000
+  },
+  "visualGroup": {
+    "displayName": "graficas centro",
+    "groupMode": "ScaleMode"
+  }
+}

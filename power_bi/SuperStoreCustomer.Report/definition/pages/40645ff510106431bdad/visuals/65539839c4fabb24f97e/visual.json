@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "65539839c4fabb24f97e",
+  "position": {
+    "x": 0,
+    "y": 143.2251724426317,
+    "z": 2000,
+    "height": 254.70761390097096,
+    "width": 269.80582524271847
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Cuatro conclusiones calculadas en tiempo real: descuentos altos que destruyen margen, cuánto pesa el descuento en las ventas, la sensibilidad por punto porcentual y el estado de la logística. Se recalculan con los filtros de Año y Mes.",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#cccccc"
+                    }
+                  }
+                ],
+                "listType": "bullet"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "08634e0875197d85f686"
+}

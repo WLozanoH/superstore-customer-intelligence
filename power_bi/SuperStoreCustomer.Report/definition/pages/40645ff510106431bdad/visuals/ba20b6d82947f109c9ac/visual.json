@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "ba20b6d82947f109c9ac",
+  "position": {
+    "x": 0,
+    "y": 116.59382017232979,
+    "z": 2000,
+    "height": 142.64245656392782,
+    "width": 304.78566408995084
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Esta página responde dos preguntas: ¿qué tan rápido entregamos? y ¿cuánto nos cuestan los descuentos? Empieza por los KPIs y recorre las secciones de izquierda a derecha.",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#999999"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "aa387af91eee71ec1f1b"
+}

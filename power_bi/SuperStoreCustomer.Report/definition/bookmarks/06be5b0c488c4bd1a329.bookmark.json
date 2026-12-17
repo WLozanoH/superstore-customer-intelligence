@@ -471,137 +471,6 @@
               "objects": {}
             }
           },
-          "4dc8090e1f395ef43b95": {
-            "singleVisual": {
-              "visualType": "shape",
-              "objects": {}
-            }
-          },
-          "bda8f854e3ae97c4690a": {
-            "filters": {
-              "byExpr": [
-                {
-                  "name": "a9bcb70c789c959f62d2",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "_Medidas"
-                        }
-                      },
-                      "Property": "Total Ventas"
-                    }
-                  },
-                  "howCreated": 0
-                }
-              ]
-            },
-            "singleVisual": {
-              "visualType": "card",
-              "objects": {}
-            }
-          },
-          "b34b092ecff88c4bb077": {
-            "filters": {
-              "byExpr": [
-                {
-                  "name": "7a4aee110188c70cf7f0",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "_Medidas"
-                        }
-                      },
-                      "Property": "Beneficio neto"
-                    }
-                  },
-                  "howCreated": 0
-                }
-              ]
-            },
-            "singleVisual": {
-              "visualType": "card",
-              "objects": {}
-            }
-          },
-          "b1a42df435f756e47970": {
-            "filters": {
-              "byExpr": [
-                {
-                  "name": "8e01fee60afa109b30bb",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "_Medidas"
-                        }
-                      },
-                      "Property": "Margen %"
-                    }
-                  },
-                  "howCreated": 0
-                }
-              ]
-            },
-            "singleVisual": {
-              "visualType": "card",
-              "objects": {}
-            }
-          },
-          "b3fc7802c8cf14beeede": {
-            "filters": {
-              "byExpr": [
-                {
-                  "name": "d9cd579bed5616b086eb",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "_Medidas"
-                        }
-                      },
-                      "Property": "Pedidos"
-                    }
-                  },
-                  "howCreated": 0
-                }
-              ]
-            },
-            "singleVisual": {
-              "visualType": "card",
-              "objects": {}
-            }
-          },
-          "b70ea2b146a4f3650df7": {
-            "filters": {
-              "byExpr": [
-                {
-                  "name": "b6ce14c056956d2f2642",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "_Medidas"
-                        }
-                      },
-                      "Property": "Clientes"
-                    }
-                  },
-                  "howCreated": 0
-                }
-              ]
-            },
-            "singleVisual": {
-              "visualType": "card",
-              "objects": {}
-            }
-          },
           "bf1dc57ba64f724cf6a7": {
             "singleVisual": {
               "visualType": "textbox",
@@ -743,15 +612,6 @@
                     }
                   }
                 ]
-              }
-            }
-          },
-          "a1723e4f330a98a1a386": {
-            "singleVisual": {
-              "visualType": "actionButton",
-              "objects": {},
-              "display": {
-                "mode": "hidden"
               }
             }
           },
@@ -1004,15 +864,6 @@
             "singleVisual": {
               "visualType": "shape",
               "objects": {}
-            }
-          },
-          "ac5279b323cc93849382": {
-            "singleVisual": {
-              "visualType": "actionButton",
-              "objects": {},
-              "display": {
-                "mode": "hidden"
-              }
             }
           },
           "48b644ea4770ba9aff4e": {

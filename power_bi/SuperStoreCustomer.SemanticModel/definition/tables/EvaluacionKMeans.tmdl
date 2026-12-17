@@ -59,3 +59,5 @@ table EvaluacionKMeans
 
 	changedProperty = IsHidden
 
+	annotation PBI_ResultType = Table
+

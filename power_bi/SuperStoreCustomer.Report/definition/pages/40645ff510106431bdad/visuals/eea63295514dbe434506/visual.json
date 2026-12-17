@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "eea63295514dbe434506",
+  "position": {
+    "x": 0,
+    "y": 128.93471939703318,
+    "z": 2000,
+    "height": 183.75,
+    "width": 292.5,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Las columnas muestran las ventas por tramo de descuento y el color indica si el margen es positivo (verde) o negativo (rojo). A partir del 20% de descuento el margen se vuelve negativo: ahí se pierde dinero.",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#999999"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "8302d5611b761ea37b23"
+}
